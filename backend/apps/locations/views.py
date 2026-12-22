@@ -3,6 +3,7 @@ from rest_framework.decorators import action
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from apps.vehicles.models import Vehicle
+from apps.users.vendor_status import exclude_frozen_vendors, vendor_is_frozen, VENDOR_FROZEN_MESSAGE
 
 from .models import City, Location, CityPairFee
 from .serializers import CitySerializer, LocationSerializer, CityPairFeeSerializer
@@ -132,6 +133,7 @@ class VendorLocationsView(APIView):
             pickup_location__latitude__isnull=False,
             pickup_location__longitude__isnull=False,
         ).select_related('vendor__vendor_profile', 'pickup_location')
+        vehicles = exclude_frozen_vendors(vehicles)
 
         seen    = set()
         results = []

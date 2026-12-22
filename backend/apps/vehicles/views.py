@@ -10,6 +10,7 @@ from rest_framework.parsers import MultiPartParser, FormParser, JSONParser
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from apps.locations.models import Location, City
+from apps.users.vendor_status import exclude_frozen_vendors, vendor_is_frozen, VENDOR_FROZEN_MESSAGE
  
 from .models import Vehicle, VehicleDocument, VehiclePhoto, VehicleAvailability
 from .serializers import (
@@ -339,6 +340,7 @@ class VehicleSearchView(generics.ListAPIView):
         ).exclude(id__in=blocked_ids).select_related(
             'city', 'current_city', 'pickup_location',
             'vendor__vendor_profile__pickup_location',).prefetch_related('photos')
+        qs = exclude_frozen_vendors(qs)      # suspended vendors are not bookable
  
         # Optional filters
         if p.get("segment"):
@@ -367,9 +369,9 @@ class VehicleDetailPublicView(generics.RetrieveAPIView):
     permission_classes = [permissions.AllowAny]
  
     def get_queryset(self):
-        return Vehicle.objects.filter(
+        return exclude_frozen_vendors(Vehicle.objects.filter(
             status='LIVE', is_blacklisted=False
-        ).prefetch_related('photos', 'documents').select_related('city', 'vendor__vendor_profile')
+        )).prefetch_related('photos', 'documents').select_related('city', 'vendor__vendor_profile')
 
 
  
@@ -585,6 +587,7 @@ class VehicleSegmentSearchView(APIView):
             city_id=city,
             is_blacklisted=False,
         ).exclude(id__in=blocked_ids)
+        available_qs = exclude_frozen_vendors(available_qs)
 
         # ── Aggregate by segment (one query) ─────────────────────────────
         segment_stats = (

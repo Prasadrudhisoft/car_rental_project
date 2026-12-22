@@ -3,6 +3,8 @@ from .views import (
     ActiveAgreementView,
     AgreementVersionDetailView,
     RecordAcceptanceView,
+    VendorAgreementView,
+    VendorAgreementAcceptView,
     MyAcceptanceHistoryView,
     AdminVersionListCreateView,
     AdminVersionDetailView,
@@ -18,6 +20,9 @@ urlpatterns = [
     path('versions/<int:pk>/',               AgreementVersionDetailView.as_view(),   name='agreement-version-detail'),
     # Record user acceptance (called after OTP verify)
     path('accept/',                          RecordAcceptanceView.as_view(),         name='agreement-accept'),
+    # Vendor agreement (dashboard view + acceptance)
+    path('vendor/my/',                       VendorAgreementView.as_view(),          name='agreement-vendor-my'),
+    path('vendor/accept/',                   VendorAgreementAcceptView.as_view(),    name='agreement-vendor-accept'),
     # Customer's acceptance history
     path('my-history/',                      MyAcceptanceHistoryView.as_view(),      name='agreement-my-history'),
 

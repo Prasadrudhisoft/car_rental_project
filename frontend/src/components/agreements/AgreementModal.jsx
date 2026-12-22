@@ -16,7 +16,7 @@ function Spinner({ size = 18 }) {
 // ── Shared: Markdown-ish content renderer ──────────────────────────────
 // Renders the text returned by the backend.
 // Supports: # H1, ## H2, numbered lists, blank lines, plain paragraphs.
-function AgreementContent({ content }) {
+export function AgreementContent({ content }) {
     if (!content) return null;
     const lines = content.split('\n');
     return (

@@ -32,6 +32,7 @@ from decimal import InvalidOperation
 from apps.promotions.service import PromoError, redeem_promo
 from .pricing import build_quote, one_way_fee_for
 from .payments import PaymentService, PaymentError, payment_schedule
+from apps.users.vendor_status import exclude_frozen_vendors, vendor_is_frozen, VENDOR_FROZEN_MESSAGE
 from .lifecycle import sweep_no_shows
  
 
@@ -77,6 +78,8 @@ class PricePreviewView(APIView):
         if not all([d.get('vehicle_id'), d.get('pickup_date'), d.get('return_date')]):
             return Response({'error': 'vehicle_id, pickup_date, return_date required.'}, status=400)
         vehicle = get_object_or_404(Vehicle, pk=d['vehicle_id'], status="LIVE")
+        if vendor_is_frozen(vehicle.vendor_id):
+            return Response({'error': VENDOR_FROZEN_MESSAGE, 'code': 'vendor_unavailable'}, status=409)
         try:
             p_date = datetime.date.fromisoformat(d['pickup_date'])
             r_date = datetime.date.fromisoformat(d['return_date'])
@@ -226,6 +229,8 @@ class BookingCreateView(APIView):
             }, status=409)
 
         vehicle = get_object_or_404(Vehicle, pk=vehicle_id, status="LIVE")
+        if vendor_is_frozen(vehicle.vendor_id):
+            return Response({'error': VENDOR_FROZEN_MESSAGE, 'code': 'vendor_unavailable'}, status=409)
         p_date = datetime.date.fromisoformat(pickup_date_s)
         r_date = datetime.date.fromisoformat(return_date_s)
         days = (r_date - p_date).days

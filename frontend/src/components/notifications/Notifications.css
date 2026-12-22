@@ -385,3 +385,28 @@
     opacity: .55;
     cursor: not-allowed;
 }
+
+/* ── Multi-select recipient list (Specific User) ── */
+.ntf-multi__bar { display: flex; align-items: center; gap: 12px; font-size: 12px; }
+.ntf-multi__count { font-weight: 700; color: #0f766e; margin-right: auto; }
+.ntf-multi__link {
+    background: none; border: none; padding: 0; cursor: pointer;
+    color: #0DB89E; font-size: 12px; font-weight: 600;
+}
+.ntf-multi__link:hover:not(:disabled) { text-decoration: underline; }
+.ntf-multi__link:disabled { opacity: .45; cursor: not-allowed; }
+.ntf-multi__list {
+    max-height: 190px; overflow-y: auto; border: 1px solid #d1d5db;
+    border-radius: 8px; background: #fff;
+}
+.ntf-multi__row {
+    display: flex; align-items: center; gap: 10px; padding: 7px 10px;
+    font-size: 13px; cursor: pointer; border-bottom: 1px solid #f1f5f9;
+}
+.ntf-multi__row:last-child { border-bottom: none; }
+.ntf-multi__row:hover { background: #f0fdfa; }
+.ntf-send-form .ntf-multi__row input[type="checkbox"] {
+    width: 16px; height: 16px; padding: 0; margin: 0; flex: none;
+    accent-color: #0DB89E; box-shadow: none;
+}
+.ntf-multi__empty { padding: 12px; font-size: 13px; color: #64748b; }

@@ -123,7 +123,7 @@ class AdminVendorListView(generics.ListAPIView):
 class AdminVendorActionView(APIView):
     """
     POST /api/users/admin/vendors/{id}/action/
-    Body: { 'action': 'approve' | 'reject' | 'more_info', 'note': '...' }
+    Body: { 'action': 'approve' | 'reject' | 'more_info' | 'suspend' | 'reinstate', 'note': '...' }
     """
     permission_classes = [IsAdminRole]
  
@@ -131,9 +131,21 @@ class AdminVendorActionView(APIView):
         vendor = get_object_or_404(VendorProfile, pk=pk)
         action = request.data.get('action')
         note   = request.data.get('note', '')
-        valid  = {'approve':'approved','reject':'rejected','more_info':'more_info'}
-        if action not in valid:
+        valid  = {
+            'approve':   'approved',
+            'reject':    'rejected',
+            'more_info': 'more_info',
+            'suspend':   'suspended',
+            'reinstate': 'approved',
+        }
+        if not isinstance(action, str) or action not in valid:
             return Response({'error':'Invalid action.'}, status=400)
+        # Actions that only make sense from certain states (mirrors the buttons in VendorDetailModal).
+        allowed_from = {'suspend': {'approved'}, 'reinstate': {'suspended', 'rejected'}}
+        if action in allowed_from and vendor.status not in allowed_from[action]:
+            return Response(
+                {'error': f'Cannot {action} a vendor whose status is "{vendor.status}".'},
+                status=400)
         vendor.status     = valid[action]
         vendor.admin_note = note
         vendor.save()
@@ -607,7 +619,9 @@ class MyAssignedVendorsView(APIView):
     def get(self, request):
         from apps.users.serializers import VendorProfileFullSerializer  # ← CHANGED
         qs = _get_scoped_vendor_qs(request)
-        return Response(VendorProfileFullSerializer(qs, many=True).data)  # ← CHANGED
+        return Response(VendorProfileFullSerializer(
+            qs, many=True, context={'request': request}
+        ).data)  # ← CHANGED
  
  
 # ── Scoped overrides of existing views ───────────────────────────────────
@@ -633,7 +647,9 @@ class ScopedAdminVendorListView(generics.ListAPIView):
             qs = qs.filter(status=status_filter)
         if search:
             qs = qs.filter(business_name__icontains=search)
-        return Response(VendorProfileFullSerializer(qs, many=True).data)  # ← CHANGED
+        return Response(VendorProfileFullSerializer(
+            qs, many=True, context={'request': request}
+        ).data)  # ← CHANGED
  
  
 class ScopedAdminBookingListView(generics.ListAPIView):

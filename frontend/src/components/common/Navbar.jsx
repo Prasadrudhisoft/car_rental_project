@@ -155,6 +155,7 @@ const SIDEBAR_ITEMS = {
         { id: 'network',   icon: ICONS.network,    tip: 'Network' },
         { id: 'reviews',   icon: ICONS.starIcon,   tip: 'Reviews' },
         { id: 'notifications', icon: ICONS.notifications, tip: 'Notifications' },
+        { id: 'agreement', icon: ICONS.agreements, tip: 'Agreement' },
         { id: 'profile',   icon: ICONS.profile,    tip: 'Profile & KYC' },
     ],
     customer: [
@@ -302,10 +303,11 @@ export default function Navbar({ onLoginClick, breadcrumb, hideLogo = false }) {
         return () => { cancelAnimationFrame(raf); canvas.remove(); };
     }, []);
 
-    const handleLogout = async () => {
-        await logout();
-        setDropdownOpen(false);
-        navigate('/');
+    const [loggingOut, setLoggingOut] = useState(false);
+    const handleAdminLogout = async () => {
+        setLoggingOut(true);
+        // logout() revokes the refresh token, clears the session and redirects.
+        await logout({ openLogin: true });
     };
 
     const dashboardPath = user
@@ -356,6 +358,20 @@ return (
 
             <div className="navbar__right">
                 {user && <NotificationBell />}
+
+                {user?.role === 'admin' && (
+                    <button
+                        type="button"
+                        className="navbar__logout-btn"
+                        onClick={handleAdminLogout}
+                        disabled={loggingOut}
+                    >
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                            <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9" />
+                        </svg>
+                        {loggingOut ? 'Logging out…' : 'Logout'}
+                    </button>
+                )}
 
                 {!user && (
                     <button

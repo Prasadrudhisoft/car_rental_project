@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { registerCustomer, registerVendor, requestPasswordReset, confirmPasswordReset } from '../../services/api';
+import { registerCustomer, registerVendor, requestPasswordReset, confirmPasswordReset, getActiveAgreement } from '../../services/api';
+import { AgreementContent } from '../agreements/AgreementModal';
 import './AuthModal.css';
 
 // ── Mini components ────────────────────────────────────────
@@ -62,6 +63,10 @@ export default function AuthModal({ onClose, onSuccess }) {
     const [success, setSuccess] = useState('');
     const [loginRole, setLoginRole] = useState('');
     const [resetStep, setResetStep] = useState('request');
+    // Vendor registration is two steps: details -> review & accept the Vendor Agreement.
+    const [vStep, setVStep] = useState('details');          // details | agreement
+    const [vAgreement, setVAgreement] = useState(null);
+    const [vAccepted, setVAccepted] = useState(false);
     const [resetForm, setResetForm] = useState({ code: '', password: '', password2: '' });
 
     const [form, setForm] = useState({
@@ -93,6 +98,9 @@ export default function AuthModal({ onClose, onSuccess }) {
     useEffect(() => {
         setError('');
         setSuccess('');
+        setVStep('details');
+        setVAgreement(null);
+        setVAccepted(false);
     }, [view]);
 
     const loginErrorMessage = (err) => {
@@ -163,6 +171,17 @@ export default function AuthModal({ onClose, onSuccess }) {
     };
 
     // ── Vendor registration ────────────────────────────────
+    // Step 1 -> 2: fetch the active Vendor Agreement. No agreement configured (404) -> register directly.
+    const fetchVendorAgreement = async () => {
+        try {
+            const { data } = await getActiveAgreement('vendor');
+            return data;
+        } catch (err) {
+            if (err.response?.status === 404) return null;
+            throw err;
+        }
+    };
+
     const handleVendor = async e => {
         e.preventDefault();
 
@@ -175,6 +194,22 @@ export default function AuthModal({ onClose, onSuccess }) {
         setError('');
 
         try {
+            let agreement = vAgreement;
+            if (vStep === 'details') {
+                agreement = await fetchVendorAgreement();
+                if (agreement) {
+                    setVAgreement(agreement);
+                    setVAccepted(false);
+                    setVStep('agreement');
+                    setLoading(false);
+                    return;
+                }
+            } else if (!vAccepted) {
+                setError('Please read and accept the Vendor Agreement to continue.');
+                setLoading(false);
+                return;
+            }
+
             await registerVendor({
                 email: form.email,
                 password: form.password,
@@ -183,6 +218,7 @@ export default function AuthModal({ onClose, onSuccess }) {
                 phone: form.phone,
                 business_name: form.business_name,
                 gstin: form.gstin,
+                ...(agreement ? { agreement_accepted: true, agreement_version_id: agreement.id } : {}),
             });
 
             await login(form.email, form.password, 'vendor');
@@ -200,6 +236,13 @@ export default function AuthModal({ onClose, onSuccess }) {
                     ? Object.values(d).flat().join(' ')
                     : 'Registration failed.'
             );
+            // The agreement was replaced while the vendor was reading: show the latest one.
+            if (d && (d.agreement_version_id || d.agreement_accepted)) {
+                try {
+                    const latest = await fetchVendorAgreement();
+                    if (latest) { setVAgreement(latest); setVAccepted(false); setVStep('agreement'); }
+                } catch { /* keep the error shown above */ }
+            }
         } finally {
             setLoading(false);
         }
@@ -579,6 +622,26 @@ export default function AuthModal({ onClose, onSuccess }) {
                             className="am-form"
                             autoComplete="on"
                         >
+                            {vStep === 'agreement' && vAgreement && (
+                                <div className="am-agreement">
+                                    <h3 className="am-agreement__title">{vAgreement.title}</h3>
+                                    <span className="am-agreement__ver">Version {vAgreement.version_tag}</span>
+                                    {vAgreement.summary && <p className="am-agreement__summary">{vAgreement.summary}</p>}
+                                    <div className="am-agreement__scroll" tabIndex={0}>
+                                        <AgreementContent content={vAgreement.content} />
+                                    </div>
+                                    <label className="am-agreement__check">
+                                        <input
+                                            type="checkbox"
+                                            checked={vAccepted}
+                                            onChange={e => setVAccepted(e.target.checked)}
+                                        />
+                                        <span>I have read and agree to the {vAgreement.title}.</span>
+                                    </label>
+                                </div>
+                            )}
+
+                            {vStep === 'details' && (<>
                             <InputField
                                 label="Owner Full Name"
                                 icon={userIcon}
@@ -649,21 +712,36 @@ export default function AuthModal({ onClose, onSuccess }) {
                                 required
                                 autoComplete="new-password"
                             />
+                            </>)}
 
                             <button
                                 type="submit"
                                 className="am-submit"
-                                disabled={loading}
+                                disabled={loading || (vStep === 'agreement' && !vAccepted)}
                             >
                                 {loading ? (
                                     <>
                                         <span className="am-spinner" />
-                                        {' '}Registering…
+                                        {' '}{vStep === 'details' ? 'Loading…' : 'Registering…'}
                                     </>
+                                ) : vStep === 'details' ? (
+                                    'Continue →'
                                 ) : (
-                                    'Register as Vendor →'
+                                    'Accept & Register as Vendor →'
                                 )}
                             </button>
+
+                            {vStep === 'agreement' && (
+                                <p className="am-form-footer">
+                                    <button
+                                        type="button"
+                                        className="am-link"
+                                        onClick={() => { setVStep('details'); setVAccepted(false); setError(''); }}
+                                    >
+                                        ← Back to details
+                                    </button>
+                                </p>
+                            )}
 
                             <p className="am-form-footer">
                                 Already registered?{' '}

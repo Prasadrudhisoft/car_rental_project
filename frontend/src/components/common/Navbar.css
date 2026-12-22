@@ -161,6 +161,42 @@
     border: 2px solid var(--c-surface);
 } */
 
+/* ── Admin logout button ── */
+.navbar__logout-btn {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    padding: 7px 14px;
+    border-radius: var(--r-full, 999px);
+    border: 1px solid rgba(248, 113, 113, 0.55);
+    background: rgba(239, 68, 68, 0.14);
+    color: #fecaca;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: var(--font-body);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background 0.18s, border-color 0.18s, color 0.18s;
+}
+
+.navbar__logout-btn svg {
+    width: 16px;
+    height: 16px;
+}
+
+.navbar__logout-btn:hover:not(:disabled),
+.navbar__logout-btn:focus-visible {
+    background: #dc2626;
+    border-color: #dc2626;
+    color: #fff;
+}
+
+.navbar__logout-btn:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
 /* ── Task 2: Booking button ── */
 .navbar__booking-btn {
     display: flex;
@@ -933,4 +969,35 @@
 @media (max-width: 768px) {
   .avatar-initials { display: none; }
   .avatar-full { display: inline; letter-spacing: 1px; word-spacing: 0.3em;}
+}
+
+/* ── Sidebar hover label: icon-coloured, expands left→right from the icon (desktop) ── */
+@media (min-width: 769px) {
+    .sidebar__item::after {
+        left: calc(100% + 6px);
+        color: inherit;                    /* same colour as the icon (white / teal when active) */
+        background: #003538;               /* sidebar tone so the light text stays legible */
+        border: 1px solid rgba(255, 255, 255, .14);
+        border-radius: 10px;
+        padding: 6px 12px;
+        opacity: 0;
+        transform: translateY(-50%) translateX(-10px);
+        clip-path: inset(0 100% 0 0 round 10px);
+        transition: clip-path .32s cubic-bezier(.22, .8, .3, 1),
+                    transform .32s cubic-bezier(.22, .8, .3, 1),
+                    opacity .2s ease;
+    }
+    .sidebar__item:hover::after,
+    .sidebar__item:focus-visible::after {
+        opacity: 1;
+        transform: translateY(-50%) translateX(0);
+        clip-path: inset(0 0 0 0 round 10px);
+    }
+    .sidebar__item--active::after {
+        background: #fff;
+        border-color: rgba(13, 184, 158, .35);
+    }
+}
+@media (min-width: 769px) and (prefers-reduced-motion: reduce) {
+    .sidebar__item::after { transform: translateY(-50%); clip-path: none; transition: opacity .15s linear; }
 }

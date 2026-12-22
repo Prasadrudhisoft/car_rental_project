@@ -11,7 +11,7 @@ class AgreementVersionPublicSerializer(serializers.ModelSerializer):
     class Meta:
         model  = AgreementVersion
         fields = [
-            'id', 'version_tag', 'title', 'content', 'summary',
+            'id', 'audience', 'version_tag', 'title', 'content', 'summary',
             'is_active', 'effective_from',
         ]
 
@@ -27,7 +27,7 @@ class AgreementVersionAdminSerializer(serializers.ModelSerializer):
     class Meta:
         model  = AgreementVersion
         fields = [
-            'id', 'version_tag', 'title', 'content', 'summary',
+            'id', 'audience', 'version_tag', 'title', 'content', 'summary',
             'is_active', 'effective_from',
             'created_by', 'created_by_email', 'created_at', 'updated_at',
             'acceptance_count',
@@ -36,6 +36,24 @@ class AgreementVersionAdminSerializer(serializers.ModelSerializer):
 
     def get_acceptance_count(self, obj):
         return obj.acceptances.count()
+
+    def validate_audience(self, value):
+        if self.instance is not None and value != self.instance.audience:
+            raise serializers.ValidationError('The audience of an existing version cannot be changed.')
+        return value
+
+    def validate(self, attrs):
+        # Friendly message for the (audience, version_tag) unique constraint.
+        audience = attrs.get('audience', getattr(self.instance, 'audience', 'customer'))
+        tag = attrs.get('version_tag', getattr(self.instance, 'version_tag', None))
+        if tag:
+            dup = AgreementVersion.objects.filter(audience=audience, version_tag=tag)
+            if self.instance is not None:
+                dup = dup.exclude(pk=self.instance.pk)
+            if dup.exists():
+                raise serializers.ValidationError(
+                    {'version_tag': f'A {audience} agreement with this version tag already exists.'})
+        return attrs
 
     def validate_version_tag(self, value):
         # Enforce format like v1.0, v2.3-rc, etc.
@@ -51,12 +69,13 @@ class AgreementAcceptanceSerializer(serializers.ModelSerializer):
     """
     version_tag    = serializers.CharField(source='agreement_version.version_tag', read_only=True)
     version_title  = serializers.CharField(source='agreement_version.title', read_only=True)
+    audience       = serializers.CharField(source='agreement_version.audience', read_only=True)
     booking_ref    = serializers.SerializerMethodField()
 
     class Meta:
         model  = AgreementAcceptance
         fields = [
-            'id', 'version_tag', 'version_title', 'booking_ref',
+            'id', 'version_tag', 'version_title', 'audience', 'booking_ref',
             'accepted_at', 'otp_verified', 'acceptance_method', 'ip_address',
         ]
 
@@ -70,13 +89,15 @@ class AgreementAcceptanceAdminSerializer(serializers.ModelSerializer):
     """
     user_email     = serializers.CharField(source='user.email', read_only=True)
     user_name      = serializers.CharField(source='user.full_name', read_only=True)
+    user_role      = serializers.CharField(source='user.role', read_only=True)
     version_tag    = serializers.CharField(source='agreement_version.version_tag', read_only=True)
+    audience       = serializers.CharField(source='agreement_version.audience', read_only=True)
     booking_ref    = serializers.SerializerMethodField()
 
     class Meta:
         model  = AgreementAcceptance
         fields = [
-            'id', 'user_email', 'user_name', 'version_tag', 'booking_ref',
+            'id', 'user_email', 'user_name', 'user_role', 'version_tag', 'audience', 'booking_ref',
             'accepted_at', 'otp_verified', 'acceptance_method',
             'ip_address', 'user_agent',
         ]

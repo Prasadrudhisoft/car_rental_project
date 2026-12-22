@@ -5,9 +5,11 @@ import {
 } from '../../services/api';
 import './Notifications.css';
 
+const MAX_RECIPIENTS = 1000;
+
 export default function AdminSendNotificationForm({ onSent }) {
     const [form, setForm] = useState({
-        target_type: 'all', user_id: '', role: 'customer', segment_id: '',
+        target_type: 'all', user_ids: [], role: 'customer', segment_id: '',
         title: '', message: '', link_url: '',
     });
     const [sending, setSending] = useState(false);
@@ -27,7 +29,9 @@ export default function AdminSendNotificationForm({ onSent }) {
                 const [customersRes, vendorsRes, adminsRes, segmentsRes] = await Promise.all([
                     getAdminUsers({ role: 'customer' }),
                     getAdminVendors(),
-                    getAdminList(),
+                    // Superadmin-only endpoint: a 403 for an assigned admin must not
+                    // wipe out the customer, vendor and segment lists.
+                    getAdminList().catch(() => ({ data: [] })),
                     getSegments(),   // ← NEW fetch
                 ]);
                 if (cancelled) return;
@@ -71,10 +75,24 @@ export default function AdminSendNotificationForm({ onSent }) {
         return options.filter((o) => o.search.includes(q));
     }, [options, userSearch]);
 
+    const selected = useMemo(() => new Set(form.user_ids), [form.user_ids]);
+    const toggleUser = (id) => setForm((p) => ({
+        ...p,
+        user_ids: p.user_ids.includes(id) ? p.user_ids.filter((x) => x !== id) : [...p.user_ids, id],
+    }));
+    const selectAllShown = () => setForm((p) => ({
+        ...p, user_ids: Array.from(new Set([...p.user_ids, ...filteredOptions.map((o) => o.id)])),
+    }));
+    const clearSelection = () => setForm((p) => ({ ...p, user_ids: [] }));
+
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (form.target_type === 'user' && !form.user_id) {
-            alert('Please select a user to notify.');
+        if (form.target_type === 'user' && form.user_ids.length === 0) {
+            alert('Please select at least one user to notify.');
+            return;
+        }
+        if (form.target_type === 'user' && form.user_ids.length > MAX_RECIPIENTS) {
+            alert(`You can select at most ${MAX_RECIPIENTS} users at once.`);
             return;
         }
         if (form.target_type === 'segment' && !form.segment_id) {
@@ -83,9 +101,15 @@ export default function AdminSendNotificationForm({ onSent }) {
         }
         setSending(true);
         try {
-            const { data } = await adminSendNotification(form);
+            // Send only the targeting field that applies to the selected target type.
+            const { target_type, title, message, link_url } = form;
+            const payload = { target_type, title, message, link_url };
+            if (target_type === 'user')    payload.user_ids   = form.user_ids.map(Number);
+            if (target_type === 'segment') payload.segment_id = Number(form.segment_id);
+            if (target_type === 'role')    payload.role       = form.role;
+            const { data } = await adminSendNotification(payload);
             alert(data.message);
-            setForm((p) => ({ ...p, title: '', message: '', link_url: '' }));
+            setForm((p) => ({ ...p, title: '', message: '', link_url: '', user_ids: [] }));
             onSent && onSent();
         } catch (err) {
             alert(err.response?.data ? JSON.stringify(err.response.data) : 'Failed to send.');
@@ -132,22 +156,37 @@ export default function AdminSendNotificationForm({ onSent }) {
                         value={userSearch}
                         onChange={(e) => setUserSearch(e.target.value)}
                     />
-                    <select
-                        value={form.user_id}
-                        onChange={set('user_id')}
-                        required
-                        size={Math.min(6, Math.max(3, filteredOptions.length))}
-                    >
+                    <div className="ntf-multi__bar">
+                        <span className="ntf-multi__count" aria-live="polite">
+                            {form.user_ids.length} selected
+                        </span>
+                        <button type="button" className="ntf-multi__link" onClick={selectAllShown}
+                                disabled={loadingUsers || filteredOptions.length === 0}>
+                            Select all shown
+                        </button>
+                        <button type="button" className="ntf-multi__link" onClick={clearSelection}
+                                disabled={form.user_ids.length === 0}>
+                            Clear
+                        </button>
+                    </div>
+                    <div className="ntf-multi__list" role="group" aria-label="Recipients">
                         {loadingUsers ? (
-                            <option value="" disabled>Loading users…</option>
+                            <div className="ntf-multi__empty">Loading users…</div>
                         ) : filteredOptions.length === 0 ? (
-                            <option value="" disabled>No users match "{userSearch}"</option>
+                            <div className="ntf-multi__empty">No users match "{userSearch}"</div>
                         ) : (
                             filteredOptions.map((o) => (
-                                <option key={o.id} value={o.id}>{o.label}</option>
+                                <label key={`${o.id}`} className="ntf-multi__row">
+                                    <input
+                                        type="checkbox"
+                                        checked={selected.has(o.id)}
+                                        onChange={() => toggleUser(o.id)}
+                                    />
+                                    <span>{o.label}</span>
+                                </label>
                             ))
                         )}
-                    </select>
+                    </div>
                 </div>
             )}
 
@@ -160,7 +199,8 @@ export default function AdminSendNotificationForm({ onSent }) {
             />
 
             <button type="submit" className="ntf-send-form__submit" disabled={sending}>
-                {sending ? 'Sending…' : 'Send Notification'}
+                {sending ? 'Sending…'
+                    : form.target_type === 'user' ? `Send to ${form.user_ids.length} user(s)` : 'Send Notification'}
             </button>
         </form>
     );

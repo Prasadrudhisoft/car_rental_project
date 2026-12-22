@@ -20,6 +20,7 @@ from apps.logistics.capacity import (ReturnCapacityConflict, network_member_for_
 from apps.promotions.models import PromoCode, PromoUsed
 from apps.promotions.service import compute_discount
 from apps.vehicles.models import Vehicle, VehicleAvailability
+from apps.users.vendor_status import exclude_frozen_vendors, vendor_is_frozen, VENDOR_FROZEN_MESSAGE
 from car_rent.async_utils import enqueue
 
 from .models import Booking, BookingModification
@@ -236,7 +237,7 @@ def _plan(b, role, *, pickup_date=None, return_date=None, pickup_time=None, retu
 
     veh = vehicle or b.vehicle
     if veh.pk != b.vehicle_id:
-        if veh.status != 'LIVE' or veh.is_blacklisted:
+        if veh.status != 'LIVE' or veh.is_blacklisted or vendor_is_frozen(veh.vendor_id):
             raise LifecycleError('That vehicle is not available.')
         if role == 'vendor' and veh.vendor_id != b.vendor_id:
             raise LifecycleError('You can only assign your own vehicles.')
@@ -345,6 +346,7 @@ def vehicle_options(b, actor, pickup_date=None, return_date=None, limit=30):
         .prefetch_related('photos')
         .order_by('daily_rate')
     )
+    qs = exclude_frozen_vendors(qs)
 
     if role == 'vendor':
         qs = qs.filter(vendor_id=b.vendor_id)

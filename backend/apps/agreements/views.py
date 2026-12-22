@@ -27,6 +27,22 @@ def _get_client_ip(request):
     return request.META.get('REMOTE_ADDR', '')
 
 
+def safe_ip(request):
+    """Client IP validated as a real address (a spoofed header can't break the insert)."""
+    import ipaddress
+    for cand in (_get_client_ip(request), request.META.get('REMOTE_ADDR', '')):
+        try:
+            return str(ipaddress.ip_address((cand or '').strip()))
+        except ValueError:
+            continue
+    return None
+
+
+class IsVendorRole(permissions.BasePermission):
+    def has_permission(self, request, view):
+        return request.user.is_authenticated and getattr(request.user, 'role', None) == 'vendor'
+
+
 def _get_user_agent(request):
     return request.META.get('HTTP_USER_AGENT', '')[:500]  # cap length
 
@@ -37,22 +53,26 @@ def _get_user_agent(request):
 
 class ActiveAgreementView(APIView):
     """
-    GET /api/agreements/active/
-    Returns the currently active agreement version.
+    GET /api/agreements/active/[?audience=vendor]
+    Returns the currently active agreement version (customer rental agreement by default).
     Public — called by the frontend when the sign modal opens.
     Returns 404 if no active version is configured.
     """
     permission_classes = [permissions.AllowAny]
 
     def get(self, request):
-        data = cache.get('agreement:active')
+        audience = request.query_params.get('audience', 'customer')
+        if audience not in ('customer', 'vendor'):
+            return Response({'error': "audience must be 'customer' or 'vendor'."}, status=400)
+        key = 'agreement:active' if audience == 'customer' else 'agreement:active:vendor'
+        data = cache.get(key)
         if data is None:
-            version = AgreementVersion.get_active()
+            version = AgreementVersion.get_active(audience)
             if not version:
                 return Response(
                     {'error': 'No active agreement version found. Please contact support.'}, status=404)
             data = dict(AgreementVersionPublicSerializer(version).data)
-            cache.set('agreement:active', data, 300)
+            cache.set(key, data, 300)
         return Response(data)
 
 
@@ -97,6 +117,8 @@ class RecordAcceptanceView(APIView):
             return Response({'error': 'version_id is required.'}, status=400)
 
         version = get_object_or_404(AgreementVersion, pk=version_id)
+        if request.user.role in ('customer', 'vendor') and version.audience != request.user.role:
+            return Response({'error': 'This agreement does not apply to your account.'}, status=403)
 
         # Resolve optional booking
         booking = None
@@ -122,6 +144,61 @@ class RecordAcceptanceView(APIView):
             AgreementAcceptanceSerializer(acceptance).data,
             status=201,
         )
+
+
+class VendorAgreementView(APIView):
+    """
+    GET /api/agreements/vendor/my/
+    The vendor's agreement for the dashboard: the version they accepted (the same text shown at
+    registration), plus whether a newer active version is waiting for acceptance.
+    """
+    permission_classes = [IsVendorRole]
+
+    def get(self, request):
+        active = AgreementVersion.get_active('vendor')
+        accs = list(AgreementAcceptance.objects.filter(
+            user=request.user, agreement_version__audience='vendor'
+        ).select_related('agreement_version').order_by('-accepted_at'))
+        latest = accs[0] if accs else None
+        accepted_active = bool(active and any(a.agreement_version_id == active.id for a in accs))
+        shown = latest.agreement_version if latest else active
+        return Response({
+            'agreement': AgreementVersionPublicSerializer(shown).data if shown else None,
+            'accepted': latest is not None,
+            'acceptance': AgreementAcceptanceSerializer(latest).data if latest else None,
+            'active_version': AgreementVersionPublicSerializer(active).data if active else None,
+            'needs_acceptance': bool(active and not accepted_active),
+            'history': AgreementAcceptanceSerializer(accs, many=True).data,
+        })
+
+
+class VendorAgreementAcceptView(APIView):
+    """
+    POST /api/agreements/vendor/accept/   Body: { version_id }
+    Records the vendor's acceptance of the ACTIVE vendor agreement. Idempotent per
+    (vendor, version): a repeat call returns the existing record and never adds a row.
+    """
+    permission_classes = [IsVendorRole]
+
+    def post(self, request):
+        version_id = request.data.get('version_id')
+        if not version_id:
+            return Response({'error': 'version_id is required.'}, status=400)
+        try:
+            version = AgreementVersion.objects.get(pk=version_id, audience='vendor')
+        except (AgreementVersion.DoesNotExist, ValueError, TypeError):
+            return Response({'error': 'Vendor agreement version not found.'}, status=404)
+        if not version.is_active:
+            return Response({'error': 'This agreement version is no longer active. Please review the latest.',
+                             'code': 'agreement_outdated'}, status=409)
+        existing = AgreementAcceptance.objects.filter(
+            user=request.user, agreement_version=version).order_by('-accepted_at').first()
+        if existing:
+            return Response(AgreementAcceptanceSerializer(existing).data, status=200)
+        acc = AgreementAcceptance.objects.create(
+            user=request.user, agreement_version=version, ip_address=safe_ip(request),
+            user_agent=_get_user_agent(request), acceptance_method='checkbox')
+        return Response(AgreementAcceptanceSerializer(acc).data, status=201)
 
 
 class MyAcceptanceHistoryView(generics.ListAPIView):
@@ -214,6 +291,9 @@ class AdminAcceptanceListView(generics.ListAPIView):
         version_id = self.request.query_params.get('version_id')
         user_id    = self.request.query_params.get('user_id')
         booking_id = self.request.query_params.get('booking_id')
+        audience   = self.request.query_params.get('audience')
+        if audience in ('customer', 'vendor'):
+            qs = qs.filter(agreement_version__audience=audience)
 
         if version_id: qs = qs.filter(agreement_version_id=version_id)
         if user_id:    qs = qs.filter(user_id=user_id)

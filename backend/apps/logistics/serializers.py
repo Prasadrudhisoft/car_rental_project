@@ -98,6 +98,9 @@ class ReturnPointSerializer(serializers.ModelSerializer):
         fields = ['id', 'city', 'city_name', 'name', 'point_type', 'point_type_display',
                   'address', 'latitude', 'longitude', 'contact_phone',
                   'handling_fee', 'is_active']
+        # Assigned server-side (ReturnPointListView.perform_create -> 'parking'),
+        # so it must not be required from, or settable by, the client.
+        read_only_fields = ['point_type']
 
     def get_handling_fee(self, obj):
         """Admin-set city rate — same regardless of point_type now."""

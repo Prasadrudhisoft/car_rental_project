@@ -342,8 +342,12 @@ export const recordOfflinePayment = (bookingId, method, paymentType = 'remaining
 export const getVendorBookingDetail = (id) =>
   api.get(`/bookings/vendor/${id}/`);
 
-export const getActiveAgreement = () =>
-  api.get("/agreements/active/");
+export const getActiveAgreement = (audience) =>
+  api.get("/agreements/active/", audience ? { params: { audience } } : undefined);
+export const getVendorAgreement = () =>
+  api.get("/agreements/vendor/my/");
+export const acceptVendorAgreement = (version_id) =>
+  api.post("/agreements/vendor/accept/", { version_id });
 export const getAgreementVersion = (versionId) =>
   api.get(`/agreements/versions/${versionId}/`);
 export const recordAgreementAcceptance = (data) =>

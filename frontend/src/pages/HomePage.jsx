@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import Navbar from '../components/common/Navbar';
 import SearchWidget from '../components/home/SearchWidget';
 import AuthModal from '../components/auth/AuthModal';
@@ -37,7 +37,16 @@ const HOW_IT_WORKS = [
 ];
 
 export default function HomePage() {
-    const [showAuth, setShowAuth] = useState(false);
+    const location = useLocation();
+    const navigate = useNavigate();
+    const openLogin = !!location.state?.openLogin;
+    const [showAuth, setShowAuth] = useState(openLogin);
+    useEffect(() => {
+        if (!openLogin) return;
+        setShowAuth(true);
+        // consume the flag so a refresh doesn't reopen the modal
+        navigate(location.pathname, { replace: true, state: null });
+    }, [openLogin, location.pathname, navigate]);
     const [scrolled, setScrolled] = useState(false);
 
     useEffect(() => {

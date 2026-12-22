@@ -1,5 +1,6 @@
 from django.db.models import Count
 
+from apps.users.vendor_status import exclude_frozen_vendors
 from .models import HandoverRecord, VendorNetwork
 
 # A slot is occupied from the moment payment reserves it until the car is retrieved.
@@ -32,6 +33,7 @@ def network_member_for_location(location_id, lock=False):
         is_active=True, vendor__is_active=True,
         vendor__vendor_profile__pickup_location_id=location_id,
     )
+    qs = exclude_frozen_vendors(qs)
     if lock:
         qs = qs.select_for_update()      # call only inside transaction.atomic()
     return qs.first()
@@ -48,6 +50,7 @@ def available_return_options(city_id, exclude_vendor_id=None):
         prefix + 'pickup_location__latitude__isnull': False,
         prefix + 'pickup_location__longitude__isnull': False,
     }).select_related('vendor__vendor_profile__pickup_location')
+    members = exclude_frozen_vendors(members)       # suspended vendors take no new drop-offs
     if exclude_vendor_id:
         members = members.exclude(vendor_id=exclude_vendor_id)
     members = list(members)

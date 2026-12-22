@@ -90,7 +90,11 @@ function MobileAcceptanceList({ acceptances, agreements }) {
     );
 }
 
+const DEFAULT_TITLES = { customer: "Rental Agreement – Terms & Conditions", vendor: "Vendor Partnership Agreement" };
+
 const acceptanceCols = [
+    { key:"audience", label:"For", sortable:true, width:90,
+      render:(v)=><span className="dt-badge">{v==="vendor"?"Vendor":"Customer"}</span> },
     { key:"version_tag", label:"Version", sortable:true, width:110, render:(v)=><span className="dt-mono">{v}</span> },
     { key:"user_name", label:"User", sortable:true, width:180,
       render:(v,row)=>(<div className="dt-cell-stack"><span className="dt-cell-stack__primary">{v||"—"}</span><span className="dt-cell-stack__secondary">{row.user_email}</span></div>) },
@@ -115,7 +119,7 @@ export default function AgreementsTab({
     const [editingVersion, setEditingVersion] = useState(null);
 
     const emptyForm = {
-        version_tag: "", title: "Rental Agreement – Terms & Conditions",
+        audience: "customer", version_tag: "", title: DEFAULT_TITLES.customer,
         summary: "", content: "", effective_from: "",
     };
     const [form, setForm] = useState(emptyForm);
@@ -142,7 +146,7 @@ export default function AgreementsTab({
         <div className="admin-section">
             <SectionCard
                 title="Agreement Versions"
-                subtitle="Only one version can be active at a time."
+                subtitle="Only one version per audience (customer / vendor) can be active at a time."
                 action={
                     <button className="admin-btn admin-btn--primary"
                         onClick={() => { setShowCreate(v => !v); setEditingVersion(null); }}>
@@ -155,6 +159,17 @@ export default function AgreementsTab({
                     <form onSubmit={handleCreate} style={{ background:"#F8FAFB", border:"1px solid #E8EDF2", borderRadius:12, padding:"18px 20px", display:"flex", flexDirection:"column", gap:12, marginBottom:16 }}>
                         <div style={{ fontSize:11, fontWeight:700, textTransform:"uppercase", letterSpacing:"0.7px", color:"#0DB89E" }}>New Draft Version</div>
                         <div className="admin-inline-form">
+                            <div className="admin-form-field">
+                                <label>Audience *</label>
+                                <select value={form.audience} onChange={e=>{
+                                    const a = e.target.value;
+                                    setForm(p=>({...p, audience:a,
+                                        title: p.title===DEFAULT_TITLES[p.audience] ? DEFAULT_TITLES[a] : p.title}));
+                                }}>
+                                    <option value="customer">Customer (rental agreement)</option>
+                                    <option value="vendor">Vendor (partnership agreement)</option>
+                                </select>
+                            </div>
                             <div className="admin-form-field">
                                 <label>Version Tag *</label>
                                 <input type="text" placeholder="e.g. v2.0" value={form.version_tag} onChange={e=>setForm(p=>({...p,version_tag:e.target.value}))} required/>
@@ -213,6 +228,7 @@ export default function AgreementsTab({
                             <div style={{ flex:1 }}>
                                 <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:4, flexWrap:"wrap" }}>
                                     <span style={{ fontFamily:"DM Mono,monospace", fontSize:14, fontWeight:700, color:v.is_active?"#0A9E87":"#111827" }}>{v.version_tag}</span>
+                                    <span style={{ background:v.audience==="vendor"?"#EDE9FE":"#E0F2FE", color:v.audience==="vendor"?"#6D28D9":"#0369A1", fontSize:10, fontWeight:700, padding:"2px 8px", borderRadius:999 }}>{v.audience==="vendor"?"Vendor":"Customer"}</span>
                                     {v.is_active && <span style={{ background:"#0DB89E", color:"#fff", fontSize:9, fontWeight:800, padding:"2px 8px", borderRadius:999 }}>LIVE</span>}
                                     <span style={{ background:v.acceptance_count>0?"#DBEAFE":"#F3F4F6", color:v.acceptance_count>0?"#1D4ED8":"#6B7280", fontSize:10, fontWeight:700, padding:"2px 8px", borderRadius:999 }}>
                                         {v.acceptance_count} signed

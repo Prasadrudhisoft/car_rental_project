@@ -31,6 +31,7 @@ import HandoversTab from './tabs/HandoversTab';
 import NetworkTab   from './tabs/NetworkTab';
 import ReviewsTab   from './tabs/ReviewsTab';
 import ProfileTab   from './tabs/ProfileTab';
+import AgreementTab from './tabs/AgreementTab';
 
 // ── CSS ───────────────────────────────────────────────────────────────────────
 import './VendorDashboard.css';
@@ -514,6 +515,14 @@ export default function VendorDashboard() {
                     )}
                     {error && <div className="vd-error">{error}</div>}
 
+                    {profile?.status === 'suspended' && (
+                        <div className="vd-error" role="status" style={{ marginBottom: 12 }}>
+                            <strong>Your account is suspended.</strong> Your vehicles are hidden from customers and new
+                            bookings are disabled. Your data, vehicles and booking history are kept, and everything becomes
+                            bookable again once the account is reinstated. Contact support for details.
+                        </div>
+                    )}
+
                     {/* ── Tab content ───────────────────────────────────────── */}
                     {!loading && (
                         <div className="vd__content">
@@ -595,6 +604,7 @@ export default function VendorDashboard() {
                                         />
                                     )}
                                     {tab === 'notifications' && <NotificationsPanel />}
+                                    {tab === 'agreement' && <AgreementTab showToast={showToast} />}
                                 </>
                             )}
                         </div>

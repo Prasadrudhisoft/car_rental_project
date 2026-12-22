@@ -56,14 +56,14 @@ export function AuthProvider({ children }) {
         }
     };
 
-    const logout = async () => {
+    const logout = async ({ openLogin = false } = {}) => {
         try {
             const refresh = localStorage.getItem('refresh_token');
             await apiLogout(refresh);
         } catch { }
         localStorage.clear();
         setUser(null);
-        navigate('/');
+        navigate('/', openLogin ? { replace: true, state: { openLogin: true } } : undefined);
     };
 
     return (

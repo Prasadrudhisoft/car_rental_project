@@ -30,6 +30,7 @@ from car_rent.async_utils import enqueue
 
 from . import tasks as booking_tasks
 from .models import Booking, PaymentEvent
+from apps.users.vendor_status import exclude_frozen_vendors, vendor_is_frozen, VENDOR_FROZEN_MESSAGE
 
 logger = logging.getLogger(__name__)
 CENT = Decimal('0.01')
@@ -257,7 +258,16 @@ class PaymentService:
 
     # ── production: Razorpay ────────────────────────────────────────────────
     @classmethod
+    def _guard_vendor_frozen(cls, booking, payment_type):
+        """Block starting payment on an unpaid booking whose vendor was suspended.
+        Confirmed bookings (remaining/modification payments) are left alone."""
+        if booking.status == 'PENDING' and payment_type in ('advance', 'full') \
+                and vendor_is_frozen(booking.vendor_id):
+            raise PaymentError(VENDOR_FROZEN_MESSAGE, 409, 'vendor_unavailable')
+
+    @classmethod
     def initiate(cls, booking, payment_type):
+        cls._guard_vendor_frozen(booking, payment_type)
         if cls.mode() != 'razorpay':
             raise PaymentError('Online payments are not available right now.', 503, 'unavailable')
         snap = booking.pricing_snapshot or {}
@@ -360,6 +370,7 @@ class PaymentService:
     def pay_dummy(cls, booking, payment_type):
         if not cls.dummy_enabled():
             raise PaymentError('Not found.', 404, 'not_found')
+        cls._guard_vendor_frozen(booking, payment_type)
         return cls._settle(booking, payment_type, 'dummy', f'dummy_{uuid.uuid4().hex[:12]}')
 
     @classmethod

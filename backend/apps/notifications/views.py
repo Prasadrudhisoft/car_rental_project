@@ -78,7 +78,7 @@ class MarkAllReadView(APIView):
 class AdminSendNotificationView(APIView):
     """
     POST /api/notifications/admin/send/
-    Body: { target_type: 'user'|'role'|'all', user_id?, role?, title, message, link_url? }
+    Body: { target_type: 'user'|'role'|'segment'|'all', user_ids?: [int], role?, segment_id?, title, message, link_url? }
     """
     permission_classes = [IsAdminRole]
 
@@ -88,10 +88,16 @@ class AdminSendNotificationView(APIView):
         v = s.validated_data
 
         if v['target_type'] == 'user':
-            recipient = get_object_or_404(User, pk=v['user_id'])
-            notify(recipient, v['title'], v['message'], 'admin_broadcast',
-                   v.get('link_url', ''), created_by=request.user)
-            return Response({'message': 'Notification sent to 1 user(s).', 'recipient_count': 1}, status=201)
+            ids = v['user_ids']
+            recipients = list(User.objects.filter(pk__in=ids))
+            missing = sorted(set(ids) - {u.pk for u in recipients})
+            if missing:
+                return Response({'error': f'Unknown user id(s): {", ".join(map(str, missing))}.'}, status=404)
+            # One bulk insert: all selected users get it, or none do.
+            sent = notify_bulk(recipients, v['title'], v['message'], 'admin_broadcast',
+                               v.get('link_url', ''), created_by=request.user)
+            return Response({'message': f'Notification sent to {sent} user(s).', 'recipient_count': sent},
+                            status=201)
 
         count = None
         if v['target_type'] == 'segment':

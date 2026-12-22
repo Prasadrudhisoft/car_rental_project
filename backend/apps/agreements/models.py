@@ -19,7 +19,12 @@ class AgreementVersion(models.Model):
 
     version_tag examples: 'v1.0', 'v1.1', 'v2.0'
     """
-    version_tag   = models.CharField(max_length=20, unique=True,
+    AUDIENCES = [('customer', 'Customer'), ('vendor', 'Vendor')]
+
+    audience      = models.CharField(
+        max_length=10, choices=AUDIENCES, default='customer',
+        help_text="Who must accept this agreement. One version per audience can be active.")
+    version_tag   = models.CharField(max_length=20,
                                      help_text="e.g. 'v1.0', 'v2.1'")
     title         = models.CharField(max_length=200,
                                      default="Rental Agreement – Terms & Conditions")
@@ -53,6 +58,10 @@ class AgreementVersion(models.Model):
     class Meta:
         db_table = 'agreements_version'
         ordering = ['-created_at']
+        constraints = [
+            models.UniqueConstraint(fields=['audience', 'version_tag'],
+                                    name='uniq_agreement_audience_tag'),
+        ]
 
     def __str__(self):
         return f'{self.version_tag} {"[ACTIVE]" if self.is_active else ""} — {self.title}'
@@ -60,14 +69,16 @@ class AgreementVersion(models.Model):
     def save(self, *args, **kwargs):
         with transaction.atomic():
             if self.is_active:
-                AgreementVersion.objects.exclude(pk=self.pk).update(is_active=False)
+                AgreementVersion.objects.filter(audience=self.audience) \
+                    .exclude(pk=self.pk).update(is_active=False)
             super().save(*args, **kwargs)
         cache.delete('agreement:active')
+        cache.delete('agreement:active:vendor')
 
     @classmethod
-    def get_active(cls):
-        """Returns the currently active version, or None."""
-        return cls.objects.filter(is_active=True).first()
+    def get_active(cls, audience='customer'):
+        """Returns the currently active version for an audience, or None."""
+        return cls.objects.filter(is_active=True, audience=audience).first()
 
 
 class AgreementAcceptance(models.Model):

@@ -44,22 +44,49 @@ class VendorRegisterSerializer(serializers.ModelSerializer):
     password2     = serializers.CharField(write_only=True)
     business_name = serializers.CharField(write_only=True)
     gstin         = serializers.CharField(write_only=True, required=False, default='')
+    # Vendor Agreement acceptance, required while an active vendor agreement exists.
+    agreement_accepted   = serializers.BooleanField(write_only=True, required=False, default=False)
+    agreement_version_id = serializers.IntegerField(write_only=True, required=False, allow_null=True)
 
     class Meta:
         model  = User
         fields = ['email', 'phone', 'full_name', 'password', 'password2',
-                  'business_name', 'gstin']
+                  'business_name', 'gstin', 'agreement_accepted', 'agreement_version_id']
 
     def validate(self, attrs):
+        from apps.agreements.models import AgreementVersion
         if attrs['password'] != attrs.pop('password2'):
             raise serializers.ValidationError({'password2': 'Passwords do not match.'})
+        accepted   = attrs.pop('agreement_accepted', False)
+        version_id = attrs.pop('agreement_version_id', None)
+        active = AgreementVersion.get_active('vendor')
+        self._agreement_version = None
+        if active:
+            if not accepted:
+                raise serializers.ValidationError(
+                    {'agreement_accepted': 'You must read and accept the Vendor Agreement to register.'})
+            if version_id != active.id:
+                raise serializers.ValidationError({
+                    'agreement_version_id': 'The Vendor Agreement was updated. Please review the latest version and accept again.'})
+            self._agreement_version = active
         return attrs
 
     def create(self, validated_data):
+        from django.db import transaction
+        from apps.agreements.models import AgreementAcceptance
+        from apps.agreements.views import safe_ip, _get_user_agent
         business_name = validated_data.pop('business_name')
         gstin         = validated_data.pop('gstin', '')
-        user          = User.objects.create_user(role='vendor', **validated_data)
-        VendorProfile.objects.create(user=user, business_name=business_name, gstin=gstin)
+        with transaction.atomic():      # account, profile and acceptance succeed or fail together
+            user = User.objects.create_user(role='vendor', **validated_data)
+            VendorProfile.objects.create(user=user, business_name=business_name, gstin=gstin)
+            if self._agreement_version is not None:
+                request = self.context.get('request')
+                AgreementAcceptance.objects.create(
+                    user=user, agreement_version=self._agreement_version,
+                    ip_address=safe_ip(request) if request else None,
+                    user_agent=_get_user_agent(request) if request else '',
+                    acceptance_method='checkbox')
         return user
 
     def validate_email(self, value):
