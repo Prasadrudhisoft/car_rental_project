@@ -762,7 +762,7 @@ export default function AuthModal({ onClose, onSuccess }) {
                                 <InputField label="Email address" icon={mailIcon} type="email"
                                     value={form.email} onChange={s('email')} placeholder="you@example.com" required autoComplete="email" />
                                 <div className="am-role-pick" role="group" aria-label="Account type">
-                                    {[['', 'Auto'], ['customer', 'Customer'], ['vendor', 'Vendor'], ['admin', 'Admin']].map(([v, l]) => (
+                                    {[['customer', 'Customer'], ['vendor', 'Vendor']].map(([v, l]) => (
                                         <button key={v || 'auto'} type="button" className={loginRole === v ? 'active' : ''}
                                                 onClick={() => setLoginRole(v)}>{l}</button>
                                     ))}

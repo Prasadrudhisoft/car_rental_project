@@ -7,9 +7,8 @@ import Navbar        from '../../components/common/Navbar';
 
 // ── API ───────────────────────────────────────────────────────────────────────
 import {
-    getMyBookings, getMyBookingDetail,
+    getAllMyBookings, getMyBookingDetail,
     getLoyaltyBalance, getCustomerProfile,
-    getPendingReviews,
     getMySubmittedReviews,
 } from '../../services/api';
 
@@ -24,7 +23,6 @@ import KYCVerifyModal     from './modals/KYCVerifyModal';
 
 // ── Tabs ──────────────────────────────────────────────────────────────────────
 import BookingsTab  from './tabs/BookingsTab';
-import ReviewsTab   from './tabs/ReviewsTab';
 import MyReviewsTab from './tabs/MyReviewsTab';
 import LoyaltyTab   from './tabs/LoyaltyTab';
 import ProfileTab   from './tabs/ProfileTab';
@@ -42,7 +40,6 @@ export default function CustomerDashboard() {
     const [bookings,          setBookings]          = useState([]);
     const [loyalty,           setLoyalty]           = useState(null);
     const [profile,           setProfile]           = useState(null);
-    const [pendingReviews,    setPendingReviews]    = useState([]);
     const [submittedReviews,  setSubmittedReviews]  = useState([]);
 
     // ── UI state ──────────────────────────────────────────────────────────────
@@ -57,7 +54,7 @@ export default function CustomerDashboard() {
 
     // ── Modal open state ──────────────────────────────────────────────────────
     const [selectedBooking,        setSelectedBooking]        = useState(null);
-    const [selectedPendingReview,  setSelectedPendingReview]  = useState(null);
+    const [reviewBooking,          setReviewBooking]          = useState(null);
     const [selectedSubmittedReview,setSelectedSubmittedReview]= useState(null);
     const [kycModal,               setKycModal]               = useState(null);
     const [searchParams, setSearchParams] = useSearchParams();
@@ -81,13 +78,7 @@ export default function CustomerDashboard() {
     const loadSubmittedReviews = useCallback(async () => {
         setSubmittedReviewsLoading(true);
         try {
-            const { data: completedData } = await getMyBookings('COMPLETED');
-            const completedList = completedData.results || completedData;
-            const detailPromises = completedList
-                .slice(0, 20)
-                .map(b => getMyBookingDetail(b.id).then(r => r.data).catch(() => null));
-            const details = (await Promise.all(detailPromises)).filter(Boolean);
-            const { data } = await getMySubmittedReviews(details);
+            const { data } = await getMySubmittedReviews();
             setSubmittedReviews(data.results || []);
         } catch {
             showToast('Could not load submitted reviews.', 'error');
@@ -102,8 +93,7 @@ export default function CustomerDashboard() {
         setError('');
         try {
             if (t === 'bookings') {
-                const { data } = await getMyBookings();
-                setBookings(data.results || data);
+                setBookings(await getAllMyBookings());
 
             } else if (t === 'profile') {
                 const [p, l] = await Promise.all([
@@ -116,10 +106,6 @@ export default function CustomerDashboard() {
             } else if (t === 'loyalty') {
                 const { data } = await getLoyaltyBalance();
                 setLoyalty(data);
-
-            } else if (t === 'reviews') {
-                const { data } = await getPendingReviews();
-                setPendingReviews(data.pending_reviews || data.results || data);
 
             } else if (t === 'my-reviews') {
                 await loadSubmittedReviews();
@@ -135,9 +121,9 @@ export default function CustomerDashboard() {
 
     // Pre-load bookings + loyalty for hero KPIs on mount
     useEffect(() => {
-        Promise.all([getMyBookings(), getLoyaltyBalance()])
-            .then(([b, l]) => {
-                setBookings(b.data.results || b.data);
+        Promise.all([getAllMyBookings(), getLoyaltyBalance()])
+            .then(([all, l]) => {
+                setBookings(all);
                 setLoyalty(l.data);
             })
             .catch(() => {});
@@ -145,10 +131,12 @@ export default function CustomerDashboard() {
 
     useEffect(() => {
         const tabParam = searchParams.get('tab');
-        if (tabParam && tabParam !== tab) setTab(tabParam);
+        // the old "reviews" (write a review) tab is now part of My Bookings
+        const nextTab = tabParam === 'reviews' ? 'bookings' : tabParam;
+        if (nextTab && nextTab !== tab) setTab(nextTab);
         const highlight = searchParams.get('highlight');
         if (highlight) highlightRef.current = highlight;
-    }, [searchParams]);
+    }, [searchParams, location.key]); // eslint-disable-line react-hooks/exhaustive-deps
 
 
     useEffect(() => {
@@ -160,42 +148,55 @@ export default function CustomerDashboard() {
             next.delete('highlight');
             setSearchParams(next, { replace: true });
         }
-    }, [bookings, tab]);
+    }, [bookings, tab, searchParams]); // eslint-disable-line react-hooks/exhaustive-deps
 
     // ── Open booking detail (with caching) ───────────────────────────────────
     const openBookingDetail = async booking => {
         setSelectedBooking(booking);
-        if (!bookingDetails[booking.id]) {
-            setDetailLoading(true);
-            try {
-                const { data } = await getMyBookingDetail(booking.id);
-                setBookingDetails(prev => ({ ...prev, [booking.id]: data }));
-            } catch {
-                showToast('Could not load booking details.', 'error');
-            } finally {
-                setDetailLoading(false);
-            }
+        setDetailLoading(true);
+        try {
+            const { data } = await getMyBookingDetail(booking.id);
+            setBookingDetails(prev => ({ ...prev, [booking.id]: data }));
+        } catch {
+            showToast('Could not load booking details.', 'error');
+        } finally {
+            setDetailLoading(false);
         }
     };
 
     // ── Refresh booking after action (sign, pay, cancel, inspect) ────────────
     const refreshBooking = useCallback(async bookingId => {
         try {
-            const [detailRes, listRes] = await Promise.all([
+            const [detailRes, all] = await Promise.all([
                 getMyBookingDetail(bookingId),
-                getMyBookings(),
+                getAllMyBookings(),
             ]);
             setBookingDetails(prev => ({ ...prev, [bookingId]: detailRes.data }));
-            setBookings(listRes.data.results || listRes.data);
+            setBookings(all);
             setSelectedBooking(prev =>
                 prev?.id === bookingId
-                    ? { ...prev, ...(listRes.data.results?.find(b => b.id === bookingId) || {}) }
+                    ? { ...prev, ...(all.find(b => b.id === bookingId) || {}) }
                     : prev,
             );
         } catch {
             showToast('Could not refresh booking.', 'error');
         }
     }, [showToast]);
+
+    // ── Reviews, written and read from the booking itself ────────────────────
+    const writeReview = b => setReviewBooking({ ...b, booking_id: b.id });
+    const viewReview  = b => setSelectedSubmittedReview({
+        ...b.review,
+        booking_ref:     b.booking_ref,
+        vehicle_display: b.vehicle_display,
+        return_date:     b.return_date,
+    });
+    const reloadBookings = async () => {
+        try { setBookings(await getAllMyBookings()); } catch {}
+    };
+    // the list row is the fresh copy (it gains `review` after submitting)
+    const openedBooking = selectedBooking &&
+        (bookings.find(b => b.id === selectedBooking.id) || selectedBooking);
 
     // ── KYC verified callback ─────────────────────────────────────────────────
     const handleKYCVerified = async type => {
@@ -246,17 +247,18 @@ export default function CustomerDashboard() {
                     onRefresh={() => refreshBooking(selectedBooking.id)}
                     showToast={showToast}
                     onClose={() => setSelectedBooking(null)}
+                    review={openedBooking.review}
+                    onWriteReview={() => writeReview(openedBooking)}
+                    onViewReview={() => viewReview(openedBooking)}
                 />
             )}
 
             {/* Write review modal */}
-            {selectedPendingReview && (
+            {reviewBooking && (
                 <WriteReviewModal
-                    booking={selectedPendingReview}
-                    onClose={() => setSelectedPendingReview(null)}
-                    onSubmitted={bookingId =>
-                        setPendingReviews(p => p.filter(b => b.booking_id !== bookingId))
-                    }
+                    booking={reviewBooking}
+                    onClose={() => setReviewBooking(null)}
+                    onSubmitted={reloadBookings}
                     showToast={showToast}
                 />
             )}
@@ -317,13 +319,8 @@ export default function CustomerDashboard() {
                         <BookingsTab
                             bookings={bookings}
                             onViewBooking={openBookingDetail}
-                        />
-                    )}
-
-                    {!loading && tab === 'reviews' && (
-                        <ReviewsTab
-                            pendingReviews={pendingReviews}
-                            onWriteReview={row => setSelectedPendingReview(row)}
+                            onWriteReview={writeReview}
+                            onViewReview={viewReview}
                         />
                     )}
 

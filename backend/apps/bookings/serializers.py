@@ -78,6 +78,25 @@ class BookingListSerializer(serializers.ModelSerializer):
         return getattr(obj.customer, "full_name", None)
  
  
+class CustomerBookingListSerializer(BookingListSerializer):
+    """The customer's own list also carries the review, so it can be written or read from there."""
+    review = serializers.SerializerMethodField()
+
+    class Meta(BookingListSerializer.Meta):
+        fields = BookingListSerializer.Meta.fields + ['review']
+
+    def get_review(self, obj):
+        review = getattr(obj, 'review', None)
+        if not review:
+            return None
+        return {
+            'vendor_rating':  review.vendor_rating,
+            'vehicle_rating': review.vehicle_rating,
+            'review_text':    review.review_text,
+            'created_at':     review.created_at,
+        }
+
+
 class BookingDetailSerializer(serializers.ModelSerializer):
     """Full detail including add-ons, inspections, invoice."""
     booking_ref    = serializers.ReadOnlyField()

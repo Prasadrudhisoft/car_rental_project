@@ -1,0 +1,373 @@
+/* ═══════════════════════════════════════════════════════════════════
+   polish.css : visual finish based on hospital_erp "Patient Admissions",
+   in car_rental colours. Styling only: no layout or markup changes.
+   Import it AFTER design-system.css.
+   ═══════════════════════════════════════════════════════════════════ */
+
+/* ─── 0. Tokens (change these to tune the whole app) ───────────────── */
+:root {
+    --ui-ink: #002b36;                 /* headings, labels          */
+    --ui-teal: #0A9E87;                /* accents, focus            */
+    --ui-gradient: linear-gradient(135deg, #002b36, #00695c);
+    --ui-line: #d5ece8;                /* dividers                  */
+    --ui-field: #a9d9d1;               /* input borders             */
+    --ui-hover: #f3fbf9;               /* row / item hover          */
+    --ui-radius: 0px;                  /* buttons, inputs, tables, pop-ups */
+    --ui-card-radius: 16px;            /* cards                     */
+    --ui-shadow: 0 4px 12px rgba(0, 0, 0, .08);
+    --ui-shadow-lift: 0 10px 15px -3px rgba(0, 0, 0, .10), 0 4px 6px -2px rgba(0, 0, 0, .05);
+    --ds-font-display: var(--ds-font); /* one typeface everywhere   */
+}
+
+/* ─── 1. Typography ────────────────────────────────────────────────── */
+:root :is(h1, h2, h3, h4) { letter-spacing: 0; }
+
+:root :is(.vd-card__title, .cd-card__title, .admin-section-card__header h3,
+    .vd-sec-hd h2, .admin-sec-hd h2, .cd-modal__title, .agr-modal__title) {
+    color: var(--ui-ink);
+    font-weight: 700;
+}
+
+:root :is(.vd-form-field label, .cd-form-field label, .admin-form-field label,
+    .vd-field-label, .wz-label, .ntf-send-form__label, .asgn-form-field label) {
+    color: var(--ui-ink);
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* ─── 2. Buttons ───────────────────────────────────────────────────── */
+:root :is(.vd-btn, .cd-btn, .admin-btn, .agr-btn, .dt-action-btn, .dc-btn,
+    .vd-btn-primary, .vd-upload-btn, .vd-close-btn, .admin-form-submit,
+    .admin-certify-btn, .asgn-assign-btn, .asgn-bulk-assign-btn, .asgn-save-btn,
+    .asgn-cancel-btn, .asgn-edit-btn, .asgn-refresh-btn, .asgn-select-all-btn,
+    .asgn-clear-sel-btn, .dt-page-btn, .wizard-btn--back, .wizard-btn--next,
+    .wz-cta, .confirm-cta, .price-summary__cta, .am-submit, .seg-card__cta,
+    .model-card__cta, .search-widget__submit, .home__btn-primary, .home__btn-ghost,
+    .payment-due-banner__button, .ntf-send-form__submit,
+    .navbar__booking-btn, .navbar__logout-btn, .ntf-bell) {
+    border-radius: var(--ui-radius);
+    font-weight: 600;
+    letter-spacing: 0;
+    transition: background .3s ease, border-color .3s ease, color .3s ease,
+        box-shadow .3s ease, transform .3s ease;
+}
+
+/* sizes */
+:root :is(.vd-btn, .cd-btn, .admin-btn, .agr-btn, .admin-form-submit) {
+    min-height: 40px;
+    padding: 0 20px;
+    font-size: 14px;
+}
+:root :is(.vd-btn--sm, .cd-btn--sm, .admin-btn--sm, .agr-btn--sm, .dt-action-btn) {
+    min-height: 34px;
+    padding: 0 14px;
+    font-size: 13px;
+}
+:root :is(.vd-btn--xs, .cd-btn--xs) { min-height: 30px; padding: 0 12px; font-size: 12px; }
+:root .admin-btn.admin-btn--xs { min-height: 30px; min-width: 50px; width: 30px; padding: 0; font-size: 12px; justify-self: start; }
+
+/* primary: brand gradient */
+:root :is(.vd-btn--primary, .cd-btn--primary, .admin-btn--primary, .agr-btn--primary,
+    .vd-btn-primary, .vd-upload-btn, .admin-form-submit, .dt-action-btn--primary,
+    .asgn-assign-btn, .asgn-bulk-assign-btn, .asgn-save-btn, .ntf-send-form__submit) {
+    background: var(--ui-gradient);
+    border-color: transparent;
+    color: #fff;
+}
+
+/* secondary: soft grey, darkens on hover */
+:root :is(.vd-btn--ghost, .vd-btn--outline, .cd-btn--ghost, .cd-btn--outline,
+    .admin-btn--ghost, .agr-btn--ghost, .dt-action-btn--secondary, .dc-btn:not(.dc-btn--danger),
+    .vd-close-btn, .asgn-cancel-btn, .asgn-edit-btn, .asgn-refresh-btn,
+    .asgn-select-all-btn, .asgn-clear-sel-btn, .wizard-btn--back) {
+    background: linear-gradient(135deg, #f7f7f7, #e6e6e6);
+    border: 1px solid #cfcfcf;
+    color: #333;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, .8), 0 2px 5px rgba(0, 0, 0, .08);
+}
+:root :is(.vd-btn--ghost, .vd-btn--outline, .cd-btn--ghost, .cd-btn--outline,
+    .admin-btn--ghost, .agr-btn--ghost, .dt-action-btn--secondary, .dc-btn:not(.dc-btn--danger),
+    .vd-close-btn, .asgn-cancel-btn, .asgn-edit-btn, .asgn-refresh-btn,
+    .asgn-select-all-btn, .asgn-clear-sel-btn, .wizard-btn--back):hover:not(:disabled) {
+    background: #475569;
+    border-color: #475569;
+    color: #fff;
+}
+
+/* meaning colours: solid, like the View / Edit / Bed buttons */
+:root :is(.vd-btn--success, .admin-btn--success, .dt-action-btn--success) { background: #388e3c; border-color: #388e3c; color: #fff; }
+:root :is(.vd-btn--success, .admin-btn--success, .dt-action-btn--success):hover:not(:disabled) { background: #2e7d32; }
+:root :is(.admin-btn--warning, .dt-action-btn--warn) { background: #ef6c00; border-color: #ef6c00; color: #fff; }
+:root :is(.admin-btn--warning, .dt-action-btn--warn):hover:not(:disabled) { background: #e65100; }
+:root :is(.vd-btn--danger, .cd-btn--danger, .admin-btn--danger, .dt-action-btn--danger, .dc-btn--danger) { background: #d32f2f; border-color: #d32f2f; color: #fff; }
+:root :is(.vd-btn--danger, .cd-btn--danger, .admin-btn--danger, .dt-action-btn--danger, .dc-btn--danger):hover:not(:disabled) { background: #b71c1c; color: #fff; }
+:root :is(.vd-btn--danger-outline, .cd-btn--danger-outline) { background: #fff; border: 1px solid #d32f2f; color: #c62828; }
+:root :is(.vd-btn--danger-outline, .cd-btn--danger-outline):hover:not(:disabled) { background: #d32f2f; color: #fff; }
+
+/* lift on hover */
+:root :is(.vd-btn, .cd-btn, .admin-btn, .agr-btn, .dt-action-btn, .dc-btn, .vd-btn-primary,
+    .vd-upload-btn, .admin-form-submit, .asgn-assign-btn, .asgn-bulk-assign-btn,
+    .asgn-save-btn, .wizard-btn--next, .wz-cta, .confirm-cta, .price-summary__cta,
+    .am-submit, .ntf-send-form__submit):hover:not(:disabled) {
+    transform: translateY(-2px);
+    box-shadow: var(--ui-shadow);
+}
+:root :is(.vd-btn, .cd-btn, .admin-btn, .agr-btn, .dt-action-btn, .dc-btn):active:not(:disabled) { transform: scale(.98); }
+
+/* close (X) buttons: red square that turns on hover */
+:root :is(.cd-modal__close, .agr-modal__close, .am-close, .navbar__booking-close) {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 35px;
+    height: 35px;
+    flex-shrink: 0;
+    background: #f44336;
+    border: none;
+    border-radius: var(--ui-radius);
+    color: #fff;
+    transition: background .3s ease, transform .3s ease;
+}
+:root :is(.cd-modal__close, .agr-modal__close, .am-close, .navbar__booking-close):hover:not(:disabled) {
+    background: #d32f2f;
+    color: #fff;
+    transform: rotate(90deg);
+}
+
+/* admin pop-up "Close" buttons are styled inline in JSX, so these need !important */
+:root .admin-modal__head > button {
+    min-height: 35px;
+    background: #f44336 !important;
+    border-color: #f44336 !important;
+    border-radius: var(--ui-radius) !important;
+    color: #fff !important;
+    font-weight: 600 !important;
+    transition: filter .3s ease;
+}
+:root .admin-modal__head > button:hover { filter: brightness(.88); }
+
+/* ─── 3. Filters, tabs, pills ──────────────────────────────────────── */
+:root :is(.cd-filter-btn, .vd-filter-btn, .vd-subtab, .adm-mob-pill, .cd-mob-bookings__pill,
+    .ntf-pill, .dt-filter-pill__btn, .cd-filter-dropdown__trigger, .dt-clear-all,
+    .am-tab, .am-role-pick button, .payment-type-btn, .payment-method-btn) {
+    border-radius: var(--ui-radius);
+    font-weight: 600;
+    transition: background .2s ease, border-color .2s ease, color .2s ease;
+}
+:root :is(.cd-filter-btn, .vd-filter-btn, .vd-subtab) { min-height: 36px; padding: 0 16px; font-size: 13px; }
+:root :is(.cd-filter-btn.active, .vd-filter-btn.active, .vd-subtab.active,
+    .adm-mob-pill--active, .cd-mob-bookings__pill--active, .ntf-pill--active) {
+    background: var(--ui-gradient);
+    border-color: transparent;
+    color: #fff;
+}
+
+/* ─── 4. Inputs and dropdowns ──────────────────────────────────────── */
+:root :is(.vd-input, .vd-select, .vd-textarea, .cd-input, .cd-textarea, .wz-input, .wz-select,
+    .admin-search-input, .admin-note-input, .admin-doc-note-input, .admin-form-field input,
+    .admin-form-field select, .admin-form-field textarea, .admin-config-edit input,
+    .dt-search__input, .asgn-search-input, .asgn-admin-select, .asgn-form-field input,
+    .asgn-form-field select, .ntf-send-form select, .ntf-send-form input,
+    .ntf-send-form textarea, .adm-mob-search, .cd-mob-bookings__search, .vcard-status-select,
+    .vd-map-picker__search, .am-field__input, .agr-otp-input,
+    .search-field input, .search-field select) {
+    border: 1.5px solid var(--ui-field);
+    border-radius: var(--ui-radius);
+    transition: border-color .3s ease, box-shadow .3s ease;
+}
+:root :is(.vd-input, .vd-select, .vd-textarea, .cd-input, .cd-textarea, .wz-input, .wz-select,
+    .admin-search-input, .admin-note-input, .admin-doc-note-input, .admin-form-field input,
+    .admin-form-field select, .admin-form-field textarea, .admin-config-edit input,
+    .dt-search__input, .asgn-search-input, .asgn-admin-select, .asgn-form-field input,
+    .asgn-form-field select, .ntf-send-form select, .ntf-send-form input,
+    .ntf-send-form textarea, .adm-mob-search, .cd-mob-bookings__search, .vcard-status-select,
+    .vd-map-picker__search, .am-field__input, .agr-otp-input,
+    .search-field input, .search-field select):focus {
+    outline: none;
+    border-color: var(--ui-teal);
+    box-shadow: 0 0 6px rgba(10, 158, 135, .35);
+}
+:root .dt-search__input { min-height: 40px; padding: 9px 34px; font-size: 14px; }
+:root :is(.dt-filter-pill__btn, .cd-filter-dropdown__trigger) { min-height: 40px; border: 1.5px solid var(--ui-field); }
+
+:root :is(.dt-filter-pill__menu, .cd-filter-dropdown__menu, .ntf-dropdown) {
+    border: 1px solid var(--ui-field);
+    border-radius: var(--ui-radius);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .15);
+}
+:root :is(.dt-filter-pill__item, .cd-filter-dropdown__item) {
+    padding: 10px 12px;
+    border-radius: 0;
+    font-size: 13px;
+}
+:root :is(.dt-filter-pill__item, .cd-filter-dropdown__item):hover { background: var(--ui-hover); }
+
+/* ─── 5. Tables ────────────────────────────────────────────────────── */
+:root .dt-wrapper {
+    overflow: visible;
+    min-width: 0;
+    border: none;
+    border-radius: var(--ui-radius);
+    box-shadow: var(--ui-shadow);
+}
+:root .dt-toolbar { padding: 14px 16px; border-bottom: 2px solid var(--ui-line); }
+:root .dt-table thead { background: var(--ui-gradient); }
+:root .dt-table .dt-th {
+    background: transparent;
+    border-bottom: none;
+    color: #fff;
+    padding: 14px 10px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+:root .dt-table .dt-th :is(span, svg), :root .dt-table .dt-th--sortable:hover { color: #fff; }
+:root .dt-table .dt-td { padding: 14px 10px; font-size: 13px; vertical-align: middle; }
+:root .dt-table tbody tr { border-bottom: 1px solid var(--ui-line); transition: background .2s ease; }
+:root .dt-table tbody tr:hover, :root .dt-table tbody tr:hover .dt-td { background: var(--ui-hover); }
+:root .dt-pagination { border-top: 2px solid var(--ui-line); }
+
+:root :is(.admin-data-table__header, .admin-booking-table__header, .vd-network-table__head) {
+    background: var(--ui-gradient);
+    border: none;
+    border-radius: var(--ui-radius);
+    color: #fff;
+    padding: 12px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
+    text-transform: none;
+}
+:root :is(.admin-data-table__header, .admin-booking-table__header, .vd-network-table__head) * { color: #fff; }
+:root :is(.admin-data-table__row, .admin-booking-table__row, .vd-network-table__row):hover { background: var(--ui-hover); }
+
+/* ─── 6. Badges ────────────────────────────────────────────────────── */
+:root :is(.vd-badge, .admin-badge, .admin-status-badge, .admin-role-badge, .dt-badge,
+    .wz-badge, .cd-kyc-badge, .asgn-badge, .agr-version-badge, .user-card__kyc-badge,
+    .bk-card__tag, .bk-card__pay-pill, .bk-modal__pay-badge) {
+    border-radius: var(--ui-radius);
+    padding: 4px 10px;
+    font-size: 11.5px;
+    font-weight: 600;
+}
+:root .admin-status-badge--sm { padding: 3px 8px; font-size: 10.5px; }
+
+/* ─── 7. Cards ─────────────────────────────────────────────────────── */
+:root :is(.vd-card, .cd-card, .admin-section-card, .wz-card, .addons-section, .promo-section,
+    .confirm-card, .confirm-summary, .price-summary, .addons-recap, .vsp__filters,
+    .cmp__sidebar, .vd-detail-panel, .agr-history, .admin-kpi-card, .admin-mini-stat,
+    .admin-vendor-card, .admin-vehicle-card, .admin-user-card, .admin-promo-card,
+    .admin-handover-card, .admin-segment-card, .user-card, .bk-card, .vcard-v2,
+    .vd-vehicle-card, .vd-doc-card, .vd-booking-row, .vd-kyc-gate, .cd-booking-card,
+    .cd-review-card, .cd-submitted-review-card, .cd-mob-booking-card, .adm-mob-card,
+    .asgn-admin-card, .asgn-summary-card, .asgn-readonly-card, .ntf-card, .seg-card,
+    .model-card, .addon-card, .vsp__vendor-card) {
+    border-radius: var(--ui-card-radius);
+}
+:root :is(.vd-card, .cd-card, .admin-section-card, .admin-kpi-card, .admin-mini-stat) {
+    border: 2px solid #e2e8f0;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, .08);
+}
+:root :is(.vd-card__head, .admin-section-card__header, .cd-card__head) { row-gap: 8px; }
+
+/* stat cards: coloured left edge and lift */
+:root :is(.admin-kpi-card, .admin-mini-stat) {
+    border-left: 4px solid var(--ui-teal);
+    transition: transform .3s ease, box-shadow .3s ease;
+}
+:root :is(.admin-kpi-card, .admin-mini-stat):hover { transform: translateY(-4px); box-shadow: var(--ui-shadow-lift); }
+
+/* clickable cards: lift and teal border */
+:root :is(.admin-vendor-card--clickable, .user-card, .bk-card, .adm-mob-card, .seg-card,
+    .model-card, .addon-card, .vsp__vendor-card) {
+    transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease;
+}
+:root :is(.admin-vendor-card--clickable, .user-card, .bk-card, .seg-card, .model-card,
+    .addon-card, .vsp__vendor-card):hover {
+    transform: translateY(-4px);
+    box-shadow: var(--ui-shadow-lift);
+    border-color: var(--ui-teal);
+}
+
+:root :is(.cd__hero, .vd__hero, .admin-dash__hero) { border-radius: var(--ui-card-radius); }
+:root :is(.cd__kpi, .vd__kpi) { border-radius: 10px; }
+
+:root :is(.vd-info-group, .cd-info-group) { border-color: var(--ui-line); border-radius: var(--ui-radius); }
+:root :is(.vd-info-group__title, .cd-info-group__title, .admin-modal__section-label,
+    .bk-modal__section-hd, .confirm-section h3) {
+    color: var(--ui-ink);
+    border-bottom: 2px solid var(--ui-line);
+}
+
+/* ─── 8. Pop-ups ───────────────────────────────────────────────────── */
+:root :is(.vd-modal-overlay, .admin-modal-overlay, .cd-modal-backdrop, .agr-backdrop,
+    .am-backdrop, .asgn-modal-overlay, .navbar__booking-overlay, .dc-backdrop, .mb-backdrop) {
+    background: rgba(0, 0, 0, .6);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+:root :is(.vd-modal, .admin-modal, .cd-modal, .agr-modal, .am-modal, .asgn-modal, .dc-modal,
+    .mb-modal, .bk-modal, .user-modal, .navbar__booking-panel) {
+    border-radius: var(--ui-radius);
+}
+:root :is(.vd-modal__head, .admin-modal__head, .cd-modal__head, .agr-modal__head,
+    .asgn-modal__head, .mb-head) {
+    padding: 20px 24px;
+    border-bottom: 2px solid var(--ui-line);
+}
+:root :is(.cd-modal__foot, .agr-modal__foot, .asgn-modal__actions, .admin-modal__actions, .mb-foot) {
+    border-top: 2px solid var(--ui-line);
+    gap: 12px;
+}
+
+/* ─── 9. Messages and empty states ─────────────────────────────────── */
+:root :is(.vd-error, .cd-error, .admin-error, .wizard-error, .am-alert--error) {
+    border: none;
+    border-left: 4px solid #c62828;
+    border-radius: var(--ui-radius);
+    background: #ffebee;
+    color: #c62828;
+    padding: 12px 20px;
+    font-weight: 500;
+}
+:root :is(.vd-toast, .cd-toast) { border-radius: var(--ui-radius); }
+
+/* ─── 10. Responsive ───────────────────────────────────────────────── */
+/* the sidebar takes 270px, so the stat boxes need a row of their own sooner */
+@media (min-width: 769px) and (max-width: 1280px) {
+    :root :is(.cd__hero-body, .vd__hero-body, .admin-dash__hero-body) { flex-direction: column; align-items: stretch; }
+    :root :is(.cd__kpis, .vd__kpis, .admin-dash__kpis) {
+        flex: none;
+        width: 100%;
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        justify-content: stretch;
+    }
+    :root :is(.cd__hero-left, .vd__hero-left, .admin-dash__hero-left) { justify-content: flex-start; }
+}
+
+@media (max-width: 768px) {
+    /* KYC notice: text on top, button underneath */
+    :root .vd-kyc-gate { flex-wrap: wrap; padding: 20px 16px; gap: 12px; }
+    :root .vd-kyc-gate__body { min-width: 0; flex: 1 1 200px; }
+    :root .vd-kyc-gate > .vd-btn { width: 100%; white-space: normal; }
+
+    :root .vd-kyc-overview-warn > div { flex-wrap: wrap; }
+    :root .vd-kyc-overview-warn > div > div { flex: 1 1 180px; min-width: 0; }
+    :root .vd-kyc-overview-warn .vd-btn { width: 100%; }
+
+    :root :is(.vd-modal__head, .admin-modal__head, .cd-modal__head, .agr-modal__head,
+        .asgn-modal__head, .mb-head) { padding: 16px; }
+    :root :is(.vd-btn, .cd-btn, .admin-btn, .agr-btn) { padding: 0 16px; white-space: normal; text-align: center; }
+    :root :is(.cd-filter-btn, .vd-filter-btn, .vd-subtab) { min-height: 38px; }
+
+    /* settings search and category pills: stack instead of squeezing */
+    :root .cd-filter-bar { flex-wrap: wrap; }
+    :root .cd-filter-bar > :is(.admin-search-input, .adm-mob-pills) { flex: 1 1 100%; min-width: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    :root :is(button, a, .admin-kpi-card, .admin-mini-stat, .seg-card, .model-card):hover { transform: none; }
+}

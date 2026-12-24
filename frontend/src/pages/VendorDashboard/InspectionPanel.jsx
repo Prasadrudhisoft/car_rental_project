@@ -102,7 +102,7 @@ export default function InspectionPanel({
                 const { data } = await signInspection(bookingId, 'pickup', 'generate', null);
                 setVendorOtpDisplay(data.otp_code);
                 setOtpSent(true);
-                showToast('OTP generated! Share with the customer.', 'success');
+                showToast('OTP generated and sent to the customer\'s notifications.', 'success');
             } catch (e) { showToast(e.response?.data?.error || 'Failed.', 'error'); }
             setOtpBusy(false);
         };
@@ -142,7 +142,7 @@ export default function InspectionPanel({
                             </button>
                         ) : (
                             <div style={{ background: '#D1FAE5', border: '1px solid #6EE7B7', borderRadius: 10, padding: '16px', textAlign: 'center' }}>
-                                <p style={{ fontSize: 12, color: '#059669', marginBottom: 10, fontWeight: 600 }}>Share this OTP with the customer:</p>
+                                <p style={{ fontSize: 12, color: '#059669', marginBottom: 10, fontWeight: 600 }}>Sent to the customer's Notifications tab:</p>
                                 <div style={{ fontSize: 36, fontWeight: 800, letterSpacing: 10, fontFamily: 'monospace', color: '#059669' }}>{vendorOtpDisplay}</div>
                                 <button className="vd-btn vd-btn--ghost vd-btn--sm" style={{ marginTop: 10 }} onClick={handleGenerateOtp} disabled={otpBusy}>Generate New OTP</button>
                             </div>
@@ -202,7 +202,7 @@ export default function InspectionPanel({
                             </div>
                         )}
                         <div>
-                            <p style={{ fontSize: 12, color: 'var(--vm)', marginBottom: 8, fontWeight: 600 }}>Enter 6-digit OTP from customer:</p>
+                            <p style={{ fontSize: 12, color: 'var(--vm)', marginBottom: 8, fontWeight: 600 }}>Enter the 6-digit OTP (also in your Notifications tab):</p>
                             <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
                                 <input
                                     className="vd-input"

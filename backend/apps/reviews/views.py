@@ -129,6 +129,29 @@ class VehicleReviewListView(generics.ListAPIView):
         ).select_related("customer").order_by("-created_at")
  
  
+class MyReviewListView(APIView):
+    """GET /api/reviews/mine/ : every review the logged-in customer has submitted."""
+    permission_classes = [IsCustomerRole]
+
+    def get(self, request):
+        reviews = (Review.objects.filter(customer=request.user)
+                   .select_related('booking', 'vehicle').order_by('-created_at'))
+        return Response({'results': [
+            {
+                'id':              r.id,
+                'booking_id':      r.booking_id,
+                'booking_ref':     r.booking.booking_ref,
+                'vehicle_display': f'{r.vehicle.year} {r.vehicle.make} {r.vehicle.model}',
+                'return_date':     str(r.booking.return_date),
+                'vendor_rating':   r.vendor_rating,
+                'vehicle_rating':  r.vehicle_rating,
+                'review_text':     r.review_text,
+                'created_at':      r.created_at,
+            }
+            for r in reviews
+        ]})
+
+
 class PendingReviewView(APIView):
     """
     GET /api/reviews/pending/

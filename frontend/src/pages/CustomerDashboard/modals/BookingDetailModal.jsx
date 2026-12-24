@@ -16,6 +16,7 @@ const SEG_ICON = seg =>
 export default function BookingDetailModal({
     booking, detail, loading: detailLoading,
     onRefresh, showToast, onClose,
+    review, onWriteReview, onViewReview,
 }) {
     const [showPayment,   setShowPayment]   = useState(false);
     const [showInvoice,   setShowInvoice]   = useState(false);
@@ -293,6 +294,18 @@ export default function BookingDetailModal({
                                     />
                                 </div>
                             </div>
+
+                            {/* Review */}
+                            {booking.status === 'COMPLETED' && (
+                                <div className="cd-booking-actions">
+                                    <button
+                                        className={`cd-btn cd-btn--sm ${review ? 'cd-btn--ghost' : 'cd-btn--primary'}`}
+                                        onClick={review ? onViewReview : onWriteReview}
+                                    >
+                                        {review ? '★ View your review' : '★ Write a review'}
+                                    </button>
+                                </div>
+                            )}
 
                             {/* Action bar */}
                             <div className="cd-booking-actions">

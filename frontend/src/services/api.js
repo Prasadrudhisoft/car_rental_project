@@ -160,6 +160,16 @@ export const createBooking = (data) =>
   api.post("/bookings/create/", data);
 export const getMyBookings = (status) =>
   api.get("/bookings/my/", { params: status ? { status } : {} });
+// every page of the customer's bookings (the list is paginated on the server)
+export const getAllMyBookings = async () => {
+  const all = [];
+  for (let page = 1; ; page += 1) {
+    const { data } = await api.get("/bookings/my/", { params: { page } });
+    if (!data.results) return data;
+    all.push(...data.results);
+    if (!data.next) return all;
+  }
+};
 export const getMyBookingDetail = (id) =>
   api.get(`/bookings/my/${id}/`);
 export const cancelBooking = (id, reason) =>
@@ -376,36 +386,7 @@ export const verifyKYCEmailOTP = (email, code) => api.post("/otp/verify/", { ema
 // NEW: Customer submitted reviews (read-only listing of own reviews)
 // ════════════════════════════════════════════════════════════════════════
 
-/**
- * Fetch all reviews submitted by the currently logged-in customer.
- *
- * The existing backend has no dedicated "my reviews" endpoint, so we
- * derive the list by fetching completed bookings.  Each completed
- * booking's detail includes a `review` sub-object when present.
- *
- * We accept a pre-loaded list of completed booking details to avoid
- * redundant network calls from the dashboard, or fetch them here.
- *
- * Usage in CustomerDashboard:
- *   const reviews = await getMySubmittedReviews(completedBookingDetails);
- */
-export const getMySubmittedReviews = async (completedBookingDetails = []) => {
-  // Extract reviews from already-fetched booking detail objects
-  const reviews = completedBookingDetails
-    .filter(b => b.review)
-    .map(b => ({
-      booking_id:      b.id,
-      booking_ref:     b.booking_ref,
-      vehicle_display: b.vehicle_display ||
-        `${b.vehicle?.year || ''} ${b.vehicle?.make || ''} ${b.vehicle?.model || ''}`.trim(),
-      return_date:     b.return_date,
-      vendor_rating:   b.review.vendor_rating,
-      vehicle_rating:  b.review.vehicle_rating,
-      review_text:     b.review.review_text,
-      created_at:      b.review.created_at,
-    }));
-  return { data: { results: reviews } };
-};
+export const getMySubmittedReviews = () => api.get("/reviews/mine/");
 
 
 // ════════════════════════════════════════════════════════════════════════

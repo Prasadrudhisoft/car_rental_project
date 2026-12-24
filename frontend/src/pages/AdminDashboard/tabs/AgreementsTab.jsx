@@ -228,7 +228,7 @@ export default function AgreementsTab({
                             <div style={{ flex:1 }}>
                                 <div style={{ display:"flex", alignItems:"center", gap:10, marginBottom:4, flexWrap:"wrap" }}>
                                     <span style={{ fontFamily:"DM Mono,monospace", fontSize:14, fontWeight:700, color:v.is_active?"#0A9E87":"#111827" }}>{v.version_tag}</span>
-                                    <span style={{ background:v.audience==="vendor"?"#EDE9FE":"#E0F2FE", color:v.audience==="vendor"?"#6D28D9":"#0369A1", fontSize:10, fontWeight:700, padding:"2px 8px", borderRadius:999 }}>{v.audience==="vendor"?"Vendor":"Customer"}</span>
+                                    <span style={{ background:v.audience==="vendor"?"#EDE9FE":"#E0F2FE", color:v.audience==="vendor"?"#6D28D9":"#0369A1", fontSize:12, fontWeight:700, padding:"2px 8px", borderRadius:999 }}>{v.audience==="vendor"?"Vendor":"Customer"}</span>
                                     {v.is_active && <span style={{ background:"#0DB89E", color:"#fff", fontSize:9, fontWeight:800, padding:"2px 8px", borderRadius:999 }}>LIVE</span>}
                                     <span style={{ background:v.acceptance_count>0?"#DBEAFE":"#F3F4F6", color:v.acceptance_count>0?"#1D4ED8":"#6B7280", fontSize:10, fontWeight:700, padding:"2px 8px", borderRadius:999 }}>
                                         {v.acceptance_count} signed

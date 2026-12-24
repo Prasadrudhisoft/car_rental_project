@@ -4,12 +4,15 @@ import {
     getNotifications, getUnreadNotificationCount,
     markNotificationRead, markAllNotificationsRead,
 } from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
+import { notificationTarget } from '../../utils/notificationLink';
 import './Notifications.css';
 
 const POLL_MS = 30000;
 
 export default function NotificationBell() {
     const navigate = useNavigate();
+    const { user } = useAuth();
     const [open, setOpen] = useState(false);
     const [unreadCount, setUnreadCount] = useState(0);
     const [items, setItems] = useState([]);
@@ -66,7 +69,8 @@ export default function NotificationBell() {
             setUnreadCount((c) => Math.max(0, c - 1));
         }
         setOpen(false);
-        if (n.link_url) navigate(n.link_url);
+        const target = notificationTarget(n.link_url, user?.role);
+        if (target) navigate(target);
     };
 
     const handleMarkAll = async () => {

@@ -165,7 +165,7 @@ export default function InspectionPanel({
                         }}>
                             <strong>Enter OTP from Vendor</strong>
                             <p style={{ marginTop: 4, fontSize: 12, color: '#1D4ED8' }}>
-                                Ask the vendor for the OTP to start your trip.
+                                The OTP the vendor generates appears in your Notifications tab. Enter it to start your trip.
                             </p>
                         </div>
                         <div style={{ display: 'flex', gap: 8, alignItems: 'center', flexWrap: 'wrap' }}>
@@ -205,7 +205,7 @@ export default function InspectionPanel({
             try {
                 const { data } = await signInspection(bookingId, 'return', 'generate', null);
                 setVendorOtpDisplay(data.otp_code);
-                showToast('OTP generated! Share with the vendor.');
+                showToast('OTP generated and sent to the vendor\'s notifications.');
             } catch (e) {
                 showToast(e.response?.data?.error || 'Failed.', 'error');
             }
@@ -296,7 +296,7 @@ export default function InspectionPanel({
                                 borderRadius: 10, padding: '16px', textAlign: 'center',
                             }}>
                                 <p style={{ fontSize: 12, color: '#059669', marginBottom: 10, fontWeight: 600 }}>
-                                    Share this OTP with the vendor:
+                                    Sent to the vendor's Notifications tab:
                                 </p>
                                 <div style={{
                                     fontSize: 36, fontWeight: 800,

@@ -6,6 +6,8 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { getNotifications, markNotificationRead, markAllNotificationsRead } from '../../services/api';
+import { useAuth } from '../../context/AuthContext';
+import { notificationTarget } from '../../utils/notificationLink';
 import './Notifications.css';
 
 const TYPE_ICON = {
@@ -19,6 +21,7 @@ const TYPE_ICON = {
 
 export default function NotificationsPanel() {
     const navigate = useNavigate();
+    const { user } = useAuth();
     const [items, setItems] = useState([]);
     const [filter, setFilter] = useState(''); // '' | 'unread'
     const [loading, setLoading] = useState(true);
@@ -34,12 +37,24 @@ export default function NotificationsPanel() {
 
     useEffect(() => { load(); }, [load]);
 
+    // pick up new notifications (e.g. an OTP) while this tab is open
+    useEffect(() => {
+        const timer = setInterval(async () => {
+            try {
+                const { data } = await getNotifications(filter === 'unread' ? { is_read: 'false' } : {});
+                setItems(data.results || data);
+            } catch { /* try again next time */ }
+        }, 10000);
+        return () => clearInterval(timer);
+    }, [filter]);
+
     const handleClick = async (n) => {
         if (!n.is_read) {
             try { await markNotificationRead(n.id); } catch {}
             setItems((p) => p.map((x) => (x.id === n.id ? { ...x, is_read: true } : x)));
         }
-        if (n.link_url) navigate(n.link_url);
+        const target = notificationTarget(n.link_url, user?.role);
+        if (target) navigate(target);
     };
 
     const handleMarkAll = async () => {

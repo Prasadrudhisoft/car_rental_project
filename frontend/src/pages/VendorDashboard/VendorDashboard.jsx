@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback, useRef } from 'react';
-import { useSearchParams } from 'react-router-dom';
+import { useSearchParams, useLocation } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import { Sidebar }  from '../../components/common/Navbar';
 import Navbar        from '../../components/common/Navbar';
@@ -121,6 +121,7 @@ export default function VendorDashboard() {
     }, []);
 
     const [searchParams, setSearchParams] = useSearchParams();
+    const location = useLocation();
     const highlightRef = useRef(null);
 
     useEffect(() => {
@@ -219,18 +220,19 @@ export default function VendorDashboard() {
         if (tabParam && tabParam !== tab) setTab(tabParam);
         const highlight = searchParams.get('highlight');
         if (highlight) highlightRef.current = highlight;
-    }, [searchParams]);
+    }, [searchParams, location.key]); // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         if (tab === 'bookings' && highlightRef.current && bookings.length > 0) {
             const match = bookings.find((b) => String(b.id) === String(highlightRef.current));
-            if (match) openBookingDetail(match);
+            // the list only holds the newest page, so open an older booking by its id
+            openBookingDetail(match || { id: Number(highlightRef.current) });
             highlightRef.current = null;
             const next = new URLSearchParams(searchParams);
             next.delete('highlight');
             setSearchParams(next, { replace: true });
         }
-    }, [bookings, tab]);
+    }, [bookings, tab, searchParams]); // eslint-disable-line react-hooks/exhaustive-deps
 
     useEffect(() => {
         if (tab === 'fleet' && highlightRef.current && vehicles.length > 0) {

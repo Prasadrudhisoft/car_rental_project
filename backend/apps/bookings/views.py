@@ -15,9 +15,11 @@ from apps.vehicles.models import Vehicle, VehicleAvailability
 from .models import Booking, AddOn, InspectionRecord, InspectionPhoto, Invoice, PaymentEvent
 from .pricing import calculate_price, get_addon_price
 from .serializers import (
-    BookingDetailSerializer, BookingListSerializer,
+    BookingDetailSerializer, BookingListSerializer, CustomerBookingListSerializer,
     InspectionRecordSerializer, InspectionPhotoSerializer, InvoiceSerializer,
 )
+from apps.notifications.models import Notification
+from apps.notifications.utils import notify
 from apps.logistics.capacity import ReturnCapacityConflict, validate_return_location, release_return_slot
 import logging
 from django.core.cache import cache
@@ -603,14 +605,14 @@ class OneWayFeeView(APIView):
  
 class CustomerBookingListView(generics.ListAPIView):
     """GET /api/bookings/my/ — customer sees their own bookings"""
-    serializer_class   = BookingListSerializer
+    serializer_class   = CustomerBookingListSerializer
     permission_classes = [IsCustomerRole]
  
     def get_queryset(self):
         sweep_no_shows(Booking.objects.filter(customer=self.request.user), limit=50)
         qs = Booking.objects.filter(
             customer=self.request.user
-        ).select_related("vehicle", "pickup_location", "return_location").prefetch_related("addons")
+        ).select_related("vehicle", "pickup_location", "return_location", "review").prefetch_related("addons")
         st = self.request.query_params.get('status')
         return qs.filter(status=st) if st else qs
  
@@ -791,6 +793,7 @@ class InspectionSignView(APIView):
                     inspection=record, otp_code=generated_otp,
                     expires_at=dj_timezone.now() + timedelta(minutes=10),
                 )
+                self._notify_otp(booking, insp_type, generated_otp)
             return Response({
                 'message':    'Share this OTP with the customer to complete pickup.' if insp_type == 'PICKUP'
                               else 'Share this OTP with the vendor to complete drop-off.',
@@ -852,6 +855,25 @@ class InspectionSignView(APIView):
             'vendor_signed':   True,
             'booking_status':  booking.status,
         })
+
+    @staticmethod
+    def _notify_otp(booking, insp_type, otp):
+        """Puts the OTP in the Notifications tab of the person who has to type it in."""
+        if insp_type == 'PICKUP':
+            recipient, role, action, sender = booking.customer, 'customer', 'pickup', 'vendor'
+        else:
+            recipient, role, action, sender = booking.vendor, 'vendor', 'drop-off', 'customer'
+        title = f'{action.capitalize()} OTP for {booking.booking_ref}'
+        link  = f'/{role}?tab=bookings&highlight={booking.pk}'
+        until = dj_timezone.localtime(dj_timezone.now() + timedelta(minutes=10)).strftime('%I:%M %p')
+        # a new OTP replaces the old one, so never leave a dead code in the list
+        Notification.objects.filter(recipient=recipient, title=title, link_url=link).delete()
+        notify(
+            recipient, title=title,
+            message=(f'Your {action} OTP is {otp}. The {sender} generated it for booking '
+                     f'{booking.booking_ref}. Enter it to complete the {action}. Valid until {until}.'),
+            link_url=link,
+        )
 
     @staticmethod
     def _credit_loyalty_points(booking):

@@ -3131,3 +3131,8 @@
 }
 
 @media (max-width: 480px) { .cd-loc-map { height: 200px; } }
+/* ── Review actions inside My Bookings ──────────────────────────────── */
+/* two buttons are stacked so the table does not get wider */
+.cd-bookings-desktop .dt-actions-cell { flex-direction: column; align-items: flex-end; gap: 6px; }
+.cd-mob-booking-item { display: flex; flex-direction: column; gap: 6px; }
+.cd-mob-booking-item__review { width: 100%; justify-content: center; }

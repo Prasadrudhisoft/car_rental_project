@@ -4,7 +4,7 @@ import { StatusBadge } from '../cdShared';
 import { STATUS_CLR, fmtDate } from '../cdConstants';
 
 // ── Mobile-only booking card ──────────────────────────────────────────────────
-function MobileBookingCard({ booking, onViewBooking }) {
+function MobileBookingCard({ booking, onViewBooking, onWriteReview, onViewReview }) {
     const vehicle =
         booking.vehicle_display ||
         `${booking.vehicle?.make || ''} ${booking.vehicle?.model || ''}`.trim() ||
@@ -12,6 +12,7 @@ function MobileBookingCard({ booking, onViewBooking }) {
     const plate = booking.vehicle?.plate_number || '';
 
     return (
+        <div className="cd-mob-booking-item">
         <button
             className="cd-mob-booking-card"
             onClick={() => onViewBooking(booking)}
@@ -54,6 +55,16 @@ function MobileBookingCard({ booking, onViewBooking }) {
                 <span className="cd-mob-booking-card__chevron" aria-hidden="true">›</span>
             </div>
         </button>
+        {booking.status === 'COMPLETED' && (
+            <button
+                type="button"
+                className={`cd-btn cd-btn--sm ${booking.review ? 'cd-btn--ghost' : 'cd-btn--primary'} cd-mob-booking-item__review`}
+                onClick={() => (booking.review ? onViewReview : onWriteReview)(booking)}
+            >
+                {booking.review ? '★ View your review' : '★ Write a review'}
+            </button>
+        )}
+        </div>
     );
 }
 
@@ -68,7 +79,7 @@ const STATUS_OPTIONS = [
     { value: 'NO_SHOW',   label: 'No-show'   },
 ];
 
-function MobileBookingList({ bookings, onViewBooking }) {
+function MobileBookingList({ bookings, onViewBooking, onWriteReview, onViewReview }) {
     const [search,       setSearch]       = useState('');
     const [statusFilter, setStatusFilter] = useState('');
 
@@ -141,6 +152,8 @@ function MobileBookingList({ bookings, onViewBooking }) {
                             key={b.id ?? i}
                             booking={b}
                             onViewBooking={onViewBooking}
+                            onWriteReview={onWriteReview}
+                            onViewReview={onViewReview}
                         />
                     ))}
                 </div>
@@ -150,7 +163,7 @@ function MobileBookingList({ bookings, onViewBooking }) {
 }
 
 // ── Main export ───────────────────────────────────────────────────────────────
-export default function BookingsTab({ bookings, onViewBooking }) {
+export default function BookingsTab({ bookings, onViewBooking, onWriteReview, onViewReview }) {
     const columns = [
         {
             key: 'booking_ref', label: 'Booking Ref', sortable: true, width: 150,
@@ -256,6 +269,16 @@ export default function BookingsTab({ bookings, onViewBooking }) {
                     ]}
                     onRowAction={row => onViewBooking(row)}
                     actionLabel="View Booking"
+                    extraActions={[
+                        {
+                            label: '★ Write Review', onClick: onWriteReview,
+                            show: row => row.status === 'COMPLETED' && !row.review,
+                        },
+                        {
+                            label: '★ My Review', onClick: onViewReview,
+                            show: row => !!row.review,
+                        },
+                    ]}
                     emptyIcon="📅"
                     emptyMessage="No bookings yet. Browse cars and make your first booking."
                     pageSize={15}
@@ -264,7 +287,12 @@ export default function BookingsTab({ bookings, onViewBooking }) {
 
             {/* Mobile card list — shown only on mobile via CSS */}
             <div className="cd-bookings-mobile">
-                <MobileBookingList bookings={bookings} onViewBooking={onViewBooking} />
+                <MobileBookingList
+                    bookings={bookings}
+                    onViewBooking={onViewBooking}
+                    onWriteReview={onWriteReview}
+                    onViewReview={onViewReview}
+                />
             </div>
         </div>
     );

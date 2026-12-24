@@ -146,8 +146,8 @@ export default function LogisticsTab({
                         {key:"city",       label:"City",    type:"select", required:true, options:cities.map(c=>({value:c.id,label:c.name}))},
                         {key:"address",    label:"Address", required:true},
                         {key:"contact_phone", label:"Contact Phone"},
-                        {key:"latitude",   label:"Latitude",  type:"number", step:"0.000001"},
-                        {key:"longitude",  label:"Longitude", type:"number", step:"0.000001"},
+                        // {key:"latitude",   label:"Latitude",  type:"number", step:"0.000001"},
+                        // {key:"longitude",  label:"Longitude", type:"number", step:"0.000001"},
                     ]}
                     onSubmit={onAddReturnPoint} submitLabel="+ Register Parking Lot" loading={formLoading}/>
             </SectionCard>
