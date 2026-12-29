@@ -1,5 +1,6 @@
 import React, { useState, useMemo } from 'react';
 import DataTable from '../../../components/common/DataTable';
+import Icon from '../../../components/common/Icon';
 
 // ── Mobile card ───────────────────────────────────────────────────────────────
 function MobilePendingCard({ review, onWriteReview }) {
@@ -72,7 +73,7 @@ function MobilePendingList({ pendingReviews, onWriteReview }) {
 
             {filtered.length === 0 ? (
                 <div className="cd-empty" style={{ padding: '40px 24px' }}>
-                    <span className="cd-empty__icon">⭐</span>
+                    <span className="cd-empty__icon"><Icon name="star" /></span>
                     <p>No reviews match your search.</p>
                 </div>
             ) : (
@@ -145,7 +146,7 @@ export default function ReviewsTab({ pendingReviews, onWriteReview }) {
                     searchPlaceholder="Search pending reviews…"
                     onRowAction={row => onWriteReview(row)}
                     actionLabel="Write Review"
-                    emptyIcon="⭐"
+                    emptyIcon={<Icon name="star" />}
                     emptyMessage="No pending reviews."
                     pageSize={15}
                 />

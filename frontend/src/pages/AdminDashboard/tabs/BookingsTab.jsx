@@ -6,6 +6,7 @@ import React, { useState, useMemo } from "react";
 import DataTable from "../../../components/common/DataTable";
 import { StatusBadge } from "../AdminShared";
 import { BOOKING_STATUS_CLR, fmtDate } from "../adminConstants";
+import Icon from '../../../components/common/Icon';
 
 const STATUS_OPTIONS = [
     { value: "",          label: "All"       },
@@ -85,7 +86,7 @@ function MobileBookingList({ bookings, onSelect }) {
                 <p className="adm-mob-count">{filtered.length} of {bookings.length} bookings</p>
             )}
             {filtered.length === 0
-                ? <div className="admin-empty" style={{padding:"40px 24px"}}><span>📋</span><p>No bookings match.</p></div>
+                ? <div className="admin-empty" style={{padding:"40px 24px"}}><span><Icon name="clipboard-list" /></span><p>No bookings match.</p></div>
                 : <div className="adm-mob-cards">{filtered.map((b,i) => <MobileBookingCard key={b.id??i} booking={b} onSelect={onSelect}/>)}</div>
             }
         </div>
@@ -119,7 +120,7 @@ export default function BookingsTab({ bookings, onSelectBooking }) {
                         { key:"payment_captured", label:"Payment", options:[{value:"",label:"All"},{value:"true",label:"Paid"},{value:"false",label:"Unpaid"}] },
                     ]}
                     onRowAction={onSelectBooking} actionLabel="View Booking"
-                    emptyIcon="📋" emptyMessage="No bookings found." pageSize={25}/>
+                    emptyIcon={<Icon name="clipboard-list" />} emptyMessage="No bookings found." pageSize={25}/>
             </div>
             <div className="adm-mobile">
                 <MobileBookingList bookings={bookings} onSelect={onSelectBooking}/>

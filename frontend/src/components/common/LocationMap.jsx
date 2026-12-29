@@ -21,7 +21,7 @@ function View({ points, target }) {
 }
 
 /** points: [{ id, lat, lng, title, subtitle, meta, current }] */
-export default function LocationMap({ points, selectedId, onSelect, emoji = '📍', center, height = 280 }) {
+export default function LocationMap({ points, selectedId, onSelect, icon = 'location-dot', center, height = 280 }) {
     const valid = points.filter(p => Number.isFinite(p.lat) && Number.isFinite(p.lng));
     const sel = valid.find(p => p.id === selectedId);
     return (
@@ -32,7 +32,7 @@ export default function LocationMap({ points, selectedId, onSelect, emoji = '�
                 <View points={valid} target={sel ? [sel.lat, sel.lng] : null} />
                 {valid.map(p => (
                     <Marker key={p.id} position={[p.lat, p.lng]}
-                            icon={makePinIcon(L, p.id === selectedId, p.current ? '📌' : emoji)}
+                            icon={makePinIcon(L, p.id === selectedId, p.current ? 'thumbtack' : icon)}
                             eventHandlers={{ click: () => onSelect(p.id) }}>
                         <Popup>
                             <div className="vsp__popup">

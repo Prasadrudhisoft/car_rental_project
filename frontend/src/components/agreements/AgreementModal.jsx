@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { getActiveAgreement, getAgreementVersion, getMyAgreementHistory } from '../../services/api';
 import './AgreementModal.css';
+import Icon from '../common/Icon';
 
 // ── Shared: Spinner ─────────────────────────────────────────────────────
 function Spinner({ size = 18 }) {
@@ -51,7 +52,7 @@ function VersionBadge({ versionTag, isActive }) {
 function MethodBadge({ otpVerified }) {
     return (
         <span className={`agr-method-badge ${otpVerified ? 'otp' : 'checkbox'}`}>
-            {otpVerified ? '🔐 OTP Verified' : '☑ Checkbox'}
+            {otpVerified ? <><Icon name="shield-halved" gap />OTP Verified</> : <><Icon name="square-check" gap />Checkbox</>}
         </span>
     );
 }
@@ -76,7 +77,7 @@ export function AgreementPreviewModal({ version: initialVersion, onClose }) {
             <div className="agr-modal">
                 <div className="agr-modal__head">
                     <div className="agr-modal__head-left">
-                        <span className="agr-modal__icon" aria-hidden="true">📄</span>
+                        <span className="agr-modal__icon" aria-hidden="true"><Icon name="file-lines" /></span>
                         <div>
                             <h2 className="agr-modal__title">Rental Agreement</h2>
                             {version && <VersionBadge versionTag={version.version_tag} isActive={version.is_active} />}
@@ -91,13 +92,13 @@ export function AgreementPreviewModal({ version: initialVersion, onClose }) {
                     </div>
                 )}
                 {!loading && error && (
-                    <div className="agr-modal__body agr-modal__body--center"><div className="agr-error">⚠ {error}</div></div>
+                    <div className="agr-modal__body agr-modal__body--center"><div className="agr-error"><Icon name="triangle-exclamation" gap />{error}</div></div>
                 )}
                 {!loading && version && (
                     <>
                         {version.summary && (
                             <div className="agr-summary">
-                                <span className="agr-summary__icon" aria-hidden="true">💡</span>
+                                <span className="agr-summary__icon" aria-hidden="true"><Icon name="lightbulb" /></span>
                                 <p>{version.summary}</p>
                             </div>
                         )}
@@ -156,7 +157,7 @@ export function AgreementViewModal({ booking, acceptance, onClose }) {
                 {/* Header */}
                 <div className="agr-modal__head">
                     <div className="agr-modal__head-left">
-                        <span className="agr-modal__icon" aria-hidden="true">📋</span>
+                        <span className="agr-modal__icon" aria-hidden="true"><Icon name="clipboard-list" /></span>
                         <div>
                             <h2 className="agr-modal__title">Rental Agreement</h2>
                             {version && (
@@ -185,7 +186,7 @@ export function AgreementViewModal({ booking, acceptance, onClose }) {
 
                 {!loading && error && (
                     <div className="agr-modal__body agr-modal__body--center">
-                        <div className="agr-error">⚠ {error}</div>
+                        <div className="agr-error"><Icon name="triangle-exclamation" gap />{error}</div>
                     </div>
                 )}
 
@@ -193,7 +194,7 @@ export function AgreementViewModal({ booking, acceptance, onClose }) {
                     <>
                         {/* Signed confirmation banner */}
                         <div className="agr-signed-banner">
-                            <span className="agr-signed-banner__icon" aria-hidden="true">✅</span>
+                            <span className="agr-signed-banner__icon" aria-hidden="true"><Icon name="circle-check" /></span>
                             <div className="agr-signed-banner__body">
                                 <strong>Agreement Accepted</strong>
                                 <span>
@@ -281,13 +282,13 @@ export function AgreementHistoryTab() {
     }
 
     if (error) {
-        return <div className="agr-error">⚠ {error}</div>;
+        return <div className="agr-error"><Icon name="triangle-exclamation" gap />{error}</div>;
     }
 
     if (history.length === 0) {
         return (
             <div className="agr-history-empty">
-                <span style={{ fontSize: 36 }} aria-hidden="true">📄</span>
+                <span style={{ fontSize: 36 }} aria-hidden="true"><Icon name="file-lines" /></span>
                 <p>No agreement signatures yet.</p>
                 <p style={{ fontSize: 12, opacity: 0.6 }}>
                     Signed agreements will appear here after you confirm a booking.

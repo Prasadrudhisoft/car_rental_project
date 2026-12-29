@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { redeemLoyalty } from '../../../services/api';
+import Icon from '../../../components/common/Icon';
 
 export default function LoyaltyTab({ loyalty, onLoyaltyUpdate, showToast }) {
     const [redeemPoints, setRedeemPoints] = useState('');
@@ -104,10 +105,10 @@ export default function LoyaltyTab({ loyalty, onLoyaltyUpdate, showToast }) {
                         <h3 className="cd-card__title">How It Works</h3>
                         <div style={{ display: 'flex', flexDirection: 'column', gap: 10, marginTop: 4 }}>
                             {[
-                                ['🚗', 'Earn points on every completed rental'],
-                                ['⭐', 'Write reviews to earn bonus points'],
-                                ['💰', 'Redeem points for discounts on future bookings'],
-                                ['🏆', 'Unlock Gold tier at 1000 points for extra perks'],
+                                [<Icon name="car" />, 'Earn points on every completed rental'],
+                                [<Icon name="star" />, 'Write reviews to earn bonus points'],
+                                [<Icon name="sack-dollar" />, 'Redeem points for discounts on future bookings'],
+                                [<Icon name="trophy" />, 'Unlock Gold tier at 1000 points for extra perks'],
                             ].map(([icon, text]) => (
                                 <div key={text} style={{ display: 'flex', gap: 10, alignItems: 'flex-start', fontSize: 13 }}>
                                     <span style={{ fontSize: 16, flexShrink: 0 }}>{icon}</span>

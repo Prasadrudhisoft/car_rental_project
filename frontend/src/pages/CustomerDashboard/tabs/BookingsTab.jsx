@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import DataTable from '../../../components/common/DataTable';
 import { StatusBadge } from '../cdShared';
 import { STATUS_CLR, fmtDate } from '../cdConstants';
+import Icon from '../../../components/common/Icon';
 
 // ── Mobile-only booking card ──────────────────────────────────────────────────
 function MobileBookingCard({ booking, onViewBooking, onWriteReview, onViewReview }) {
@@ -33,14 +34,14 @@ function MobileBookingCard({ booking, onViewBooking, onWriteReview, onViewReview
             {booking.pickup_address && (
                 <div className="cd-mob-booking-card__row">
                     <span className="cd-mob-booking-card__dates" style={{ whiteSpace: 'normal' }}>
-                        📍 {booking.pickup_address}
+                        <Icon name="location-dot" gap />{booking.pickup_address}
                     </span>
                 </div>
             )}
             {booking.return_address && (
                 <div className="cd-mob-booking-card__row">
                     <span className="cd-mob-booking-card__dates" style={{ whiteSpace: 'normal' }}>
-                        🏁 {booking.return_address}
+                        <Icon name="flag-checkered" gap />{booking.return_address}
                     </span>
                 </div>
             )}
@@ -142,7 +143,7 @@ function MobileBookingList({ bookings, onViewBooking, onWriteReview, onViewRevie
             {/* Cards */}
             {filtered.length === 0 ? (
                 <div className="cd-empty" style={{ padding: '40px 24px' }}>
-                    <span className="cd-empty__icon">📅</span>
+                    <span className="cd-empty__icon"><Icon name="calendar-days" /></span>
                     <p>No bookings match your search.</p>
                 </div>
             ) : (
@@ -199,7 +200,7 @@ export default function BookingsTab({ bookings, onViewBooking, onWriteReview, on
                 <div className="dt-cell-stack">
                     <span className="dt-cell-stack__primary" style={{ fontSize: 12 }}>{v || '—'}</span>
                     {row.return_address && (
-                        <span className="dt-cell-stack__secondary">🏁 Drop: {row.return_address}</span>
+                        <span className="dt-cell-stack__secondary"><Icon name="flag-checkered" gap />Drop: {row.return_address}</span>
                     )}
                 </div>
             ),
@@ -225,7 +226,7 @@ export default function BookingsTab({ bookings, onViewBooking, onWriteReview, on
             key: 'agreement_signed', label: 'Signed', sortable: true,
             width: 65, align: 'center',
             render: v => v
-                ? <span style={{ color: '#059669', fontWeight: 700 }}>✍</span>
+                ? <span style={{ color: '#059669', fontWeight: 700 }}><Icon name="signature" /></span>
                 : <span style={{ color: '#D1D5DB' }}>—</span>,
         },
         {
@@ -279,7 +280,7 @@ export default function BookingsTab({ bookings, onViewBooking, onWriteReview, on
                             show: row => !!row.review,
                         },
                     ]}
-                    emptyIcon="📅"
+                    emptyIcon={<Icon name="calendar-days" />}
                     emptyMessage="No bookings yet. Browse cars and make your first booking."
                     pageSize={15}
                 />

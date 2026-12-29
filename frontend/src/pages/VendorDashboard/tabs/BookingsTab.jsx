@@ -7,6 +7,7 @@ import React, { useState, useMemo } from 'react';
 import DataTable from '../../../components/common/DataTable';
 import { StatusBadge } from '../VendorShared';
 import { STATUS_CLR } from '../vendorConstants';
+import Icon from '../../../components/common/Icon';
 
 // ── Status filter options ─────────────────────────────────────────────────────
 const STATUS_OPTIONS = [
@@ -131,7 +132,7 @@ function MobileBookingList({ bookings, onOpenBooking }) {
 
             {filtered.length === 0 ? (
                 <div className="vd-empty" style={{ padding: '40px 24px' }}>
-                    <span style={{ fontSize: 32 }}>📅</span>
+                    <span style={{ fontSize: 32 }}><Icon name="calendar-days" /></span>
                     <p>No bookings match your search.</p>
                 </div>
             ) : (
@@ -203,7 +204,7 @@ export default function BookingsTab({ bookings, onOpenBooking }) {
                     }]}
                     onRowAction={row => onOpenBooking(row)}
                     actionLabel="View Booking"
-                    emptyIcon="📅"
+                    emptyIcon={<Icon name="calendar-days" />}
                     emptyMessage="No bookings yet."
                     pageSize={20}
                 />

@@ -3,6 +3,7 @@ import {
     sendKYCPhoneOTP, verifyKYCPhoneOTP,
     sendKYCEmailOTP, verifyKYCEmailOTP,
 } from '../../../services/api';
+import Icon from '../../../components/common/Icon';
 
 export default function KYCVerifyModal({ type, value, userEmail, onClose, onVerified, showToast }) {
     const [step, setStep]   = useState('idle'); // idle | sending | sent | verifying | done
@@ -47,7 +48,7 @@ export default function KYCVerifyModal({ type, value, userEmail, onClose, onVeri
                     <div>
                         <h3 className="cd-modal__title">Verify {label}</h3>
                         <p style={{ fontSize: 12, color: 'var(--cd-muted)', marginTop: 3 }}>
-                            {isPhone ? `📱 ${value}` : `✉ ${value}`}
+                            {isPhone ? <><Icon name="mobile-screen" gap />{value}</> : <><Icon name="envelope" gap />{value}</>}
                         </p>
                     </div>
                     <button className="cd-modal__close" onClick={onClose}>&times;</button>

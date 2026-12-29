@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { vendorMarkNoShow, recordOfflinePayment } from '../../services/api';
 import BookingChangeModal from '../../components/common/BookingChangeModal';
+import Icon from '../../components/common/Icon';
 
 const errMsg = e => e?.response?.data?.detail || e?.response?.data?.error || 'Something went wrong.';
 
@@ -22,7 +23,7 @@ export default function VendorBookingActions({ booking, onRefresh, showToast }) 
     };
     const mod = booking.modification_state;
         {!mode && mod && !mod.can_modify && mod.code !== 'not_confirmed' && (
-            <p style={{ fontSize: 12, color: '#B45309' }}>⚠ {mod.message}</p>
+            <p style={{ fontSize: 12, color: '#B45309' }}><Icon name="triangle-exclamation" gap />{mod.message}</p>
         )}
 
     return (

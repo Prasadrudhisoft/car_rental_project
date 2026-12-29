@@ -9,14 +9,15 @@ import { getNotifications, markNotificationRead, markAllNotificationsRead } from
 import { useAuth } from '../../context/AuthContext';
 import { notificationTarget } from '../../utils/notificationLink';
 import './Notifications.css';
+import Icon from '../common/Icon';
 
 const TYPE_ICON = {
-    vehicle_added: '🚗',
-    vehicle_edit_pending: '✏️',
-    vehicle_edit_decided: '✅',
-    booking_created: '📅',
-    admin_broadcast: '📢',
-    system: '🔔',
+    vehicle_added: <Icon name="car" />,
+    vehicle_edit_pending: <Icon name="pen" />,
+    vehicle_edit_decided: <Icon name="circle-check" />,
+    booking_created: <Icon name="calendar-days" />,
+    admin_broadcast: <Icon name="bullhorn" />,
+    system: <Icon name="bell" />,
 };
 
 export default function NotificationsPanel() {
@@ -82,7 +83,7 @@ export default function NotificationsPanel() {
                 <div className="ntf-panel__empty">Loading…</div>
             ) : items.length === 0 ? (
                 <div className="ntf-panel__empty">
-                    <span className="ntf-panel__empty-icon">🔔</span>
+                    <span className="ntf-panel__empty-icon"><Icon name="bell" /></span>
                     No notifications{filter === 'unread' ? " — you're all caught up." : ' yet.'}
                 </div>
             ) : (
@@ -93,7 +94,7 @@ export default function NotificationsPanel() {
                             className={`ntf-card${!n.is_read ? ' ntf-card--unread' : ''}`}
                             onClick={() => handleClick(n)}
                         >
-                            <span className="ntf-card__icon">{TYPE_ICON[n.notification_type] || '🔔'}</span>
+                            <span className="ntf-card__icon">{TYPE_ICON[n.notification_type] || <Icon name="bell" />}</span>
                             <div className="ntf-card__body">
                                 <div className="ntf-card__head">
                                     <span className="ntf-card__title">{n.title}</span>

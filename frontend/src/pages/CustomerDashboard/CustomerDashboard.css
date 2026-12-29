@@ -260,11 +260,15 @@
 }
 
 .icon-calendar::before {
-    content: '📅';
+    content: '\f073';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
 }
 
 .icon-car::before {
-    content: '🚗';
+    content: '\f1b9';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
 }
 
 .icon-star::before {

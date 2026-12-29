@@ -11,6 +11,7 @@ import { fixLeafletIcons, makePinIcon, getCityCenter } from './bookingConstants'
 import MapFix from './MapFix';
 import './VendorSelectPage.css';
 import '../BookingWizard.css';
+import Icon from '../../components/common/Icon';
 
 fixLeafletIcons(L);
 
@@ -73,7 +74,7 @@ export default function ReturnVendorPage() {
             <WizardProgress steps={steps} />
 
             <div className="vsp__model-recap">
-                <div className="vsp__model-recap-icon">🏁</div>
+                <div className="vsp__model-recap-icon"><Icon name="flag-checkered" /></div>
                 <div>
                     <h2>Select Drop Point in {returnCityName}</h2>
                     <p>Partner vendors in {returnCityName} who can accept your {booking.selectedVehicle.make} {booking.selectedVehicle.model}.</p>
@@ -89,7 +90,7 @@ export default function ReturnVendorPage() {
                         <MapFix />
                         {points.filter(pt => !isNaN(pt.lat) && !isNaN(pt.lng)).map(pt => (
                             <Marker key={pt.id} position={[pt.lat, pt.lng]}
-                                    icon={makePinIcon(L, selectedReturn?.id === pt.id, '🏁')}
+                                    icon={makePinIcon(L, selectedReturn?.id === pt.id, 'flag-checkered')}
                                     eventHandlers={{ click: () => handleSelect(pt) }}>
                                 <Popup>
                                     <div className="vsp__popup">
@@ -118,11 +119,11 @@ export default function ReturnVendorPage() {
                                 onClick={() => handleSelect(pt)}>
                             <div className="vsp__vendor-card__info">
                                 <strong>{pt.name}</strong>
-                                <div className="vsp__vendor-card__hours">📍 {pt.address || 'Address on file'}</div>
+                                <div className="vsp__vendor-card__hours"><Icon name="location-dot" gap />{pt.address || 'Address on file'}</div>
                                 <div className="vsp__vendor-card__meta">
-                                    {Number(pt.rating) > 0 && <span>⭐ {pt.rating}</span>}
+                                    {Number(pt.rating) > 0 && <span><Icon name="star" gap />{pt.rating}</span>}
                                     <span>{pt.slots} slot{pt.slots !== 1 ? 's' : ''} free</span>
-                                    {pt.hours && <span>🕐 {pt.hours}</span>}
+                                    {pt.hours && <span><Icon name="clock" gap />{pt.hours}</span>}
                                 </div>
                             </div>
                             {selectedReturn?.id === pt.id && <div className="vsp__vendor-card__check">✓</div>}

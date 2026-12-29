@@ -7,6 +7,7 @@ import React, { useState, useMemo } from 'react';
 import DataTable from '../../../components/common/DataTable';
 import { SectionCard, StatusBadge, FormInput, FormSelect } from '../VendorShared';
 import { VEHICLE_STATUS_CLR, SEGMENTS, FUELS } from '../vendorConstants';
+import Icon from '../../../components/common/Icon';
 
 // ── Status filter options ─────────────────────────────────────────────────────
 const VEH_STATUS_OPTIONS = [
@@ -59,12 +60,12 @@ function MobileVehicleCard({ vehicle: v, onSelectVehicle }) {
                     {' · '}
                     <span style={{ color: photoCount >= 10 ? '#059669' : '#D97706', fontWeight: 600 }}>
                         Photos {photoCount}
-                        {photoCount >= 10 ? ' ✓' : ' ⚠'}
+                        {photoCount >= 10 ? ' ✓' : <>{" "}<Icon name="triangle-exclamation" /></>}
                     </span>
                     {v.current_city_name && v.city_name && v.current_city_name !== v.city_name && (
-                        <span style={{ color: '#D97706', fontWeight: 700 }}> · 📍 Away in {v.current_city_name}</span>
+                        <span style={{ color: '#D97706', fontWeight: 700 }}> · <Icon name="location-dot" gap />Away in {v.current_city_name}</span>
                     )}
-                    {v.is_certified && ' · ✅ Cert'}
+                    {v.is_certified && <>{" · "}<Icon name="circle-check" gap />Cert</>}
                 </span>
                 <span className="cd-mob-booking-card__chevron" aria-hidden="true">›</span>
             </div>
@@ -134,7 +135,7 @@ function MobileFleetList({ vehicles, onSelectVehicle }) {
 
             {filtered.length === 0 ? (
                 <div className="vd-empty" style={{ padding: '40px 24px' }}>
-                    <span style={{ fontSize: 32 }}>🚗</span>
+                    <span style={{ fontSize: 32 }}><Icon name="car" /></span>
                     <p>No vehicles match your search.</p>
                 </div>
             ) : (
@@ -171,7 +172,7 @@ const columns = [
             const isAway = v && row.city_name && v !== row.city_name;
             return isAway ? (
                 <span style={{ fontSize: 12, fontWeight: 700, color: '#D97706' }}>
-                    📍 {v} <span style={{ fontWeight: 400, color: 'var(--vm)' }}>(away)</span>
+                    <Icon name="location-dot" gap />{v} <span style={{ fontWeight: 400, color: 'var(--vm)' }}>(away)</span>
                 </span>
             ) : (
                 <span style={{ fontSize: 12, color: 'var(--vt2)' }}>{v || row.city_name || '—'}</span>
@@ -201,12 +202,12 @@ const columns = [
         key: 'photos', label: 'Photos', sortable: false, width: 70, align: 'center',
         render: photos => {
             const n = (photos || []).length;
-            return <span style={{ fontSize: 11, fontWeight: 700, color: n >= 10 ? '#059669' : '#D97706' }}>{n} {n >= 10 ? '✓' : '⚠'}</span>;
+            return <span style={{ fontSize: 11, fontWeight: 700, color: n >= 10 ? '#059669' : '#D97706' }}>{n} {n >= 10 ? '✓' : <Icon name="triangle-exclamation" />}</span>;
         },
     },
     {
         key: 'is_certified', label: 'Cert', sortable: true, width: 60, align: 'center',
-        render: v => v ? <span style={{ color: '#059669', fontSize: 14 }}>✅</span> : <span style={{ color: '#D1D5DB' }}>—</span>,
+        render: v => v ? <span style={{ color: '#059669', fontSize: 14 }}><Icon name="circle-check" /></span> : <span style={{ color: '#D1D5DB' }}>—</span>,
     },
 ];
 
@@ -286,7 +287,7 @@ export default function FleetTab({
                     ]}
                     onRowAction={row => onSelectVehicle(row)}
                     actionLabel="Manage Vehicle"
-                    emptyIcon="🚗"
+                    emptyIcon={<Icon name="car" />}
                     emptyMessage="No vehicles registered yet."
                     pageSize={15}
                 />

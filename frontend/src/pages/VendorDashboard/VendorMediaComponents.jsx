@@ -5,6 +5,7 @@
 // MapPicker     — Leaflet map for vendor pickup location pin
 // ─────────────────────────────────────────────────────────────────────────────
 import React, { useState, useEffect, useRef } from 'react';
+import Icon from '../../components/common/Icon';
 
 // ── Photo lightbox ────────────────────────────────────────────────────────────
 export function PhotoLightbox({ photos, initialIndex, onClose }) {
@@ -74,7 +75,7 @@ export function KYCDocumentViewer({ profile }) {
                 <>
                     <div className="vd-kyc-doc-viewer__thumb" onClick={() => setLightboxOpen(true)}>
                         <img src={profile.kyc_document} alt="KYC Document" />
-                        <div className="vd-kyc-doc-viewer__overlay"><span>🔍 Click to enlarge</span></div>
+                        <div className="vd-kyc-doc-viewer__overlay"><span><Icon name="magnifying-glass" gap />Click to enlarge</span></div>
                     </div>
                     {lightboxOpen && (
                         <PhotoLightbox
@@ -86,7 +87,7 @@ export function KYCDocumentViewer({ profile }) {
                 </>
             ) : isPDF ? (
                 <a href={profile.kyc_document} target="_blank" rel="noopener noreferrer" className="vd-kyc-doc-viewer__pdf-link">
-                    <span>📄</span><span>View PDF Document</span>
+                    <span><Icon name="file-lines" /></span><span>View PDF Document</span>
                 </a>
             ) : (
                 <a href={profile.kyc_document} target="_blank" rel="noopener noreferrer" className="vd-btn vd-btn--outline vd-btn--sm">
@@ -195,7 +196,7 @@ export function MapPicker({ lat, lng, onLocationSelect }) {
     return (
         <div className="vd-map-picker">
             <div className="vd-map-picker__toolbar">
-                <div className="vd-map-picker__hint">📍 Click the map to pin your exact pickup location.</div>
+                <div className="vd-map-picker__hint"><Icon name="location-dot" gap />Click the map to pin your exact pickup location.</div>
                 <div className="vd-map-picker__search">
                     <input
                         className="vd-input"
@@ -218,7 +219,7 @@ export function MapPicker({ lat, lng, onLocationSelect }) {
             <div ref={mapRef} className="vd-map-picker__canvas" style={{ display: mapReady ? 'block' : 'none' }} />
             {lat && lng && (
                 <div className="vd-map-picker__coords">
-                    <span>📌 {parseFloat(lat).toFixed(6)}, {parseFloat(lng).toFixed(6)}</span>
+                    <span><Icon name="thumbtack" gap />{parseFloat(lat).toFixed(6)}, {parseFloat(lng).toFixed(6)}</span>
                     <button className="vd-link-btn vd-link-btn--danger" onClick={() => onLocationSelect(null, null)}>✕ Clear</button>
                 </div>
             )}

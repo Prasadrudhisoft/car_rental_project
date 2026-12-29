@@ -8,6 +8,7 @@ import DataTable from '../../../components/common/DataTable';
 import { SectionCard } from '../VendorShared';
 import { fetchVendorReviews } from '../../../services/api';
 import { fmtDate } from '../vendorConstants';
+import Icon from '../../../components/common/Icon';
 
 function Stars({ value, size = 14 }) {
     return (
@@ -149,7 +150,7 @@ function MobileReviewList({ reviews, onSelectReview }) {
 
             {filtered.length === 0 ? (
                 <div className="vd-empty" style={{ padding: '40px 24px' }}>
-                    <span style={{ fontSize: 32 }}>💬</span>
+                    <span style={{ fontSize: 32 }}><Icon name="comment-dots" /></span>
                     <p>No reviews match your search.</p>
                 </div>
             ) : (
@@ -216,7 +217,7 @@ export default function ReviewsTab({ userId, profile, initialReviews, initialOrd
                 subtitle={`What customers say about ${profile?.business_name || 'your business'}`}
                 action={
                     <div style={{ display: 'flex', gap: 6 }}>
-                        {[['recency', '🕐 Newest'], ['rating', '★ Rating']].map(([val, label]) => (
+                        {[['recency', <><Icon name="clock" gap />Newest</>], ['rating', '★ Rating']].map(([val, label]) => (
                             <button
                                 key={val}
                                 className={`vd-btn vd-btn--sm ${ordering === val ? 'vd-btn--primary' : 'vd-btn--ghost'}`}
@@ -263,7 +264,7 @@ export default function ReviewsTab({ userId, profile, initialReviews, initialOrd
                             }]}
                             onRowAction={row => setSelectedReview(row)}
                             actionLabel="View Review"
-                            emptyIcon="💬"
+                            emptyIcon={<Icon name="comment-dots" />}
                             emptyMessage="No reviews yet."
                             pageSize={20}
                         />

@@ -4,6 +4,7 @@
 import React, { useState, useMemo } from "react";
 import DataTable from "../../../components/common/DataTable";
 import { KYC_STATUS_CLR, fmtDate } from "../adminConstants";
+import Icon from '../../../components/common/Icon';
 
 const KYC_OPTIONS = [
     { value:"",         label:"All"      },
@@ -79,7 +80,7 @@ function MobileUserList({ users, onSelect }) {
             </div>
             {(search||kyc) && <p className="adm-mob-count">{filtered.length} customers</p>}
             {filtered.length===0
-                ? <div className="admin-empty" style={{padding:"40px 24px"}}><span>👤</span><p>No customers match.</p></div>
+                ? <div className="admin-empty" style={{padding:"40px 24px"}}><span><Icon name="user" /></span><p>No customers match.</p></div>
                 : <div className="adm-mob-cards">{filtered.map((u,i)=><MobileUserCard key={u.id??i} user={u} onSelect={onSelect}/>)}</div>
             }
         </div>
@@ -108,7 +109,7 @@ export default function UsersTab({ users, onSelectUser }) {
                     searchPlaceholder="Search by name, email or phone…"
                     filters={[{key:"kyc_status",label:"KYC Status",colorMap:KYC_STATUS_CLR,options:KYC_OPTIONS}]}
                     onRowAction={onSelectUser} actionLabel="View User"
-                    emptyIcon="👤" emptyMessage="No customers found." pageSize={25}/>
+                    emptyIcon={<Icon name="user" />} emptyMessage="No customers found." pageSize={25}/>
             </div>
             <div className="adm-mobile">
                 <MobileUserList users={users} onSelect={onSelectUser}/>

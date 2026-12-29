@@ -7,6 +7,8 @@ import {
 import { payBooking, paymentErrorMessage } from '../../services/payments';
 import { getCityCenter } from '../../pages/booking/bookingConstants';
 import LocationMap from './LocationMap';
+import Icon from './Icon';
+import VehicleImage from './VehicleImage';
 
 const inr = n => `₹${Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 const errMsg = e => e?.response?.data?.detail || e?.response?.data?.error || paymentErrorMessage(e);
@@ -128,7 +130,7 @@ export default function BookingChangeModal({ role = 'customer', booking, detail,
 
     const dropPoints = drops.map(d => ({
         id: d.location_id, lat: parseFloat(d.latitude), lng: parseFloat(d.longitude), title: d.name,
-        subtitle: d.address, meta: `${d.available_slots} slot(s) free${Number(d.rating) > 0 ? ` · ⭐ ${d.rating}` : ''}`,
+        subtitle: d.address, meta: `${d.available_slots} slot(s) free${Number(d.rating) > 0 ? ` · ★ ${d.rating}` : ''}`,
     }));
     const dropCityName = cities.find(c => String(c.id) === String(retCity))?.name;
 
@@ -176,7 +178,7 @@ export default function BookingChangeModal({ role = 'customer', booking, detail,
                 <div className="cd-modal__body">
                     {step === 'edit' && blocked && (
                         <div className="cd-error" role="alert" style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-                            <span style={{ fontSize: 22 }}>⚠️</span>
+                            <span style={{ fontSize: 22 }}><Icon name="triangle-exclamation" /></span>
                             <div><strong>Changes are closed for this booking.</strong><div>{blockedMsg}</div>
                                 <div style={{ marginTop: 4 }}>You can still cancel according to the cancellation policy, or contact the vendor.</div></div>
                         </div>
@@ -202,21 +204,21 @@ export default function BookingChangeModal({ role = 'customer', booking, detail,
                                 <button type="button" className={`vsp__vendor-card${!vehicleId ? ' selected' : ''}`} onClick={() => pickVehicle(null)}>
                                     <div className="vsp__vendor-card__info">
                                         <div className="vsp__vendor-card__title">Keep current vehicle</div>
-                                        <div className="vsp__vendor-card__hours">📍 {current?.pickup_point?.name || src.pickup_location_detail?.name}</div>
+                                        <div className="vsp__vendor-card__hours"><Icon name="location-dot" gap />{current?.pickup_point?.name || src.pickup_location_detail?.name}</div>
                                     </div>
                                     {!vehicleId && <div className="vsp__vendor-card__check">✓</div>}
                                 </button>
                                 {shownVehicles.map(o => (
                                     <button type="button" key={o.id} className={`vsp__vendor-card${vehicleId === o.id ? ' selected' : ''}`} onClick={() => pickVehicle(o)}>
-                                        <div className="vsp__vehicle-thumb">{o.cover_photo ? <img src={o.cover_photo} alt={o.label} /> : <span>🚗</span>}</div>
+                                        <div className="vsp__vehicle-thumb"><VehicleImage segment={o.segment || src.vehicle_segment} photo={o.cover_photo} alt={o.label} /></div>
                                         <div className="vsp__vendor-card__info">
-                                            <div className="vsp__vendor-card__title">{o.label}{o.is_upgrade ? ' · ⬆ Upgrade' : ''}</div>
-                                            <div className="vsp__vendor-card__vendor">🏪 {o.vendor_name}</div>
-                                            <div className="vsp__vendor-card__hours">📍 {o.pickup_point.name}{o.pickup_point.address ? `, ${o.pickup_point.address}` : ''}</div>
+                                            <div className="vsp__vendor-card__title">{o.label}{o.is_upgrade ? <>{" · "}<Icon name="arrow-up" gap />Upgrade</> : ''}</div>
+                                            <div className="vsp__vendor-card__vendor"><Icon name="store" gap />{o.vendor_name}</div>
+                                            <div className="vsp__vendor-card__hours"><Icon name="location-dot" gap />{o.pickup_point.name}{o.pickup_point.address ? `, ${o.pickup_point.address}` : ''}</div>
                                             <div className="vsp__vendor-card__meta">
-                                                {Number(o.rating) > 0 && <span>⭐ {o.rating}</span>}
-                                                {o.is_certified && <span className="vsp__cert">🏅 Certified</span>}
-                                                <span>⚙️ {o.transmission}</span><span>⛽ {o.fuel_type}</span><span>💺 {o.capacity}</span>
+                                                {Number(o.rating) > 0 && <span><Icon name="star" gap />{o.rating}</span>}
+                                                {o.is_certified && <span className="vsp__cert"><Icon name="award" gap />Certified</span>}
+                                                <span><Icon name="gears" gap />{o.transmission}</span><span><Icon name="gas-pump" gap />{o.fuel_type}</span><span><Icon name="chair" gap />{o.capacity}</span>
                                             </div>
                                         </div>
                                         <div className="vsp__vendor-card__price">
@@ -245,7 +247,7 @@ export default function BookingChangeModal({ role = 'customer', booking, detail,
                                 </select>
                                 {retCity && (<>
                                     <div style={{ marginTop: 8 }}>
-                                        <LocationMap points={dropPoints} selectedId={dropId} onSelect={setDropId} emoji="🏁"
+                                        <LocationMap points={dropPoints} selectedId={dropId} onSelect={setDropId} icon="flag-checkered"
                                                      center={getCityCenter(dropCityName)} />
                                     </div>
                                     <div className="vsp__vendor-list" style={{ height: 'auto', maxHeight: 220, marginTop: 10 }}>
@@ -253,7 +255,7 @@ export default function BookingChangeModal({ role = 'customer', booking, detail,
                                             <button type="button" key={d.id} className={`vsp__vendor-card${dropId === d.id ? ' selected' : ''}`} onClick={() => setDropId(d.id)}>
                                                 <div className="vsp__vendor-card__info">
                                                     <div className="vsp__vendor-card__title">{d.title}</div>
-                                                    <div className="vsp__vendor-card__hours">📍 {d.subtitle || 'Address on file'}</div>
+                                                    <div className="vsp__vendor-card__hours"><Icon name="location-dot" gap />{d.subtitle || 'Address on file'}</div>
                                                     <div className="vsp__vendor-card__meta"><span>{d.meta}</span></div>
                                                 </div>
                                                 {dropId === d.id && <div className="vsp__vendor-card__check">✓</div>}

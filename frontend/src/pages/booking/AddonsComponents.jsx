@@ -1,5 +1,6 @@
 import React from 'react';
 import { ADDON_CATALOG } from './bookingConstants';
+import Icon from '../../components/common/Icon';
 
 // ── AddonGrid ─────────────────────────────────────────────────────────────────
 /**
@@ -26,7 +27,7 @@ export function AddonGrid({ addons, onToggle, addonPrices }) {
                             className={`addon-card${isSelected ? ' selected' : ''}`}
                             onClick={() => onToggle(a.key)}
                         >
-                            <div className="addon-card__icon">{a.icon}</div>
+                            <div className="addon-card__icon"><Icon name={a.icon} /></div>
                             <div className="addon-card__info">
                                 <strong>{a.label}</strong>
                                 <span>{a.desc}</span>
@@ -111,7 +112,8 @@ export function PromoSection({
                             : 'promo-msg--error'
                     }`}
                 >
-                    {message}
+                    <Icon name={message.startsWith('✅') ? 'circle-check' : 'circle-xmark'} gap />
+                    {message.replace(/^(✅|❌)\s*/, '')}
                 </p>
             )}
         </div>
@@ -164,7 +166,7 @@ export function PriceSummary({
 
             {belowMin && (
                 <div className="price-summary__error">
-                    ⚠ This vehicle type requires a minimum rental of{' '}
+                    <Icon name="triangle-exclamation" gap />This vehicle type requires a minimum rental of{' '}
                     {pricing.min_rental_days} days.
                 </div>
             )}
@@ -227,7 +229,7 @@ export function PriceSummary({
                         </div>
 
                         <div className="price-summary__deposit">
-                            🔒 Refundable security deposit:{' '}
+                            <Icon name="lock" gap />Refundable security deposit:{' '}
                             {inr(pricing.security_deposit)}
                             <small>
                                 {' '}— collected separately, returned after vehicle return
@@ -236,7 +238,7 @@ export function PriceSummary({
 
                         {pricing.vendor_opening_time && (
                             <div className="price-summary__hours">
-                                🕐 Vendor hours: {pricing.vendor_opening_time} –{' '}
+                                <Icon name="clock" gap />Vendor hours: {pricing.vendor_opening_time} –{' '}
                                 {pricing.vendor_closing_time}
                             </div>
                         )}
@@ -246,7 +248,7 @@ export function PriceSummary({
 
             {!isLoggedIn && (
                 <div className="price-summary__login-prompt">
-                    <span>🔐</span>
+                    <span><Icon name="shield-halved" /></span>
                     <p>Sign in to confirm your booking</p>
                 </div>
             )}

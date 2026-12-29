@@ -6,6 +6,7 @@ import React, { useState, useMemo } from "react";
 import DataTable from "../../../components/common/DataTable";
 import { SectionCard } from "../AdminShared";
 import { fmtDatetime } from "../adminConstants";
+import Icon from '../../../components/common/Icon';
 
 // ── Mobile acceptance card ────────────────────────────────────────────────────
 function MobileAcceptanceCard({ a }) {
@@ -83,7 +84,7 @@ function MobileAcceptanceList({ acceptances, agreements }) {
                 <p className="adm-mob-count">{filtered.length} of {acceptances.length} acceptances</p>
             )}
             {filtered.length === 0
-                ? <div className="admin-empty" style={{ padding: "40px 24px" }}><span>📋</span><p>No acceptances match.</p></div>
+                ? <div className="admin-empty" style={{ padding: "40px 24px" }}><span><Icon name="clipboard-list" /></span><p>No acceptances match.</p></div>
                 : <div className="adm-mob-cards">{filtered.map((a, i) => <MobileAcceptanceCard key={a.id ?? i} a={a}/>)}</div>
             }
         </div>
@@ -257,7 +258,7 @@ export default function AgreementsTab({
                             key:"agreement_version_id", label:"Version",
                             options:[{value:"",label:"All Versions"},...agreements.map(v=>({value:String(v.id),label:`${v.version_tag} (${v.acceptance_count})`}))],
                         }]}
-                        emptyIcon="📋" emptyMessage="No acceptances found." pageSize={25}/>
+                        emptyIcon={<Icon name="clipboard-list" />} emptyMessage="No acceptances found." pageSize={25}/>
                 </div>
                 <div className="adm-mobile">
                     <MobileAcceptanceList acceptances={acceptances} agreements={agreements}/>

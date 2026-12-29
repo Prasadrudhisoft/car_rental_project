@@ -4,6 +4,7 @@
 import React from "react";
 import DataTable from "../../../components/common/DataTable";
 import { SectionCard, InlineForm } from "../AdminShared";
+import Icon from '../../../components/common/Icon';
 
 export default function LocationsTab({
     cities, locations, cityPairFees,
@@ -54,7 +55,7 @@ export default function LocationsTab({
                     searchable
                     searchKeys={["name", "city_name", "address"]}
                     searchPlaceholder="Search locations…"
-                    emptyIcon="📍"
+                    emptyIcon={<Icon name="location-dot" />}
                     emptyMessage="No locations yet."
                     pageSize={15}
                     extraActions={[{ label: "✕ Delete", className: "dt-action-btn--danger", onClick: (row) => onDeleteLocation(row.id, row.name) }]}
@@ -81,7 +82,7 @@ export default function LocationsTab({
                     ]}
                     data={cityPairFees}
                     searchable={false}
-                    emptyIcon="💸"
+                    emptyIcon={<Icon name="money-bill-wave" />}
                     emptyMessage="No city pair fees yet."
                     pageSize={15}
                     extraActions={[{ label: "✕ Delete", className: "dt-action-btn--danger", onClick: (row) => onDeleteCityPairFee(row.id, `${row.from_city_name} → ${row.to_city_name}`) }]}

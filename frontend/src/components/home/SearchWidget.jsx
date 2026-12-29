@@ -4,6 +4,7 @@ import { useBooking } from '../../context/BookingContext';
 import { getCities } from '../../services/api';
 import { useAuth } from '../../context/AuthContext';
 import './SearchWidget.css';
+import Icon from '../common/Icon';
 
 const TODAY = new Date().toISOString().split('T')[0];
 const TOMORROW = new Date(Date.now() + 86400000).toISOString().split('T')[0];
@@ -101,7 +102,7 @@ export default function SearchWidget() {
                 <div className="search-widget__fields">
                     <div className="search-field">
                         <label className="search-field__label">
-                            <span className="search-field__icon">📍</span>
+                            <span className="search-field__icon"><Icon name="location-dot" /></span>
                             {isDifferentReturn ? 'Pick-up City' : 'Pick-up / Drop-off City'}
                         </label>
                         <select value={form.pickupCity} onChange={set('pickupCity')} required disabled={loading}>
@@ -115,7 +116,7 @@ export default function SearchWidget() {
                     {isDifferentReturn && (
                         <div className="search-field">
                             <label className="search-field__label">
-                                <span className="search-field__icon">🏁</span>Return City
+                                <span className="search-field__icon"><Icon name="flag-checkered" /></span>Return City
                             </label>
                             <select value={form.returnCity} onChange={set('returnCity')} required={isDifferentReturn}>
                                 <option value="">Select city…</option>
@@ -128,28 +129,28 @@ export default function SearchWidget() {
 
                     <div className="search-field">
                         <label className="search-field__label">
-                            <span className="search-field__icon">📅</span>Pick-up Date
+                            <span className="search-field__icon"><Icon name="calendar-days" /></span>Pick-up Date
                         </label>
                         <input type="date" value={form.pickupDate} onChange={set('pickupDate')} min={TODAY} required />
                     </div>
 
                     <div className="search-field">
                         <label className="search-field__label">
-                            <span className="search-field__icon">📅</span>Return Date
+                            <span className="search-field__icon"><Icon name="calendar-days" /></span>Return Date
                         </label>
                         <input type="date" value={form.returnDate} onChange={set('returnDate')} min={form.pickupDate} required />
                     </div>
 
                     <div className="search-field">
                         <label className="search-field__label">
-                            <span className="search-field__icon">🕐</span>Pick-up Time
+                            <span className="search-field__icon"><Icon name="clock" /></span>Pick-up Time
                         </label>
                         <input type="time" value={form.pickupTime} onChange={set('pickupTime')} />
                     </div>
 
                     <div className="search-field">
                         <label className="search-field__label">
-                            <span className="search-field__icon">🕐</span>Return Time
+                            <span className="search-field__icon"><Icon name="clock" /></span>Return Time
                         </label>
                         <input type="time" value={form.returnTime} onChange={set('returnTime')} />
                     </div>
@@ -157,7 +158,7 @@ export default function SearchWidget() {
 
                 {nights > 0 && (
                     <div className="search-widget__duration">
-                        <span>⏱</span> {nights} day{nights > 1 ? 's' : ''} rental
+                        <span><Icon name="stopwatch" /></span> {nights} day{nights > 1 ? 's' : ''} rental
                     </div>
                 )}
 

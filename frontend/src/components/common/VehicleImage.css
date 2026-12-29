@@ -1,0 +1,66 @@
+.vehicle-img {
+    display: block;
+    max-width: 100%;
+    flex-shrink: 0;
+}
+
+.vehicle-img--art {
+    object-fit: contain;
+}
+
+.vehicle-img--photo {
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+/* Home page category cards */
+.home__seg-icon .vehicle-img {
+    width: 100%;
+    max-width: 180px;
+    height: 76px;
+}
+
+/* Booking step 1: category cards */
+.seg-card__icon .vehicle-img {
+    width: 150px;
+    height: 72px;
+}
+
+/* Recap banners and summaries */
+.vsp__model-recap-icon .vehicle-img,
+.addons-recap__icon .vehicle-img,
+.confirm-vehicle__icon .vehicle-img,
+.cd-detail-vehicle-icon .vehicle-img {
+    width: 110px;
+    height: 64px;
+}
+
+/* Small list thumbnails: the .vehicle-img fills the existing box */
+.vsp__vehicle-thumb .vehicle-img {
+    width: 100%;
+    height: 100%;
+}
+
+.vsp__vehicle-thumb .vehicle-img--art {
+    padding: 2px;
+}
+
+.vsp__vehicle-thumb .vehicle-img--photo {
+    border-radius: 0;
+}
+
+@media (max-width: 600px) {
+    .seg-card__icon .vehicle-img {
+        width: 100%;
+        max-width: 140px;
+        height: 62px;
+    }
+
+    .vsp__model-recap-icon .vehicle-img,
+    .addons-recap__icon .vehicle-img,
+    .confirm-vehicle__icon .vehicle-img,
+    .cd-detail-vehicle-icon .vehicle-img {
+        width: 84px;
+        height: 50px;
+    }
+}

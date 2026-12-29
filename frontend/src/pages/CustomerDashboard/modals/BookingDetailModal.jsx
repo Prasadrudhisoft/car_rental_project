@@ -9,9 +9,8 @@ import InspectionPanel from '../InspectionPanel';
 import PaymentModal    from './PaymentModal';
 import BookingChangeModal, { ModificationHistory } from '../../../components/common/BookingChangeModal';
 import InvoiceModal    from './InvoiceModal';
-
-const SEG_ICON = seg =>
-    seg === 'luxury' ? '🏎️' : seg === 'suv' ? '🚙' : seg === 'van' ? '🚐' : '🚗';
+import Icon from '../../../components/common/Icon';
+import VehicleImage from '../../../components/common/VehicleImage';
 
 export default function BookingDetailModal({
     booking, detail, loading: detailLoading,
@@ -98,7 +97,7 @@ export default function BookingDetailModal({
                                 borderRadius: 999, background: '#D1FAE5',
                                 color: '#059669', border: '1px solid #6EE7B7',
                             }}>
-                                ✍ Signed
+                                <Icon name="signature" gap />Signed
                             </span>
                         )}
                         {booking.is_one_way && (
@@ -131,7 +130,7 @@ export default function BookingDetailModal({
                             {/* Vehicle summary card */}
                             <div className="cd-detail-vehicle-card">
                                 <div className="cd-detail-vehicle-icon">
-                                    <span style={{ fontSize: 40 }}>{SEG_ICON(v.segment)}</span>
+                                    <VehicleImage segment={detail.vehicle_segment || v.segment} photo={v.cover_photo} alt={detail.vehicle_display} />
                                 </div>
                                 <div className="cd-detail-vehicle-info">
                                     <h4>{v.year} {v.make} {v.model}</h4>
@@ -335,14 +334,14 @@ export default function BookingDetailModal({
                                             disabled={mod && !mod.can_modify}
                                             title={mod && !mod.can_modify ? mod.message : ''}
                                             onClick={() => setShowChange(true)}>
-                                        {detail?.pending_modification ? '💳 Pay to complete change' : '✎ Change booking'}
+                                        {detail?.pending_modification ? <><Icon name="credit-card" gap />Pay to complete change</> : <><Icon name="pen" gap />Change booking</>}
                                     </button>
                                 )}
 
                                 {/* put this above .cd-booking-actions */}
                                 {canChange && expired && (
                                     <div className="cd-error" role="alert" style={{ display: 'flex', gap: 10, alignItems: 'center' }}>
-                                        <span style={{ fontSize: 18 }}>⚠️</span>
+                                        <span style={{ fontSize: 18 }}><Icon name="triangle-exclamation" /></span>
                                         <div><strong>Changes are closed for this booking.</strong><div>{mod.message}</div></div>
                                     </div>
                                 )}

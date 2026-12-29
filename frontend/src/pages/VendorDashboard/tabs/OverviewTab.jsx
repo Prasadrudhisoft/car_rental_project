@@ -5,6 +5,7 @@
 import React from 'react';
 import { SectionCard } from '../VendorShared';
 import { STATUS_CLR } from '../vendorConstants';
+import Icon from '../../../components/common/Icon';
 
 export default function OverviewTab({
     analytics,
@@ -23,7 +24,7 @@ export default function OverviewTab({
             {profile && !kycComplete && (
                 <div style={{ gridColumn: '1 / -1' }} className="vd-kyc-overview-warn">
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
-                        <span style={{ fontSize: 20 }}>🔒</span>
+                        <span style={{ fontSize: 20 }}><Icon name="lock" /></span>
                         <div>
                             <strong>Complete your KYC to unlock all features</strong>
                             <p style={{ fontSize: 12, margin: '2px 0 0 0', color: '#92400E' }}>

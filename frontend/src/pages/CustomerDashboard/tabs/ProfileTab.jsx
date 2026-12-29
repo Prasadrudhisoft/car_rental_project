@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { updateCustomerProfile } from '../../../services/api';
+import Icon from '../../../components/common/Icon';
 
 // ── Reusable field components ──────────────────────────────────────────────
 
@@ -106,7 +107,7 @@ export default function ProfileTab({
         ? '✓ Fully Verified'
         : profile?.kyc_status === 'rejected'
             ? '✕ Rejected — Contact Support'
-            : '⏳ Pending Verification';
+            : <><Icon name="hourglass-half" gap />Pending Verification</>;
 
     return (
         <div className="cd-section">
@@ -189,7 +190,7 @@ export default function ProfileTab({
                     </p>
 
                     <VerifyRow
-                        icon="📱"
+                        icon={<Icon name="mobile-screen" />}
                         label="Phone Number"
                         value={profile?.phone}
                         isVerified={user?.is_phone_verified}
@@ -197,7 +198,7 @@ export default function ProfileTab({
                     />
 
                     <VerifyRow
-                        icon="✉️"
+                        icon={<Icon name="envelope" />}
                         label="Email Address"
                         value={profile?.email}
                         isVerified={user?.is_email_verified}

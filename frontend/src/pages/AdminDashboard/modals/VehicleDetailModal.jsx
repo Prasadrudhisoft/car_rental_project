@@ -19,6 +19,7 @@ import {
     PIPELINE_STEPS,
     fmtDatetime,
 } from "../adminConstants";
+import Icon from '../../../components/common/Icon';
 
 export default function VehicleDetailModal({
     vehicle: v,
@@ -59,16 +60,16 @@ export default function VehicleDetailModal({
                         <div style={{ display: "flex", gap: 8, marginTop: 6, flexWrap: "wrap", alignItems: "center" }}>
                             <span className="vcard-v2__plate">{v.plate_number}</span>
                             <StatusBadge status={v.status} colorMap={VEHICLE_STATUS_CLR} />
-                            {v.is_blacklisted && <span className="admin-blacklisted-badge">🚫 Blacklisted</span>}
-                            {v.is_certified   && <span className="admin-certified-badge">✅ Certified</span>}
+                            {v.is_blacklisted && <span className="admin-blacklisted-badge"><Icon name="ban" gap />Blacklisted</span>}
+                            {v.is_certified   && <span className="admin-certified-badge"><Icon name="circle-check" gap />Certified</span>}
                             {v.needs_review && (
                                 <span style={{ fontSize: 10, fontWeight: 800, padding: "3px 9px", borderRadius: 999, background: "#FEF3C7", color: "#D97706", border: "1px solid #FCD34D" }}>
-                                    ✏️ Vendor Changes Pending
+                                    <Icon name="pen" gap />Vendor Changes Pending
                                 </span>
                             )}
                             {v.needs_reverification && (
                                 <span style={{ fontSize: 10, fontWeight: 800, padding: "3px 9px", borderRadius: 999, background: "#FEE2E2", color: "#EF4444", border: "1px solid #FCA5A5" }}>
-                                    🔁 Re-verification Due
+                                    <Icon name="repeat" gap />Re-verification Due
                                 </span>
                             )}
                             <span style={{ fontSize: 11, color: "var(--vm)" }}>
@@ -108,7 +109,7 @@ export default function VehicleDetailModal({
 
                         {v.needs_review && (
                             <div className="vcard-action-block" style={{ background: "#FFFBEB", borderColor: "#FCD34D" }}>
-                                <div className="vcard-action-block__hd">✏️ Vendor Changes — Awaiting Your Approval</div>
+                                <div className="vcard-action-block__hd"><Icon name="pen" gap />Vendor Changes — Awaiting Your Approval</div>
                                 {v.last_edited_at && (
                                     <p style={{ fontSize: 11, color: "var(--vm)", margin: "4px 0" }}>
                                         Submitted {fmtDatetime(v.last_edited_at)}. Live values shown throughout this modal
@@ -142,7 +143,7 @@ export default function VehicleDetailModal({
 
                         {v.needs_reverification && (
                             <div className="vcard-action-block" style={{ background: "#FEE2E2", borderColor: "#FCA5A5" }}>
-                                <div className="vcard-action-block__hd">🔁 Odometer Re-verification Due</div>
+                                <div className="vcard-action-block__hd"><Icon name="repeat" gap />Odometer Re-verification Due</div>
                                 <p style={{ fontSize: 12, color: "#7F1D1D", margin: "4px 0 8px" }}>
                                     Current odometer: {v.current_odometer?.toLocaleString("en-IN") ?? "—"} km ·
                                     {" "}Last verified: {v.last_verified_odometer?.toLocaleString("en-IN") ?? "—"} km
@@ -160,7 +161,7 @@ export default function VehicleDetailModal({
                     {/* Documents column */}
                                         <div className="vcard-v2__docs-col">
                         <div className="vcard-v2__col-hd">
-                            <span>📄 Document approval</span>
+                            <span><Icon name="file-lines" gap />Document approval</span>
                             <span className="vcard-v2__col-sub">{approvedCount}/{REQUIRED_DOCS.length} approved</span>
                         </div>
 
@@ -219,9 +220,9 @@ export default function VehicleDetailModal({
 
                             {/* final stage: locked until every document is approved */}
                             <div style={{ border: `1px dashed ${allApproved ? "#059669" : "var(--vbdr2)"}`, borderRadius: 12, padding: "10px 12px", background: allApproved ? "#F0FDF4" : "var(--vs2)", fontSize: 12, color: allApproved ? "#059669" : "var(--vm)", fontWeight: 600 }}>
-                                {v.status === "LIVE" ? "🟢 All documents approved — vehicle is LIVE."
+                                {v.status === "LIVE" ? <><Icon name="circle" gap color="#059669" />All documents approved — vehicle is LIVE.</>
                                   : allApproved ? "✓ All approved — moving to LIVE automatically."
-                                  : `🔒 Final stage (LIVE) unlocks after all ${REQUIRED_DOCS.length} documents are approved.`}
+                                  : <><Icon name="lock" gap />{"Final stage (LIVE) unlocks after all "}{REQUIRED_DOCS.length}{" documents are approved."}</>}
                             </div>
                         </div>
 
@@ -233,7 +234,7 @@ export default function VehicleDetailModal({
 
                         {/* Status change */}
                         <div className="vcard-action-block">
-                            <div className="vcard-action-block__hd">🔄 Change Status</div>
+                            <div className="vcard-action-block__hd"><Icon name="rotate" gap />Change Status</div>
                             <select
                                 className="vcard-status-select"
                                 value={v.status}
@@ -245,18 +246,18 @@ export default function VehicleDetailModal({
                                     onSetStatus(v.id, ns, note);
                                 }}
                             >
-                                <option value="PENDING_DOCS">⏳ Pending Docs</option>
-                                <option value="DOCS_SUBMITTED">📄 Docs Submitted</option>
-                                <option value="ADMIN_APPROVED">✅ Admin Approved</option>
-                                <option value="LIVE">🟢 Live</option>
-                                <option value="INACTIVE">🔴 Inactive</option>
+                                <option value="PENDING_DOCS">Pending Docs</option>
+                                <option value="DOCS_SUBMITTED">Docs Submitted</option>
+                                <option value="ADMIN_APPROVED">Admin Approved</option>
+                                <option value="LIVE">Live</option>
+                                <option value="INACTIVE">Inactive</option>
                             </select>
                         </div>
 
 
                         {/* VAHAN */}
                         <div className="vcard-action-block">
-                            <div className="vcard-action-block__hd">🔍 VAHAN Verification</div>
+                            <div className="vcard-action-block__hd"><Icon name="magnifying-glass" gap />VAHAN Verification</div>
                             <button className="admin-btn admin-btn--ghost" style={{ width: "100%", justifyContent: "center" }} onClick={() => onVahanCheck(v.id)}>
                                 Run VAHAN Check
                             </button>
@@ -266,7 +267,7 @@ export default function VehicleDetailModal({
                         {/* Blacklist */}
                         {!v.is_blacklisted ? (
                             <div className="vcard-action-block vcard-action-block--danger">
-                                <div className="vcard-action-block__hd">🚫 Blacklist Vehicle</div>
+                                <div className="vcard-action-block__hd"><Icon name="ban" gap />Blacklist Vehicle</div>
                                 <input
                                     className="admin-note-input"
                                     placeholder="Reason…"
@@ -280,7 +281,7 @@ export default function VehicleDetailModal({
                             </div>
                         ) : (
                             <div className="vcard-action-block" style={{ background: "#FEE2E2", borderColor: "#FCA5A5" }}>
-                                <div style={{ fontSize: 12, fontWeight: 700, color: "#B91C1C" }}>🚫 Blacklisted</div>
+                                <div style={{ fontSize: 12, fontWeight: 700, color: "#B91C1C" }}><Icon name="ban" gap />Blacklisted</div>
                                 <div style={{ fontSize: 11, color: "#7F1D1D" }}>{v.blacklist_reason || "No reason recorded."}</div>
                             </div>
                         )}

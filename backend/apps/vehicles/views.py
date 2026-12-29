@@ -537,12 +537,12 @@ class VehicleSegmentSearchView(APIView):
     # Static metadata — icon, human label, marketing blurb.
     # These never change at runtime; no DB hit needed.
     SEGMENT_META = {
-        'hatchback': {'icon': '🚗', 'label': 'Hatchback', 'desc': 'Compact & fuel-efficient'},
-        'sedan':     {'icon': '🚘', 'label': 'Sedan',     'desc': 'Comfortable family cars'},
-        'suv':       {'icon': '🚙', 'label': 'SUV',       'desc': 'Spacious & versatile'},
-        'luxury':    {'icon': '🏎️', 'label': 'Luxury',    'desc': 'Premium experience'},
-        'van':       {'icon': '🚐', 'label': 'Van / MPV', 'desc': 'Group & cargo trips'},
-        'truck':     {'icon': '🚛', 'label': 'Truck',     'desc': 'Heavy-duty & cargo'},
+        'hatchback': {'label': 'Hatchback', 'desc': 'Compact & fuel-efficient'},
+        'sedan':     {'label': 'Sedan',     'desc': 'Comfortable family cars'},
+        'suv':       {'label': 'SUV',       'desc': 'Spacious & versatile'},
+        'luxury':    {'label': 'Luxury',    'desc': 'Premium experience'},
+        'van':       {'label': 'Van / MPV', 'desc': 'Group & cargo trips'},
+        'truck':     {'label': 'Truck',     'desc': 'Heavy-duty & cargo'},
     }
     SEGMENT_ORDER = ['hatchback', 'sedan', 'suv', 'luxury', 'van', 'truck']
 
@@ -612,11 +612,10 @@ class VehicleSegmentSearchView(APIView):
                 continue          # segment has no available vehicles — omit
             row  = stats_by_seg[seg]
             meta = self.SEGMENT_META.get(seg, {
-                'icon': '🚗', 'label': seg.title(), 'desc': '',
+                'label': seg.title(), 'desc': '',
             })
             result.append({
                 'segment':          seg,
-                'icon':             meta['icon'],
                 'label':            meta['label'],
                 'desc':             meta['desc'],
                 'vehicle_count':    row['vehicle_count'],
@@ -630,11 +629,10 @@ class VehicleSegmentSearchView(APIView):
         for seg, row in stats_by_seg.items():
             if seg not in self.SEGMENT_ORDER:
                 meta = self.SEGMENT_META.get(seg, {
-                    'icon': '🚗', 'label': seg.title(), 'desc': '',
+                    'label': seg.title(), 'desc': '',
                 })
                 result.append({
                     'segment':          seg,
-                    'icon':             meta['icon'],
                     'label':            meta['label'],
                     'desc':             meta['desc'],
                     'vehicle_count':    row['vehicle_count'],

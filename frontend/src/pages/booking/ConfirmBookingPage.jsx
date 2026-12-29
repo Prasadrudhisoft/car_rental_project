@@ -13,6 +13,7 @@ import { BookingReviewCard, PaymentSummary } from './ConfirmComponents';
 import ModifyBookingModal             from './ModifyBookingModal';
 import './ConfirmBookingPage.css';
 import '../BookingWizard.css';
+import Icon from '../../components/common/Icon';
 
 export default function ConfirmBookingPage() {
     const navigate = useNavigate();
@@ -113,7 +114,7 @@ export default function ConfirmBookingPage() {
 
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 12, flexWrap: 'wrap' }}>
                     <h1 className="confirm-page__title">Review &amp; Complete Payment</h1>
-                    <button className="wizard-btn--back" onClick={() => setShowModify(true)}>✎ Modify booking details</button>
+                    <button className="wizard-btn--back" onClick={() => setShowModify(true)}><Icon name="pen" gap />Modify booking details</button>
                 </div>
 
                 <div className="confirm-page__layout">

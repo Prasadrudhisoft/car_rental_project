@@ -3,6 +3,7 @@ import DataTable from "../../../components/common/DataTable";
 import { SectionCard, InlineForm, StatusBadge } from "../AdminShared";
 import { HANDOVER_STATUS_CLR } from "../adminConstants";
 import ParkingPricingPanel from "./ParkingPricingPanel";
+import Icon from '../../../components/common/Icon';
 
 const H_STATUS_OPTIONS = [
     { value:"",          label:"All"       },
@@ -29,7 +30,7 @@ function MobileHandoverCard({ handover: h }) {
             </div>
             <div className="adm-mob-card__footer">
                 <span className="adm-mob-card__meta">
-                    {h.return_point_name ? `📍 ${h.return_point_name}` : ""}
+                    {h.return_point_name ? <><Icon name="location-dot" gap />{h.return_point_name}</> : ""}
                     {h.days_held ? ` · ${h.days_held}d held` : ""}
                 </span>
             </div>
@@ -74,7 +75,7 @@ function MobileHandoverList({ handovers }) {
             </div>
             {(search||status) && <p className="adm-mob-count">{filtered.length} of {handovers.length} handovers</p>}
             {filtered.length===0
-                ? <div className="admin-empty" style={{padding:"40px 24px"}}><span>🔄</span><p>No handovers match.</p></div>
+                ? <div className="admin-empty" style={{padding:"40px 24px"}}><span><Icon name="rotate" /></span><p>No handovers match.</p></div>
                 : <div className="adm-mob-cards">{filtered.map((h,i)=><MobileHandoverCard key={h.id??i} handover={h}/>)}</div>
             }
         </div>
@@ -85,7 +86,7 @@ const handoverColumns = [
     { key:"vehicle_display",         label:"Vehicle",      sortable:true, width:180, render:(v)=>v||"—" },
     { key:"booking_ref",             label:"Booking",      sortable:true, width:130, render:(v)=><span className="dt-mono">{v||"—"}</span> },
     { key:"originating_vendor_name", label:"From Vendor",  sortable:true, width:160, render:(v)=>v||"—" },
-    { key:"return_point_name",       label:"Return Point", sortable:true, width:140, render:(v)=>v?`📍 ${v}`:"—" },
+    { key:"return_point_name",       label:"Return Point", sortable:true, width:140, render:(v)=>v?<><Icon name="location-dot" gap />{v}</>:"—" },
     { key:"status",                  label:"Status",       sortable:true, width:110, render:(v)=><StatusBadge status={v} colorMap={HANDOVER_STATUS_CLR}/> },
     { key:"days_held",               label:"Days Held",    sortable:true, width:90, align:"center",
       render:(v)=>v?<span style={{color:v>3?"#D97706":"inherit"}}>{v}d</span>:"—" },
@@ -108,12 +109,12 @@ export default function LogisticsTab({
             {logisticsStats && (
                 <div className="admin-stats-row">
                     {[
-                        ["🕐","Expected",    logisticsStats.expected,        "#D97706"],
-                        ["📥","Received",    logisticsStats.received,        "#1D4ED8"],
-                        ["🔒","Held",        logisticsStats.held,            "#D97706"],
-                        ["🟢","Sub-listed",  logisticsStats.sublisted,       "#059669"],
-                        ["🤝","Network",     logisticsStats.network_vendors, "#7C3AED"],
-                        ["📍","Ret. Points", logisticsStats.return_points,   "#0DB89E"],
+                        [<Icon name="clock" />,"Expected",    logisticsStats.expected,        "#D97706"],
+                        [<Icon name="inbox" />,"Received",    logisticsStats.received,        "#1D4ED8"],
+                        [<Icon name="lock" />,"Held",        logisticsStats.held,            "#D97706"],
+                        [<Icon name="circle" color="#059669" />,"Sub-listed",  logisticsStats.sublisted,       "#059669"],
+                        [<Icon name="handshake" />,"Network",     logisticsStats.network_vendors, "#7C3AED"],
+                        [<Icon name="location-dot" />,"Ret. Points", logisticsStats.return_points,   "#0DB89E"],
                     ].map(([icon,label,val,color])=>(
                         <div key={label} className="admin-mini-stat" style={{borderColor:color+"50"}}>
                             <span>{icon}</span>
@@ -188,7 +189,7 @@ export default function LogisticsTab({
                             {key:"is_active", label:"Status", sortable:true, width:90,
                              render:(v)=><span className={`admin-badge ${v?"admin-badge--green":"admin-badge--gray"}`}>{v?"Active":"Inactive"}</span>},
                         ]}
-                        data={network} searchable={false} emptyIcon="🤝" emptyMessage="No network vendors." pageSize={10}/>
+                        data={network} searchable={false} emptyIcon={<Icon name="handshake" />} emptyMessage="No network vendors." pageSize={10}/>
                 )}
             </SectionCard>
 
@@ -199,7 +200,7 @@ export default function LogisticsTab({
                         searchKeys={["vehicle_display","booking_ref","originating_vendor_name"]}
                         searchPlaceholder="Search handovers…"
                         filters={[{key:"status",label:"Status",colorMap:HANDOVER_STATUS_CLR,options:H_STATUS_OPTIONS}]}
-                        emptyIcon="🔄" emptyMessage="No active handovers." pageSize={15}/>
+                        emptyIcon={<Icon name="rotate" />} emptyMessage="No active handovers." pageSize={15}/>
                 </div>
                 <div className="adm-mobile">
                     <MobileHandoverList handovers={handovers}/>

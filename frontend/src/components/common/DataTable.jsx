@@ -1,4 +1,5 @@
 import React, { useState, useMemo, useCallback, useRef, useEffect } from 'react';
+import Icon from './Icon';
 
 // ── Sort icon ─────────────────────────────────────────────────────────────
 function SortIcon({ direction }) {
@@ -97,7 +98,7 @@ export default function DataTable({
     filters = [],
     onRowAction,
     actionLabel = 'View Details',
-    emptyIcon = '📭',
+    emptyIcon = <Icon name="inbox" />,
     emptyMessage = 'No data found.',
     pageSize = 20,
     loading = false,

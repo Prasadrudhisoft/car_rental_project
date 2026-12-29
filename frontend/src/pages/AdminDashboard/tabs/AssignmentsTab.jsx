@@ -29,6 +29,7 @@ import {
     getVendorPK,
     getAdminPK,
 } from "../adminConstants";
+import Icon from '../../../components/common/Icon';
 
 export default function AssignmentsTab({ myProfile }) {
     const isSuperAdmin = myProfile?.scope === "superadmin";
@@ -238,7 +239,7 @@ export default function AssignmentsTab({ myProfile }) {
                         <p style={{ margin: 0, fontSize: 12, color: "var(--vm)" }}>Vendors you are responsible for managing.</p>
                     </div>
                     <span style={{ padding: "4px 12px", borderRadius: 999, fontSize: 11, fontWeight: 700, background: "#EDE9FE", color: "#6D28D9", border: "1px solid #C4B5FD" }}>
-                        🎯 Assigned Admin
+                        <Icon name="bullseye" gap />Assigned Admin
                     </span>
                 </div>
                 {loading ? (
@@ -277,7 +278,7 @@ export default function AssignmentsTab({ myProfile }) {
                 </div>
                 <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                     <span style={{ padding: "4px 12px", borderRadius: 999, fontSize: 11, fontWeight: 700, background: "linear-gradient(135deg,#FFFBEB,#FEF3C7)", color: "#92400E", border: "1px solid #FCD34D" }}>
-                        👑 Super Admin
+                        <Icon name="crown" gap />Super Admin
                     </span>
                     <div style={{ display: "flex", border: "1px solid var(--vbdr2)", borderRadius: 8, overflow: "hidden" }}>
                         {[["matrix", "⊞ Matrix"], ["table", "≡ Table"]].map(([m, lbl]) => (
@@ -296,7 +297,7 @@ export default function AssignmentsTab({ myProfile }) {
             </div>
 
             {error && (
-                <div style={{ background: "#FEE2E2", border: "1px solid #FCA5A5", color: "#B91C1C", padding: "10px 16px", borderRadius: 10, fontSize: 13 }}>⚠ {error}</div>
+                <div style={{ background: "#FEE2E2", border: "1px solid #FCA5A5", color: "#B91C1C", padding: "10px 16px", borderRadius: 10, fontSize: 13 }}><Icon name="triangle-exclamation" gap />{error}</div>
             )}
 
             {showCreate && (
@@ -304,10 +305,10 @@ export default function AssignmentsTab({ myProfile }) {
                     <div className="admin-section-card__header">
                         <div>
                             <h3>Create a new admin</h3>
-                            <p>New admins are always created as <strong>🎯 Assigned Admin</strong>. They only see the vendors you assign to them.</p>
+                            <p>New admins are always created as <strong><Icon name="bullseye" gap />Assigned Admin</strong>. They only see the vendors you assign to them.</p>
                         </div>
                     </div>
-                    {createErr && <div className="admin-error"><span>⚠ {createErr}</span></div>}
+                    {createErr && <div className="admin-error"><span><Icon name="triangle-exclamation" gap />{createErr}</span></div>}
                     <div className="admin-inline-form">
                         {[
                             ["full_name", "Full name", "text", true],
@@ -333,10 +334,10 @@ export default function AssignmentsTab({ myProfile }) {
             {/* KPI strip */}
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
                 {[
-                    ["👥", "Admins",     admins.length,                      "#1D4ED8"],
-                    ["🏪", "Vendors",    vendors.length,                     "#0DB89E"],
-                    ["✅", "Assigned",   vendors.length - unassigned.length, "#059669"],
-                    ["⚠️","Unassigned",  unassigned.length,                  unassigned.length > 0 ? "#D97706" : "#9CA3AF"],
+                    [<Icon name="users" />, "Admins",     admins.length,                      "#1D4ED8"],
+                    [<Icon name="store" />, "Vendors",    vendors.length,                     "#0DB89E"],
+                    [<Icon name="circle-check" />, "Assigned",   vendors.length - unassigned.length, "#059669"],
+                    [<Icon name="triangle-exclamation" />,"Unassigned",  unassigned.length,                  unassigned.length > 0 ? "#D97706" : "#9CA3AF"],
                 ].map(([icon, lbl, val, color]) => (
                     <div key={lbl} style={{ flex: 1, minWidth: 90, background: "var(--vs)", border: "1px solid var(--vbdr)", borderRadius: 12, padding: "12px 14px", display: "flex", flexDirection: "column", alignItems: "center", gap: 3, textAlign: "center" }}>
                         <span style={{ fontSize: 18 }}>{icon}</span>
@@ -380,7 +381,7 @@ export default function AssignmentsTab({ myProfile }) {
                         <div className="admin-section-card">
                             <div className="admin-section-card__header">
                                 <div>
-                                    <h3>⚠ Unassigned Vendors ({unassigned.length})</h3>
+                                    <h3><Icon name="triangle-exclamation" gap />Unassigned Vendors ({unassigned.length})</h3>
                                     <p>Tick checkboxes to bulk-assign, drag onto a card above, or use the per-row dropdown.</p>
                                 </div>
                                 <div style={{ display: "flex", gap: 7, alignItems: "center" }}>
@@ -395,7 +396,7 @@ export default function AssignmentsTab({ myProfile }) {
                                         </>
                                     )}
                                     <button onClick={selectAll} style={{ padding: "5px 10px", borderRadius: 7, fontSize: 11, fontWeight: 600, border: "1px solid var(--vbdr2)", background: "var(--vs2)", color: "var(--vt2)", cursor: "pointer", fontFamily: 'inherit', whiteSpace: "nowrap" }}>
-                                        ☑ Select All
+                                        <Icon name="square-check" gap />Select All
                                     </button>
                                 </div>
                             </div>
@@ -412,7 +413,7 @@ export default function AssignmentsTab({ myProfile }) {
                             {selectedCount > 0 && (
                                 <div style={{ display: "flex", alignItems: "center", gap: 10, flexWrap: "wrap", background: "var(--teal-light)", border: "1px solid rgba(13,184,158,.35)", borderRadius: 10, padding: "10px 14px" }}>
                                     <span style={{ fontSize: 12, fontWeight: 700, color: "var(--teal-dark)", whiteSpace: "nowrap" }}>
-                                        📦 {selectedCount} vendor{selectedCount !== 1 ? "s" : ""} selected
+                                        <Icon name="box" gap />{selectedCount} vendor{selectedCount !== 1 ? "s" : ""} selected
                                     </span>
                                     <select
                                         value={bulkAdminPK}
@@ -502,14 +503,14 @@ export default function AssignmentsTab({ myProfile }) {
 
                                             {/* History */}
                                             <button onClick={() => showHistory(v)} style={{ padding: "4px 10px", borderRadius: 6, fontSize: 11, fontWeight: 600, border: "1px solid var(--vbdr2)", background: "var(--vs2)", color: "var(--vt2)", cursor: "pointer", fontFamily: 'inherit', flexShrink: 0 }}>
-                                                📋 History
+                                                <Icon name="clipboard-list" gap />History
                                             </button>
                                         </div>
                                     );
                                 })}
                                 {filteredUnassigned.length === 0 && (
                                     <div style={{ textAlign: "center", padding: "20px 0", color: "var(--vm)", fontSize: 13, fontStyle: "italic" }}>
-                                        {searchQ ? "No vendors match your search." : "All vendors are assigned! 🎉"}
+                                        {searchQ ? "No vendors match your search." : <>{"All vendors are assigned! "}</>}
                                     </div>
                                 )}
                             </div>
@@ -518,7 +519,7 @@ export default function AssignmentsTab({ myProfile }) {
 
                     {unassigned.length === 0 && !loading && (
                         <div className="admin-empty">
-                            <span>✅</span>
+                            <span><Icon name="circle-check" /></span>
                             <p>All vendors are currently assigned to an admin.</p>
                         </div>
                     )}
@@ -533,10 +534,10 @@ export default function AssignmentsTab({ myProfile }) {
                     searchPlaceholder="Search by vendor or admin…"
                     filters={[{ key: "is_active", label: "Status", options: [{ value: "", label: "All" }, { value: "true", label: "Active" }, { value: "false", label: "Ended" }] }]}
                     extraActions={[
-                        { label: "📋 History", className: "dt-action-btn--secondary", onClick: (row) => showHistory({ id: row.id, user_id: row.vendor, business_name: row.vendor_business }) },
+                        { label: <><Icon name="clipboard-list" gap />History</>, className: "dt-action-btn--secondary", onClick: (row) => showHistory({ id: row.id, user_id: row.vendor, business_name: row.vendor_business }) },
                         { label: "✕ Remove",  className: "dt-action-btn--danger",    show: (row) => row.is_active, onClick: (row) => handleUnassign(Number(row.vendor)) },
                     ]}
-                    emptyIcon="🔗"
+                    emptyIcon={<Icon name="link" />}
                     emptyMessage="No assignments found."
                     pageSize={25}
                 />

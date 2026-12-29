@@ -18,6 +18,7 @@ import React, { useState } from 'react';
 import { PhotoLightbox } from '../VendorMediaComponents';
 import { VEHICLE_STATUS_CLR, DOC_TYPES, ANGLES, fmtDatetime } from '../vendorConstants';
 import { uploadVehicleDoc, uploadVehiclePhoto, submitVehicleDocs } from '../../../services/api';
+import Icon from '../../../components/common/Icon';
 
 const PIPELINE = ['PENDING_DOCS', 'DOCS_SUBMITTED', 'ADMIN_APPROVED', 'CERTIFIED', 'LIVE'];
 
@@ -83,7 +84,7 @@ function EditDetailsForm({ vehicle: v, onSave, showToast }) {
                     padding: '10px 12px', fontSize: 12, color: '#92400E', marginBottom: 14,
                     display: 'flex', gap: 8, alignItems: 'flex-start',
                 }}>
-                    <span style={{ flexShrink: 0 }}>⚠</span>
+                    <span style={{ flexShrink: 0 }}><Icon name="triangle-exclamation" /></span>
                     <span>
                         This vehicle has already been reviewed by admin. Changes here will NOT
                         go live immediately — they'll be submitted for admin approval, and the
@@ -188,13 +189,13 @@ function EditDetailsForm({ vehicle: v, onSave, showToast }) {
 
                 {v.needs_reverification && (
                     <p style={{ fontSize: 12, color: '#D97706', fontWeight: 700, margin: 0 }}>
-                        🔁 This vehicle is currently flagged for admin re-verification due to distance travelled.
+                        <Icon name="repeat" gap />This vehicle is currently flagged for admin re-verification due to distance travelled.
                     </p>
                 )}
 
                 {v.needs_review && (
                     <p style={{ fontSize: 12, color: '#D97706', fontWeight: 700, margin: 0 }}>
-                        ✏️ You have changes awaiting admin approval.
+                        <Icon name="pen" gap />You have changes awaiting admin approval.
                         {v.last_edited_at && <> Submitted {fmtDatetime(v.last_edited_at)}.</>}
                     </p>
                 )}
@@ -352,17 +353,17 @@ export default function VehicleManageModal({
                             </span>
                             {v.is_certified && (
                                 <span className="vd-badge" style={{ background: '#D1FAE5', color: '#059669', border: '1px solid #6EE7B7' }}>
-                                    ✅ Certified
+                                    <Icon name="circle-check" gap />Certified
                                 </span>
                             )}
                             {v.needs_review && (
                                 <span className="vd-badge" style={{ background: '#FEF3C7', color: '#D97706', border: '1px solid #FCD34D' }}>
-                                    ✏️ Pending Admin Approval
+                                    <Icon name="pen" gap />Pending Admin Approval
                                 </span>
                             )}
                             {v.needs_reverification && (
                                 <span className="vd-badge" style={{ background: '#FEE2E2', color: '#EF4444', border: '1px solid #FCA5A5' }}>
-                                    🔁 Re-verification Needed
+                                    <Icon name="repeat" gap />Re-verification Needed
                                 </span>
                             )}
                             <span style={{ fontSize: 12, color: 'var(--vm)' }}>
@@ -433,10 +434,10 @@ export default function VehicleManageModal({
                     background: 'var(--vs)',
                 }}>
                     {[
-                        ['docs', '📄 Documents'],
-                        ['photos', '📷 Photos'],
-                        ['availability', '📅 Availability'],
-                        ['edit', '✏️ Edit Details'],
+                        ['docs', <><Icon name="file-lines" gap />Documents</>],
+                        ['photos', <><Icon name="camera" gap />Photos</>],
+                        ['availability', <><Icon name="calendar-days" gap />Availability</>],
+                        ['edit', <><Icon name="pen" gap />Edit Details</>],
                     ].map(([id, label]) => (
                         <button
                             key={id}
@@ -523,7 +524,7 @@ export default function VehicleManageModal({
                                                         }}
                                                             className="vd-photo-hover-overlay"
                                                         >
-                                                            🔍 View
+                                                            <Icon name="magnifying-glass" gap />View
                                                         </div>
                                                     </div>
                                                 ) : (
@@ -540,7 +541,7 @@ export default function VehicleManageModal({
                                                             textDecoration: 'underline',
                                                         }}
                                                     >
-                                                        📄 View PDF
+                                                        <Icon name="file-lines" gap />View PDF
                                                     </button>
                                                 )
                                             )}
@@ -576,9 +577,9 @@ export default function VehicleManageModal({
                                     <div className="vd-info-group__title">Submit for admin approval</div>
                                     <div style={{ fontSize: 12, color: 'var(--vt2)', display: 'flex', flexDirection: 'column', gap: 4 }}>
                                         {DOC_TYPES.map(d => (
-                                            <span key={d}>{have.has(d) ? '✅' : '⬜'} {d.replace(/_/g, ' ').toUpperCase()}</span>
+                                            <span key={d}>{have.has(d) ? <Icon name="circle-check" /> : <Icon name="square" regular />} {d.replace(/_/g, ' ').toUpperCase()}</span>
                                         ))}
-                                        <span>{photoCount >= 10 ? '✅' : '⬜'} Photos {photoCount}/10</span>
+                                        <span>{photoCount >= 10 ? <Icon name="circle-check" /> : <Icon name="square" regular />} Photos {photoCount}/10</span>
                                     </div>
                                     <button className="vd-btn vd-btn--primary" style={{ marginTop: 10 }}
                                             disabled={!canSubmit || submitting} onClick={handleSubmitDocs}>
@@ -588,7 +589,7 @@ export default function VehicleManageModal({
                             )}
                             {v.status === 'DOCS_SUBMITTED' && (
                                 <p className="vd-hint" style={{ marginTop: 12 }}>
-                                    ⏳ Submitted. The admin is reviewing your documents. You can re-upload any rejected one.
+                                    <Icon name="hourglass-half" gap />Submitted. The admin is reviewing your documents. You can re-upload any rejected one.
                                 </p>
                             )}
                                                         

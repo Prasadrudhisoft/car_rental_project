@@ -1,0 +1,44 @@
+/* Some dashboard styles force the text font on every element, which would
+   leave the icon with no glyph — so the icon font is pinned here. */
+.app-icon,
+.app-icon::before {
+    font-family: 'Font Awesome 6 Free' !important;
+}
+
+.app-icon.fa-solid { font-weight: 900 !important; }
+.app-icon.fa-regular { font-weight: 400 !important; }
+
+.app-icon {
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.app-icon--gap {
+    margin-right: 0.38em;
+}
+
+/* Large empty-state icons use the brand teal, softened */
+.dt-empty-icon .app-icon,
+.admin-empty > span .app-icon,
+.cd-empty__icon .app-icon,
+.ntf-panel__empty-icon .app-icon {
+    color: #0A9E87;
+    opacity: 0.75;
+}
+
+/* Containers where the icon stands alone and needs its own colour */
+.home__feature-icon .app-icon,
+.vsp__no-results > div .app-icon,
+.ssp__empty > div .app-icon,
+.vd-kyc-gate__icon .app-icon,
+.vd-kyc-progress-banner__icon .app-icon,
+.agr-modal__icon .app-icon,
+.agr-summary__icon .app-icon {
+    color: #0A9E87;
+}
+
+/* Logistics summary tiles */
+.admin-mini-stat > span:first-child .app-icon {
+    font-size: 16px;
+    color: #087F6E;
+}

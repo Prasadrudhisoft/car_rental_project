@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { SectionCard } from '../VendorShared';
+import Icon from '../../../components/common/Icon';
 
 export default function NetworkTab({ network, onSaveNetwork }) {
     const [enabled,  setEnabled]  = useState(false);
@@ -31,7 +32,7 @@ export default function NetworkTab({ network, onSaveNetwork }) {
                 background: 'var(--vacc-l)', border: '1px solid rgba(13,184,158,.3)',
                 borderRadius: 12, padding: '16px 20px', display: 'flex', gap: 14,
             }}>
-                <span style={{ fontSize: 22 }}>🤝</span>
+                <span style={{ fontSize: 22 }}><Icon name="handshake" /></span>
                 <div>
                     <strong style={{ fontSize: 14 }}>Accept other vendors' cars at your own location</strong>
                     <p style={{ fontSize: 13, color: 'var(--vt2)', marginTop: 6, lineHeight: 1.6 }}>

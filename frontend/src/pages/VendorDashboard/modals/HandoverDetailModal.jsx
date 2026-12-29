@@ -15,6 +15,7 @@ import {
     revokeSublistPermission,
     getRevenueShare,
 } from '../../../services/api';
+import Icon from '../../../components/common/Icon';
 
 export default function HandoverDetailModal({
     handover: h,
@@ -97,7 +98,7 @@ export default function HandoverDetailModal({
                     {/* ── NEW: Revenue Share panel ── */}
                     <div className="vd-info-group" style={{ background: '#F0FDF4', borderColor: '#86EFAC' }}>
                         <div className="vd-info-group__title" style={{ color: '#059669', borderBottomColor: '#059669' }}>
-                            💰 Revenue Share
+                            <Icon name="sack-dollar" gap />Revenue Share
                         </div>
                         {revenueLoading ? (
                             <p style={{ fontSize: 12, color: 'var(--vm)' }}>Loading…</p>

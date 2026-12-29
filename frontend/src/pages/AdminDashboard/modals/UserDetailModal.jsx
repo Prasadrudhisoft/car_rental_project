@@ -3,6 +3,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import React from "react";
 import { KYC_STATUS_CLR, fmtDate } from "../adminConstants";
+import Icon from '../../../components/common/Icon';
 
 export default function UserDetailModal({ user: u, onClose }) {
     const kyc     = KYC_STATUS_CLR[u.kyc_status] || KYC_STATUS_CLR.pending;
@@ -38,7 +39,7 @@ export default function UserDetailModal({ user: u, onClose }) {
                     {/* Left col */}
                     <div className="user-modal__col">
                         <div className="bk-modal__section">
-                            <div className="bk-modal__section-hd">👤 Account Details</div>
+                            <div className="bk-modal__section-hd"><Icon name="user" gap />Account Details</div>
                             <div className="bk-modal__rows">
                                 {[["Full Name", u.full_name || "—"], ["Email", u.email], ["Phone", u.phone || "—"], ["Member Since", fmtDate(u.date_joined)]].map(([l, val]) => (
                                     <div key={l} className="bk-modal__row"><span>{l}</span><strong>{val}</strong></div>
@@ -59,7 +60,7 @@ export default function UserDetailModal({ user: u, onClose }) {
                         </div>
                         {hasProf && (
                             <div className="bk-modal__section">
-                                <div className="bk-modal__section-hd">🪪 Identity & KYC</div>
+                                <div className="bk-modal__section-hd"><Icon name="id-card" gap />Identity & KYC</div>
                                 <div className="bk-modal__rows">
                                     {[
                                         ["Aadhaar", u.aadhaar_number ? `••••••••${u.aadhaar_number.slice(-4)}` : "—"],
@@ -82,21 +83,21 @@ export default function UserDetailModal({ user: u, onClose }) {
                         {hasProf && (
                             <>
                                 <div className="bk-modal__section">
-                                    <div className="bk-modal__section-hd">🚗 Driving Licence</div>
+                                    <div className="bk-modal__section-hd"><Icon name="car" gap />Driving Licence</div>
                                     <div className="bk-modal__rows">
                                         {[["Licence No.", u.driving_licence || "—"], ["Expiry", u.dl_expiry ? fmtDate(u.dl_expiry) : "—"]].map(([l, val]) => {
                                             const expired = l === "Expiry" && u.dl_expiry && new Date(u.dl_expiry) < new Date();
                                             return (
                                                 <div key={l} className="bk-modal__row">
                                                     <span>{l}</span>
-                                                    <strong style={{ color: expired ? "#EF4444" : "inherit" }}>{val}{expired ? " ⚠ Expired" : ""}</strong>
+                                                    <strong style={{ color: expired ? "#EF4444" : "inherit" }}>{val}{expired ? <>{" "}<Icon name="triangle-exclamation" gap />Expired</> : ""}</strong>
                                                 </div>
                                             );
                                         })}
                                     </div>
                                 </div>
                                 <div className="bk-modal__section">
-                                    <div className="bk-modal__section-hd">⭐ Loyalty & Bookings</div>
+                                    <div className="bk-modal__section-hd"><Icon name="star" gap />Loyalty & Bookings</div>
                                     <div className="user-modal__stats">
                                         {[
                                             [(u.loyalty_points || 0).toLocaleString("en-IN"), "Loyalty Points", "#D97706"],

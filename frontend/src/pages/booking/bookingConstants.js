@@ -1,20 +1,3 @@
-// ── Segment icons ─────────────────────────────────────────────────────────────
-export const SEGMENT_ICONS = {
-    hatchback: '🚗',
-    sedan:     '🚘',
-    suv:       '🚙',
-    luxury:    '🏎️',
-    van:       '🚐',
-    truck:     '🚛',
-};
-
-/** Single-call helper — returns icon for a segment string */
-export const segIcon = (segment) =>
-    segment === 'luxury' ? '🏎️'
-    : segment === 'suv'  ? '🚙'
-    : segment === 'van'  ? '🚐'
-    : '🚗';
-
 // ── Fuel colours ──────────────────────────────────────────────────────────────
 export const FUEL_COLOR = {
     petrol:   '#3B82F6',
@@ -38,12 +21,12 @@ export const getCityCenter = (cityName) =>
 
 // ── Add-on catalogue ──────────────────────────────────────────────────────────
 export const ADDON_CATALOG = [
-    { key: 'insurance_basic',         icon: '🛡️', label: 'Basic Insurance',        desc: 'Third-party liability cover' },
-    { key: 'insurance_comprehensive', icon: '🛡️', label: 'Comprehensive Insurance', desc: 'Full damage + theft cover' },
-    { key: 'personal_accident',       icon: '🏥', label: 'Personal Accident',        desc: 'Driver & all passengers covered' },
-    { key: 'child_seat',              icon: '👶', label: 'Child Seat',               desc: 'Safety-certified baby/child seat' },
-    { key: 'gps',                     icon: '📡', label: 'GPS Device',               desc: 'Built-in navigation device' },
-    { key: 'additional_driver',       icon: '👤', label: 'Additional Driver',        desc: 'Add a second authorised driver' },
+    { key: 'insurance_basic',         icon: 'shield-halved', label: 'Basic Insurance',        desc: 'Third-party liability cover' },
+    { key: 'insurance_comprehensive', icon: 'shield-halved', label: 'Comprehensive Insurance', desc: 'Full damage + theft cover' },
+    { key: 'personal_accident',       icon: 'briefcase-medical', label: 'Personal Accident',        desc: 'Driver & all passengers covered' },
+    { key: 'child_seat',              icon: 'baby', label: 'Child Seat',               desc: 'Safety-certified baby/child seat' },
+    { key: 'gps',                     icon: 'satellite-dish', label: 'GPS Device',               desc: 'Built-in navigation device' },
+    { key: 'additional_driver',       icon: 'user-plus', label: 'Additional Driver',        desc: 'Add a second authorised driver' },
 ];
 
 // ── Nights calculator ─────────────────────────────────────────────────────────
@@ -62,10 +45,10 @@ export const fixLeafletIcons = (L) => {
     });
 };
 
-export const makePinIcon = (L, selected, emoji = '📍') =>
+export const makePinIcon = (L, selected, icon = 'location-dot') =>
     new L.DivIcon({
         className:   '',
-        html:        `<div class="vsp__pin${selected ? ' vsp__pin--selected' : ''}">${emoji}</div>`,
+        html:        `<div class="vsp__pin${selected ? ' vsp__pin--selected' : ''}"><i class="fa-solid fa-${icon}" aria-hidden="true"></i></div>`,
         iconSize:    [36, 36],
         iconAnchor:  [18, 36],
         popupAnchor: [0, -40],

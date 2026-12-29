@@ -39,7 +39,7 @@ class AgreementVersionAdmin(admin.ModelAdmin):
             return format_html(
                 '<span style="color:{};font-weight:bold;">{}</span>',
                 'green',
-                '✅ ACTIVE'
+                '✓ ACTIVE'
             )
         return format_html(
             '<span style="color:{};">{}</span>',

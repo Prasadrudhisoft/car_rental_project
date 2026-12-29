@@ -146,7 +146,7 @@
 }
 
 .seg-card:hover .seg-card__icon {
-    transform: scale(1.12) rotate(-4deg);
+    transform: scale(1.06);
 }
 
 /* Certified badge */

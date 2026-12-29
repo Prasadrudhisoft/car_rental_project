@@ -935,7 +935,7 @@
         overflow: hidden;
     }
 
-    /* "🚗 Booking" — keep only emoji by clip trick */
+    /* "Booking" button — icon only on small phones */
     .navbar__booking-btn::after {
         content: '';
         display: none;

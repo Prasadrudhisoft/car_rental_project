@@ -12,6 +12,7 @@ import {
 } from '../../services/api';
 import DataTable from './DataTable';
 import './AssignmentsTab.css';
+import Icon from './Icon';
 
 // ── Helpers ────────────────────────────────────────────────────────────
 function fmtDate(d) {
@@ -50,7 +51,7 @@ function ScopePill({ scope }) {
     const isSuper = scope === 'superadmin';
     return (
         <span className={`asgn-scope-pill ${isSuper ? 'asgn-scope-pill--super' : 'asgn-scope-pill--assigned'}`}>
-            {isSuper ? '👑 Super Admin' : '🎯 Assigned Admin'}
+            {isSuper ? <><Icon name="crown" gap />Super Admin</> : <><Icon name="bullseye" gap />Assigned Admin</>}
         </span>
     );
 }
@@ -108,7 +109,7 @@ function AdminCard({ admin, assignments, vendors, onDrop, onAssign, onUnassign, 
             <div className="asgn-vendor-chips">
                 {myVendors.length === 0 ? (
                     <div className="asgn-empty-chips">
-                        {dragOver ? '📥 Drop vendor here' : 'No vendors assigned — drag one here'}
+                        {dragOver ? <><Icon name="inbox" gap />Drop vendor here</> : 'No vendors assigned — drag one here'}
                     </div>
                 ) : (
                     myVendors.map(v => (
@@ -243,8 +244,8 @@ function AdminScopeEditor({ admin, onSave, onClose }) {
                     <div className="asgn-form-field">
                         <label>Scope</label>
                         <div className="asgn-scope-options">
-                            {[['superadmin', '👑 Super Admin', 'Full platform access — sees all vendors, vehicles, bookings'],
-                              ['assigned_admin', '🎯 Assigned Admin', 'Scoped access — only sees their assigned vendors']].map(([val, label, desc]) => (
+                            {[['superadmin', <><Icon name="crown" gap />Super Admin</>, 'Full platform access — sees all vendors, vehicles, bookings'],
+                              ['assigned_admin', <><Icon name="bullseye" gap />Assigned Admin</>, 'Scoped access — only sees their assigned vendors']].map(([val, label, desc]) => (
                                 <label key={val} className={`asgn-scope-option ${scope === val ? 'selected' : ''}`}>
                                     <input type="radio" name="scope" value={val} checked={scope === val} onChange={() => setScope(val)} />
                                     <div>
@@ -455,7 +456,7 @@ export default function AssignmentsTab({ myProfile }) {
                         ))}
                         {vendors.length === 0 && (
                             <div className="asgn-empty">
-                                <span>🎯</span>
+                                <span><Icon name="bullseye" /></span>
                                 <p>No vendors have been assigned to you yet. Contact a superadmin.</p>
                             </div>
                         )}
@@ -489,7 +490,7 @@ export default function AssignmentsTab({ myProfile }) {
             </div>
 
             {error && (
-                <div className="asgn-error">⚠ {error} <button onClick={load}>Retry</button></div>
+                <div className="asgn-error"><Icon name="triangle-exclamation" gap />{error} <button onClick={load}>Retry</button></div>
             )}
             {loading ? (
                 <div className="asgn-loading"><div className="asgn-spinner" />Loading assignment data…</div>
@@ -498,10 +499,10 @@ export default function AssignmentsTab({ myProfile }) {
                     {/* ── Summary strip ── */}
                     <div className="asgn-summary-strip">
                         {[
-                            ['👥', 'Total Admins', admins.length, '#1D4ED8'],
-                            ['🏪', 'Total Vendors', vendors.length, '#0DB89E'],
-                            ['✅', 'Assigned', vendors.length - unassignedVendors.length, '#059669'],
-                            ['⚠️', 'Unassigned', unassignedVendors.length, unassignedVendors.length > 0 ? '#D97706' : '#9CA3AF'],
+                            [<Icon name="users" />, 'Total Admins', admins.length, '#1D4ED8'],
+                            [<Icon name="store" />, 'Total Vendors', vendors.length, '#0DB89E'],
+                            [<Icon name="circle-check" />, 'Assigned', vendors.length - unassignedVendors.length, '#059669'],
+                            [<Icon name="triangle-exclamation" />, 'Unassigned', unassignedVendors.length, unassignedVendors.length > 0 ? '#D97706' : '#9CA3AF'],
                         ].map(([icon, label, val, color]) => (
                             <div key={label} className="asgn-summary-card">
                                 <span className="asgn-summary-icon">{icon}</span>
@@ -535,7 +536,7 @@ export default function AssignmentsTab({ myProfile }) {
                                     ))}
                                     {admins.length === 0 && (
                                         <div className="asgn-empty">
-                                            <span>👤</span>
+                                            <span><Icon name="user" /></span>
                                             <p>No admin accounts found.</p>
                                         </div>
                                     )}
@@ -547,7 +548,7 @@ export default function AssignmentsTab({ myProfile }) {
                                 <div className="asgn-section">
                                     <div className="asgn-section__head">
                                         <div>
-                                            <h3>⚠ Unassigned Vendors ({unassignedVendors.length})</h3>
+                                            <h3><Icon name="triangle-exclamation" gap />Unassigned Vendors ({unassignedVendors.length})</h3>
                                             <p>These vendors have no managing admin. Assign them by dragging to a card above or using the dropdown.</p>
                                         </div>
                                         <div style={{ display: 'flex', gap: 8, alignItems: 'center' }}>
@@ -557,7 +558,7 @@ export default function AssignmentsTab({ myProfile }) {
                                                 </span>
                                             )}
                                             <button className="asgn-select-all-btn" onClick={selectAllUnassigned}>
-                                                ☑ Select All
+                                                <Icon name="square-check" gap />Select All
                                             </button>
                                             {selectedVendors.length > 0 && (
                                                 <button className="asgn-clear-sel-btn" onClick={() => setSelectedVendors([])}>
@@ -623,7 +624,7 @@ export default function AssignmentsTab({ myProfile }) {
                                                 className="asgn-edit-btn"
                                                 onClick={() => setEditingAdmin(admin)}
                                             >
-                                                ✏ Edit Scope
+                                                <Icon name="pen" gap />Edit Scope
                                             </button>
                                         </div>
                                     ))}
@@ -650,7 +651,7 @@ export default function AssignmentsTab({ myProfile }) {
                                 }]}
                                 extraActions={[
                                     {
-                                        label: '📋 History',
+                                        label: <><Icon name="clipboard-list" gap />History</>,
                                         className: 'dt-action-btn--secondary',
                                         onClick: (row) => handleShowHistory({ user: row.vendor, business_name: row.vendor_business }),
                                     },
@@ -661,7 +662,7 @@ export default function AssignmentsTab({ myProfile }) {
                                         onClick: (row) => handleUnassign(row.vendor),
                                     },
                                 ]}
-                                emptyIcon="🔗"
+                                emptyIcon={<Icon name="link" />}
                                 emptyMessage="No assignments found."
                                 pageSize={25}
                             />

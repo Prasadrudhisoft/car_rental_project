@@ -5,6 +5,7 @@
 // DocPreviewRow   — inline doc preview with status badge
 // ─────────────────────────────────────────────────────────────────────────────
 import React, { useState, useEffect } from "react";
+import Icon from '../../components/common/Icon';
 
 // ── Photo lightbox ────────────────────────────────────────────────────────────
 export function PhotoLightbox({ photos, initialIndex = 0, onClose }) {
@@ -83,11 +84,11 @@ export function KYCDocumentCell({ url }) {
                 </div>
             ) : isPDF ? (
                 <a href={url} target="_blank" rel="noopener noreferrer" className="admin-doc-link">
-                    <span>📄</span><span>PDF</span>
+                    <span><Icon name="file-lines" /></span><span>PDF</span>
                 </a>
             ) : (
                 <a href={url} target="_blank" rel="noopener noreferrer" className="admin-doc-link">
-                    <span>📎</span><span>File</span>
+                    <span><Icon name="paperclip" /></span><span>File</span>
                 </a>
             )}
             {open && (
@@ -121,7 +122,7 @@ export function DocPreviewRow({ doc }) {
                     </div>
                 ) : isPDF ? (
                     <a href={doc.file} target="_blank" rel="noopener noreferrer" style={{ fontSize: 10, color: "var(--teal-primary)", background: "#E6F7F5", padding: "2px 7px", borderRadius: 4, fontWeight: 600, textDecoration: "none" }}>
-                        📄 PDF
+                        <Icon name="file-lines" gap />PDF
                     </a>
                 ) : (
                     <a href={doc.file} target="_blank" rel="noopener noreferrer" style={{ fontSize: 10, color: "var(--teal-primary)" }}>View</a>

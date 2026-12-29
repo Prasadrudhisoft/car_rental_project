@@ -3,6 +3,7 @@ import { useAuth } from '../../context/AuthContext';
 import { registerCustomer, registerVendor, requestPasswordReset, confirmPasswordReset, getActiveAgreement } from '../../services/api';
 import { AgreementContent } from '../agreements/AgreementModal';
 import './AuthModal.css';
+import Icon from '../common/Icon';
 
 // ── Mini components ────────────────────────────────────────
 const InputField = ({
@@ -348,10 +349,10 @@ export default function AuthModal({ onClose, onSuccess }) {
                         {/* Feature pills */}
                         <div className="am-panel__pills">
                             {[
-                                ['🛡️', 'Verified vendors'],
-                                ['📱', 'OTP sign-offs'],
-                                ['⭐', 'Loyalty rewards'],
-                                ['🔄', 'One-way returns'],
+                                [<Icon name="shield-halved" />, 'Verified vendors'],
+                                [<Icon name="mobile-screen" />, 'OTP sign-offs'],
+                                [<Icon name="star" />, 'Loyalty rewards'],
+                                [<Icon name="rotate" />, 'One-way returns'],
                             ].map(([icon, label]) => (
                                 <div
                                     key={label}

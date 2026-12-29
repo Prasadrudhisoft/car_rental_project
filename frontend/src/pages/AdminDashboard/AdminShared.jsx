@@ -4,6 +4,7 @@
 // StarDisplay, ScopeIndicator.  No API calls here — pure presentation.
 // ─────────────────────────────────────────────────────────────────────────────
 import React, { useState } from "react";
+import Icon from '../../components/common/Icon';
 
 // ── Status badge ──────────────────────────────────────────────────────────────
 export function StatusBadge({ status, colorMap, size = "md" }) {
@@ -101,11 +102,11 @@ export function ScopeIndicator({ profile }) {
         <div className="admin-scope-indicator">
             {isSuper ? (
                 <span className="admin-scope-indicator--super">
-                    👑 Super Admin — Full Platform Access
+                    <Icon name="crown" gap />Super Admin — Full Platform Access
                 </span>
             ) : (
                 <span className="admin-scope-indicator--assigned">
-                    🎯 Assigned Admin
+                    <Icon name="bullseye" gap />Assigned Admin
                     {profile.assigned_vendor_count != null && (
                         <> · {profile.assigned_vendor_count} vendor{profile.assigned_vendor_count !== 1 ? "s" : ""}</>
                     )}

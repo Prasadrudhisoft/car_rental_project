@@ -59,6 +59,7 @@ import { useConfirmDelete } from "../../components/common/ConfirmDeleteModal";
 // ── CSS ───────────────────────────────────────────────────────────────────────
 import "./AdminDashboard.css";
 import "../../components/common/DataTable.css";
+import Icon from '../../components/common/Icon';
 
 // ─────────────────────────────────────────────────────────────────────────────
 const TAB_LABELS = {
@@ -514,7 +515,7 @@ const handleCompleteReverification = async (vehicleId) => {
                         <div className="admin-dash__hero-banner" />
                         <div className="admin-dash__hero-body">
                             <div className="admin-dash__hero-left">
-                                <div className="admin-dash__hero-icon">⚙️</div>
+                                <div className="admin-dash__hero-icon"><Icon name="gears" /></div>
                                 <div className="admin-dash__hero-info">
                                     <div className="admin-dash__hero-title">Control Centre</div>
                                     <div className="admin-dash__hero-sub">
@@ -560,7 +561,7 @@ const handleCompleteReverification = async (vehicleId) => {
                     )}
                     {error && (
                         <div className="admin-error">
-                            <span>⚠ {error}</span>
+                            <span><Icon name="triangle-exclamation" gap />{error}</span>
                             <button onClick={() => loadTab(tab)}>↺ Retry</button>
                         </div>
                     )}

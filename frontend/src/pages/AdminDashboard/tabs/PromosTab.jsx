@@ -4,6 +4,7 @@
 import React from "react";
 import DataTable from "../../../components/common/DataTable";
 import { SectionCard, InlineForm } from "../AdminShared";
+import Icon from '../../../components/common/Icon';
 
 export default function PromosTab({ promos, formLoading, onAddPromo, onDeletePromo }) {
     return (
@@ -48,7 +49,7 @@ export default function PromosTab({ promos, formLoading, onAddPromo, onDeletePro
                 searchable
                 searchKeys={["code"]}
                 searchPlaceholder="Search promo codes…"
-                emptyIcon="🎁"
+                emptyIcon={<Icon name="gift" />}
                 emptyMessage="No promo codes yet."
                 pageSize={15}
                 extraActions={[{ label: "✕ Delete", className: "dt-action-btn--danger", onClick: (row) => onDeletePromo(row.id, row.code) }]}

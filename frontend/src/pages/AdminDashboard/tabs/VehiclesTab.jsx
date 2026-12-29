@@ -5,6 +5,7 @@ import React, { useState, useMemo } from "react";
 import DataTable from "../../../components/common/DataTable";
 import { StatusBadge } from "../AdminShared";
 import { VEHICLE_STATUS_CLR } from "../adminConstants";
+import Icon from '../../../components/common/Icon';
 
 const VEH_STATUS_OPTIONS = [
     { value:"",               label:"All"           },
@@ -41,8 +42,8 @@ function MobileVehicleCard({ vehicle: v, onSelect }) {
                     {" · Docs "}
                     <span style={{color:docApproved>=3?"#059669":"#D97706",fontWeight:600}}>{docApproved}/{docTotal}</span>
                     {" · Photos "}
-                    <span style={{color:photoCount>=10?"#059669":"#D97706",fontWeight:600}}>{photoCount}{photoCount>=10?" ✓":" ⚠"}</span>
-                    {v.is_certified ? " · ✅ Cert" : ""}
+                    <span style={{color:photoCount>=10?"#059669":"#D97706",fontWeight:600}}>{photoCount}{photoCount>=10?" ✓":<>{" "}<Icon name="triangle-exclamation" /></>}</span>
+                    {v.is_certified ? <>{" · "}<Icon name="circle-check" gap />Cert</> : ""}
                 </span>
                 <span className="adm-mob-card__chevron">›</span>
             </div>
@@ -88,7 +89,7 @@ function MobileVehicleList({ vehicles, onSelect }) {
             </div>
             {(search||status) && <p className="adm-mob-count">{filtered.length} of {vehicles.length} vehicles</p>}
             {filtered.length===0
-                ? <div className="admin-empty" style={{padding:"40px 24px"}}><span>🚗</span><p>No vehicles match.</p></div>
+                ? <div className="admin-empty" style={{padding:"40px 24px"}}><span><Icon name="car" /></span><p>No vehicles match.</p></div>
                 : <div className="adm-mob-cards">{filtered.map((v,i)=><MobileVehicleCard key={v.id??i} vehicle={v} onSelect={onSelect}/>)}</div>
             }
         </div>
@@ -106,7 +107,7 @@ const columns = [
     { key:"documents", label:"Docs", sortable:false, width:70, align:"center",
       render:(docs)=>{ const a=(docs||[]).filter(d=>d.status==="approved").length; const t=(docs||[]).length; return <span style={{fontSize:11,fontWeight:700,color:a>=3?"#059669":"#D97706"}}>{a}/{t}</span>; } },
     { key:"photos", label:"Photos", sortable:false, width:70, align:"center",
-      render:(photos)=>{ const n=(photos||[]).length; return <span style={{fontSize:11,fontWeight:700,color:n>=10?"#059669":"#D97706"}}>{n}{n>=10?" ✓":" ⚠"}</span>; } },
+      render:(photos)=>{ const n=(photos||[]).length; return <span style={{fontSize:11,fontWeight:700,color:n>=10?"#059669":"#D97706"}}>{n}{n>=10?" ✓":<>{" "}<Icon name="triangle-exclamation" /></>}</span>; } },
     { key:"is_certified", label:"Cert", sortable:true, width:55, align:"center",
       render:(v)=>v?<span style={{color:"#059669",fontSize:14}}>✓</span>:<span style={{color:"#D1D5DB"}}>—</span> },
 ];
@@ -138,7 +139,7 @@ export default function VehiclesTab({ vehicles, vehicleStats, vehicleFilter, set
                         {key:"segment",label:"Segment",options:[{value:"",label:"All Segments"},{value:"hatchback",label:"Hatchback"},{value:"sedan",label:"Sedan"},{value:"suv",label:"SUV"},{value:"luxury",label:"Luxury"},{value:"van",label:"Van"}]},
                     ]}
                     onRowAction={onSelectVehicle} actionLabel="Review Vehicle"
-                    emptyIcon="🚗" emptyMessage="No vehicles found." pageSize={20}/>
+                    emptyIcon={<Icon name="car" />} emptyMessage="No vehicles found." pageSize={20}/>
             </div>
             <div className="adm-mobile">
                 <MobileVehicleList vehicles={vehicles} onSelect={onSelectVehicle}/>

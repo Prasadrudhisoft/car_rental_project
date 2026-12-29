@@ -6,6 +6,7 @@ import React, { useState, useMemo } from 'react';
 import DataTable from '../../../components/common/DataTable';
 import { StatusBadge } from '../VendorShared';
 import { HANDOVER_STATUS_CLR } from '../vendorConstants';
+import Icon from '../../../components/common/Icon';
 
 // ── Status options ────────────────────────────────────────────────────────────
 const STATUS_OPTIONS = [
@@ -50,9 +51,9 @@ function MobileHandoverCard({ handover: h, onSelectHandover }) {
             {/* Row 3: return point + days held + flags + chevron */}
             <div className="cd-mob-booking-card__row cd-mob-booking-card__row--footer">
                 <span className="cd-mob-booking-card__dates">
-                    {h.return_point_name ? `📍 ${h.return_point_name}` : ''}
+                    {h.return_point_name ? <><Icon name="location-dot" gap />{h.return_point_name}</> : ''}
                     {h.days_held ? ` · ${h.days_held}d held` : ''}
-                    {h.handover_photos_uploaded  ? ' · 📷 ✓' : ''}
+                    {h.handover_photos_uploaded  ? <>{" · "}<Icon name="camera" gap />✓</> : ''}
                     {h.full_inspection_done      ? ' · Inspected' : ''}
                 </span>
                 <span className="cd-mob-booking-card__chevron" aria-hidden="true">›</span>
@@ -120,7 +121,7 @@ function MobileHandoverList({ handovers, onSelectHandover }) {
 
             {filtered.length === 0 ? (
                 <div className="vd-empty" style={{ padding: '40px 24px' }}>
-                    <span style={{ fontSize: 32 }}>📦</span>
+                    <span style={{ fontSize: 32 }}><Icon name="box" /></span>
                     <p>No handovers match your search.</p>
                 </div>
             ) : (
@@ -146,7 +147,7 @@ const columns = [
         ),
     },
     { key: 'originating_vendor_name', label: 'From Vendor',  sortable: true, width: 160, render: v => v || '—' },
-    { key: 'return_point_name',       label: 'Return Point', sortable: true, width: 140, render: v => v ? `📍 ${v}` : '—' },
+    { key: 'return_point_name',       label: 'Return Point', sortable: true, width: 140, render: v => v ? <><Icon name="location-dot" gap />{v}</> : '—' },
     {
         key: 'status', label: 'Status', sortable: true, width: 110,
         render: val => <StatusBadge status={val} statusMap={HANDOVER_STATUS_CLR} />,
@@ -186,7 +187,7 @@ export default function HandoversTab({ handovers, onSelectHandover }) {
                     }]}
                     onRowAction={row => onSelectHandover(row)}
                     actionLabel="Manage Handover"
-                    emptyIcon="📦"
+                    emptyIcon={<Icon name="box" />}
                     emptyMessage="No handovers assigned."
                     pageSize={15}
                 />

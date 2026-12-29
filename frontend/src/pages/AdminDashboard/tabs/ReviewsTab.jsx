@@ -7,6 +7,7 @@ import { StarDisplay } from "../AdminShared";
 import ReviewDetailModal from "../modals/ReviewDetailModal";
 import { fetchVendorReviews } from "../../../services/api";
 import { fmtDate } from "../adminConstants";
+import Icon from '../../../components/common/Icon';
 
 function MobileReviewCard({ review: r, onSelect }) {
     const color = (r.vendor_rating||0)>=4?"#059669":(r.vendor_rating||0)===3?"#D97706":"#EF4444";
@@ -84,7 +85,7 @@ function MobileReviewList({ reviews, onSelect }) {
             </div>
             {(search||rating) && <p className="adm-mob-count">{filtered.length} of {reviews.length} reviews</p>}
             {filtered.length===0
-                ? <div className="admin-empty" style={{padding:"40px 24px"}}><span>💬</span><p>No reviews match.</p></div>
+                ? <div className="admin-empty" style={{padding:"40px 24px"}}><span><Icon name="comment-dots" /></span><p>No reviews match.</p></div>
                 : <div className="adm-mob-cards">{filtered.map((r,i)=><MobileReviewCard key={r.id??i} review={r} onSelect={onSelect}/>)}</div>
             }
         </div>
@@ -143,7 +144,7 @@ export default function ReviewsTab({ reviewVendors, initialVendorId="" }) {
                 <div style={{display:"flex",flexDirection:"column",gap:4}}>
                     <label style={{fontSize:10,fontWeight:700,textTransform:"uppercase",letterSpacing:"0.5px",color:"var(--vm)"}}>Sort</label>
                     <div style={{display:"flex",gap:6}}>
-                        {[["recency","🕐 Newest"],["rating","★ Rating"]].map(([val,lbl])=>(
+                        {[["recency",<><Icon name="clock" gap />Newest</>],["rating","★ Rating"]].map(([val,lbl])=>(
                             <button key={val} className={`admin-btn admin-btn--sm ${ordering===val?"admin-btn--primary":"admin-btn--ghost"}`}
                                 onClick={()=>handleOrderingChange(val)}>{lbl}</button>
                         ))}
@@ -152,7 +153,7 @@ export default function ReviewsTab({ reviewVendors, initialVendorId="" }) {
             </div>
 
             {!selectedVendorId ? (
-                <div className="admin-empty"><span>⭐</span><p>Select a vendor above to view their customer reviews.</p></div>
+                <div className="admin-empty"><span><Icon name="star" /></span><p>Select a vendor above to view their customer reviews.</p></div>
             ) : reviewsLoading ? (
                 <div className="admin-loading"><div className="admin-loading__spinner"/>Loading reviews…</div>
             ) : (
@@ -163,7 +164,7 @@ export default function ReviewsTab({ reviewVendors, initialVendorId="" }) {
                             searchPlaceholder="Search reviews…"
                             filters={[{key:"vendor_rating",label:"Rating",options:RATING_OPTS}]}
                             onRowAction={row=>setSelectedReview(row)} actionLabel="View Review"
-                            emptyIcon="💬" emptyMessage="No reviews for this vendor." pageSize={20}/>
+                            emptyIcon={<Icon name="comment-dots" />} emptyMessage="No reviews for this vendor." pageSize={20}/>
                     </div>
                     <div className="adm-mobile">
                         <MobileReviewList reviews={reviews} onSelect={setSelectedReview}/>

@@ -4,6 +4,7 @@
 import React from "react";
 import { StatusBadge } from "../AdminShared";
 import { BOOKING_STATUS_CLR, ADDON_LABELS, fmtDatetime } from "../adminConstants";
+import Icon from '../../../components/common/Icon';
 
 export default function BookingDetailModal({ booking: b, onClose }) {
     const ps = b.pricing_snapshot || {};
@@ -31,7 +32,7 @@ export default function BookingDetailModal({ booking: b, onClose }) {
                             <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 8px", borderRadius: 999, background: "#EDE9FE", color: "#7C3AED" }}>ONE-WAY</span>
                         )}
                         {b.agreement_signed && (
-                            <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 8px", borderRadius: 999, background: "#D1FAE5", color: "#059669" }}>✍ Signed</span>
+                            <span style={{ fontSize: 10, fontWeight: 700, padding: "2px 8px", borderRadius: 999, background: "#D1FAE5", color: "#059669" }}><Icon name="signature" gap />Signed</span>
                         )}
                     </div>
                     <button onClick={onClose} style={{ background: "none", border: "1px solid var(--vbdr)", borderRadius: 8, padding: "6px 14px", cursor: "pointer", fontSize: 13, color: "var(--vm)", fontFamily: 'inherit', flexShrink: 0 }}>
@@ -44,7 +45,7 @@ export default function BookingDetailModal({ booking: b, onClose }) {
                     <div className="bk-modal__col">
                         {/* Customer */}
                         <div className="bk-modal__section">
-                            <div className="bk-modal__section-hd">👤 Customer</div>
+                            <div className="bk-modal__section-hd"><Icon name="user" gap />Customer</div>
                             <div className="bk-modal__rows">
                                 {[["Name", b.customer_name || "—"], ["Email", b.customer_email || "—"], ["Phone", b.customer_phone || "—"]].map(([l, val]) => (
                                     <div key={l} className="bk-modal__row"><span>{l}</span><strong>{val}</strong></div>
@@ -53,7 +54,7 @@ export default function BookingDetailModal({ booking: b, onClose }) {
                         </div>
                         {/* Vehicle */}
                         <div className="bk-modal__section">
-                            <div className="bk-modal__section-hd">🚗 Vehicle</div>
+                            <div className="bk-modal__section-hd"><Icon name="car" gap />Vehicle</div>
                             <div className="bk-modal__rows">
                                 {[
                                     ["Vehicle", b.vehicle_display || "—"],
@@ -67,7 +68,7 @@ export default function BookingDetailModal({ booking: b, onClose }) {
                         </div>
                         {/* Trip */}
                         <div className="bk-modal__section">
-                            <div className="bk-modal__section-hd">📍 Trip Details</div>
+                            <div className="bk-modal__section-hd"><Icon name="location-dot" gap />Trip Details</div>
                             <div className="bk-modal__rows">
                                 {[
                                     ["Pickup",   `${b.pickup_date}${b.pickup_time ? ` at ${b.pickup_time}` : ""}`],
@@ -81,14 +82,14 @@ export default function BookingDetailModal({ booking: b, onClose }) {
                         </div>
                         {b.status === "CANCELLED" && b.cancellation_reason && (
                             <div className="bk-modal__section">
-                                <div className="bk-modal__section-hd">❌ Cancellation</div>
+                                <div className="bk-modal__section-hd"><Icon name="circle-xmark" gap />Cancellation</div>
                                 <div style={{ fontSize: 12, color: "#7F1D1D", background: "#FEE2E2", borderRadius: 8, padding: "8px 12px" }}>
                                     {b.cancellation_reason}
                                 </div>
                             </div>
                         )}
                         <div className="bk-modal__section">
-                            <div className="bk-modal__section-hd">🕐 Timeline</div>
+                            <div className="bk-modal__section-hd"><Icon name="clock" gap />Timeline</div>
                             <div className="bk-modal__rows">
                                 {[["Created", fmtDatetime(b.created_at)], ["Updated", fmtDatetime(b.updated_at)]].map(([l, val]) => (
                                     <div key={l} className="bk-modal__row"><span>{l}</span><strong>{val}</strong></div>
@@ -101,7 +102,7 @@ export default function BookingDetailModal({ booking: b, onClose }) {
                     <div className="bk-modal__col">
                         {/* Pricing */}
                         <div className="bk-modal__section bk-modal__section--pricing">
-                            <div className="bk-modal__section-hd">💰 Pricing Breakdown</div>
+                            <div className="bk-modal__section-hd"><Icon name="sack-dollar" gap />Pricing Breakdown</div>
                             <div className="bk-price-table">
                                 {ps.daily_rate  && <div className="bk-price-row"><span>Daily Rate</span><span>₹{parseFloat(ps.daily_rate).toLocaleString("en-IN")}</span></div>}
                                 {ps.base_amount && <div className="bk-price-row"><span>Base Amount</span><span>₹{parseFloat(ps.base_amount).toLocaleString("en-IN")}</span></div>}
@@ -114,11 +115,11 @@ export default function BookingDetailModal({ booking: b, onClose }) {
                         </div>
                         {/* Payment flags */}
                         <div className="bk-modal__section">
-                            <div className="bk-modal__section-hd">🏦 Deposit & Payment</div>
+                            <div className="bk-modal__section-hd"><Icon name="building-columns" gap />Deposit & Payment</div>
                             <div className="bk-modal__rows">
                                 {[
                                     ["Payment Captured", b.payment_captured ? "✓ Yes"      : "✕ No",       b.payment_captured ? "#059669" : "#EF4444"],
-                                    ["Deposit Held",     b.deposit_held     ? "🔒 Held"    : "—",          b.deposit_held     ? "#D97706" : "#9CA3AF"],
+                                    ["Deposit Held",     b.deposit_held     ? <><Icon name="lock" gap />Held</>    : "—",          b.deposit_held     ? "#D97706" : "#9CA3AF"],
                                     ["Deposit Released", b.deposit_released ? "✓ Released" : "—",          b.deposit_released ? "#059669" : "#9CA3AF"],
                                     ["Agreement Signed", b.agreement_signed ? "✓ Signed"   : "—",          b.agreement_signed ? "#059669" : "#9CA3AF"],
                                 ].map(([l, val, color]) => (
@@ -129,7 +130,7 @@ export default function BookingDetailModal({ booking: b, onClose }) {
                         {/* Add-ons */}
                         {(b.addons || []).length > 0 && (
                             <div className="bk-modal__section">
-                                <div className="bk-modal__section-hd">➕ Add-ons</div>
+                                <div className="bk-modal__section-hd"><Icon name="plus" gap />Add-ons</div>
                                 <div className="bk-addons">
                                     {b.addons.map((a, i) => (
                                         <div key={i} className="bk-addon-row">

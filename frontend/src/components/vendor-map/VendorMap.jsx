@@ -3,6 +3,7 @@ import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import './VendorMap.css';
+import Icon from '../common/Icon';
 
 // Fix default marker icon
 delete L.Icon.Default.prototype._getIconUrl;
@@ -14,7 +15,7 @@ L.Icon.Default.mergeOptions({
 
 const selectedIcon = new L.DivIcon({
     className: 'vendor-map__marker--selected',
-    html: `<div class="vendor-map__pin vendor-map__pin--selected"><span>📍</span></div>`,
+    html: <>{"<div class=\"vendor-map__pin vendor-map__pin--selected\"><span>"}<Icon name="location-dot" />{"</span></div>"}</>,
     iconSize: [40, 40],
     iconAnchor: [20, 40],
     popupAnchor: [0, -40],
@@ -22,7 +23,7 @@ const selectedIcon = new L.DivIcon({
 
 const defaultIcon = new L.DivIcon({
     className: 'vendor-map__marker',
-    html: `<div class="vendor-map__pin"><span>📍</span></div>`,
+    html: <>{"<div class=\"vendor-map__pin\"><span>"}<Icon name="location-dot" />{"</span></div>"}</>,
     iconSize: [36, 36],
     iconAnchor: [18, 36],
     popupAnchor: [0, -36],
@@ -87,9 +88,9 @@ export default function VendorMap({ cityName, onSelect, selected }) {
                                 <strong>{v.name}</strong>
                                 <span>{v.address}</span>
                                 <div className="vendor-map__vendor-meta">
-                                    <span>⭐ {v.rating}</span>
-                                    <span>🚗 {v.vehicles} vehicles</span>
-                                    <span>🕐 {v.opening_time}–{v.closing_time}</span>
+                                    <span><Icon name="star" gap />{v.rating}</span>
+                                    <span><Icon name="car" gap />{v.vehicles} vehicles</span>
+                                    <span><Icon name="clock" gap />{v.opening_time}–{v.closing_time}</span>
                                 </div>
                             </div>
                             {selected?.id === v.id && <div className="vendor-map__check">✓</div>}
@@ -121,7 +122,7 @@ export default function VendorMap({ cityName, onSelect, selected }) {
                                 <div className="vendor-map__popup">
                                     <strong>{v.name}</strong>
                                     <p>{v.address}</p>
-                                    <p>⭐ {v.rating} · {v.vehicles} vehicles</p>
+                                    <p><Icon name="star" gap />{v.rating} · {v.vehicles} vehicles</p>
                                     <button onClick={() => onSelect(v)}>Select this vendor</button>
                                 </div>
                             </Popup>

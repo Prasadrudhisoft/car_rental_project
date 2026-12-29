@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
+import Icon from './Icon';
 
 export function ConfirmDeleteModal({ kind = 'item', name = '', detail = '', onConfirm, onClose }) {
     const word = String(name || 'DELETE');
@@ -28,7 +29,7 @@ export function ConfirmDeleteModal({ kind = 'item', name = '', detail = '', onCo
             <div className="dc-modal" role="alertdialog" aria-modal="true">
                 <div className="dc-head">Permanently delete this {kind}?</div>
                 <div className="dc-body">
-                    <div className="dc-warn">⚠ This action is permanent and cannot be undone.</div>
+                    <div className="dc-warn"><Icon name="triangle-exclamation" gap />This action is permanent and cannot be undone.</div>
                     {name && <div>You are about to delete the {kind} <span className="dc-word">{name}</span>.</div>}
                     {detail && <div>{detail}</div>}
                     <div>

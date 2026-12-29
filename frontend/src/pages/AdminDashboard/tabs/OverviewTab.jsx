@@ -3,6 +3,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import React from "react";
 import { SectionCard, StarDisplay } from "../AdminShared";
+import Icon from '../../../components/common/Icon';
 
 export default function OverviewTab({ analytics }) {
     if (!analytics) return null;
@@ -10,9 +11,9 @@ export default function OverviewTab({ analytics }) {
         <div className="admin-section">
             <div className="admin-kpi-grid">
                 {[
-                    ["💰", "Total Revenue",       `₹${parseFloat(analytics.total_revenue    || 0).toLocaleString("en-IN")}`, "#0DB89E"],
-                    ["🏦", "Platform Commission", `₹${parseFloat(analytics.platform_revenue || 0).toLocaleString("en-IN")}`, "#8B5CF6"],
-                    ["📋", "Total Bookings",       analytics.total_bookings,                                                   "#3B82F6"],
+                    [<Icon name="sack-dollar" />, "Total Revenue",       `₹${parseFloat(analytics.total_revenue    || 0).toLocaleString("en-IN")}`, "#0DB89E"],
+                    [<Icon name="building-columns" />, "Platform Commission", `₹${parseFloat(analytics.platform_revenue || 0).toLocaleString("en-IN")}`, "#8B5CF6"],
+                    [<Icon name="clipboard-list" />, "Total Bookings",       analytics.total_bookings,                                                   "#3B82F6"],
                 ].map(([icon, label, value, color]) => (
                     <div key={label} className="admin-kpi-card">
                         <div className="admin-kpi-card__icon" style={{ background: `${color}15`, color }}>{icon}</div>

@@ -1,6 +1,7 @@
 import React, { useState, useMemo } from 'react';
 import DataTable from '../../../components/common/DataTable';
 import { fmtDate } from '../cdConstants';
+import Icon from '../../../components/common/Icon';
 
 function Stars({ value, size = 14 }) {
     return (
@@ -137,7 +138,7 @@ function MobileReviewList({ submittedReviews, onViewReview }) {
 
             {filtered.length === 0 ? (
                 <div className="cd-empty" style={{ padding: '40px 24px' }}>
-                    <span className="cd-empty__icon">💬</span>
+                    <span className="cd-empty__icon"><Icon name="comment-dots" /></span>
                     <p>No reviews match your search.</p>
                 </div>
             ) : (
@@ -256,7 +257,7 @@ export default function MyReviewsTab({ submittedReviews, loading, onViewReview }
                     }]}
                     onRowAction={row => onViewReview(row)}
                     actionLabel="View Review"
-                    emptyIcon="💬"
+                    emptyIcon={<Icon name="comment-dots" />}
                     emptyMessage="No reviews found."
                     pageSize={15}
                 />

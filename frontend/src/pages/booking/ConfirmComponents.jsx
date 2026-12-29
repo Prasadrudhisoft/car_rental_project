@@ -5,10 +5,18 @@
 //   • PaymentSummary     — right column: amounts + payment type/method picker
 // ─────────────────────────────────────────────────────────────────────────────
 import React from 'react';
-import { segIcon } from './bookingConstants';
+import Icon from '../../components/common/Icon';
+import VehicleImage from '../../components/common/VehicleImage';
 
 // ── BookingReviewCard ─────────────────────────────────────────────────────────
 const fmtPoint = loc => (loc ? [loc.name, loc.address].filter(Boolean).join(', ') || '—' : '—');
+
+const ROW_ICON = {
+    'Pickup Vendor': 'store',
+    'Pickup Point': 'location-dot',
+    'Drop Point': 'flag-checkered',
+    'Duration': 'stopwatch',
+};
 
 export function BookingReviewCard({ booking, vehicle: v, user, nights, pricing }) {
     return (
@@ -18,18 +26,18 @@ export function BookingReviewCard({ booking, vehicle: v, user, nights, pricing }
             <section className="confirm-section">
                 <h3>Vehicle</h3>
                 <div className="confirm-vehicle">
-                    <span className="confirm-vehicle__icon">{segIcon(v.segment)}</span>
+                    <span className="confirm-vehicle__icon"><VehicleImage segment={v.segment} photo={(v.photos?.find(p => p.is_cover) || v.photos?.[0])?.image || v.cover_photo} alt={`${v.make} ${v.model}`} /></span>
                     <div>
                         <strong>{v.year} {v.make} {v.model}</strong>
-                        <p>⛽ {v.fuel_type} · ⚙️ {v.transmission} · 💺 {v.capacity} seats</p>
-                        <p>🏪 {v.vendor_profile?.business_name || 'Vendor'}</p>
+                        <p><Icon name="gas-pump" gap />{v.fuel_type} · <Icon name="gears" gap />{v.transmission} · <Icon name="chair" gap />{v.capacity} seats</p>
+                        <p><Icon name="store" gap />{v.vendor_profile?.business_name || 'Vendor'}</p>
                         {pricing?.min_driver_age && (
                             <p style={{ fontSize: 11, color: 'var(--wz-muted)', marginTop: 2 }}>
                                 Minimum driver age: {pricing.min_driver_age}+
                             </p>
                         )}
                     </div>
-                    {v.is_certified && <span className="confirm-cert">🏅 Certified</span>}
+                    {v.is_certified && <span className="confirm-cert"><Icon name="award" gap />Certified</span>}
                 </div>
             </section>
 
@@ -38,16 +46,16 @@ export function BookingReviewCard({ booking, vehicle: v, user, nights, pricing }
                 <h3>Trip Details</h3>
                 <div className="confirm-details">
                     {[
-                        ['📍 Pickup Vendor',  `${booking.pickupLocation?.name || '—'}, ${booking.pickupCity?.name || ''}`],
+                        [<><Icon name="location-dot" gap />Pickup Vendor</>,  `${booking.pickupLocation?.name || '—'}, ${booking.pickupCity?.name || ''}`],
                         ...(booking.isDifferentReturn
-                            ? [['🏁 Drop Point', `${booking.returnLocation?.name || '—'}${booking.returnLocation?.address ? ', ' + booking.returnLocation.address : ''}, ${booking.returnCity?.name || ''}`]]
+                            ? [[<><Icon name="flag-checkered" gap />Drop Point</>, `${booking.returnLocation?.name || '—'}${booking.returnLocation?.address ? ', ' + booking.returnLocation.address : ''}, ${booking.returnCity?.name || ''}`]]
                             : []),
-                        ['📍 Pickup Point', fmtPoint(booking.pickupLocation)],
-                        ...(booking.isDifferentReturn ? [['🏁 Drop Point', fmtPoint(booking.returnLocation)]] : []),
-                        ['⏱ Duration', `${nights} day${nights > 1 ? 's' : ''}`],
+                        [<><Icon name="location-dot" gap />Pickup Point</>, fmtPoint(booking.pickupLocation)],
+                        ...(booking.isDifferentReturn ? [[<><Icon name="flag-checkered" gap />Drop Point</>, fmtPoint(booking.returnLocation)]] : []),
+                        [<><Icon name="stopwatch" gap />Duration</>, `${nights} day${nights > 1 ? 's' : ''}`],
                     ].map(([label, value]) => (
                         <div key={label} className="confirm-detail-row">
-                            <span>{label}</span>
+                            <span><Icon name={ROW_ICON[label]} gap />{label}</span>
                             <strong>{value}</strong>
                         </div>
                     ))}
@@ -72,7 +80,7 @@ export function BookingReviewCard({ booking, vehicle: v, user, nights, pricing }
             <section className="confirm-section">
                 <h3>Renter Details</h3>
                 <div className="confirm-user-info">
-                    <span>👤</span>
+                    <span><Icon name="user" /></span>
                     <div>
                         <strong>{user.full_name}</strong>
                         <p>{user.email}</p>
@@ -117,7 +125,7 @@ export function PaymentSummary({
                         <div className="confirm-summary__line"><span>Advance ({pricing.advance_pct}%)</span><span>{inr(advanceAmount)}</span></div>
                         <div className="confirm-summary__line"><span>Remaining ({100 - pricing.advance_pct}%)</span><span>{inr(remainingAmount)}</span></div>
                         <div className="confirm-summary__deposit">
-                            🔒 Security deposit: {inr(pricing.security_deposit)}<small> (refundable)</small>
+                            <Icon name="lock" gap />Security deposit: {inr(pricing.security_deposit)}<small> (refundable)</small>
                         </div>
                     </div>
 
@@ -134,7 +142,7 @@ export function PaymentSummary({
                             </button>
                         </div>
                     </div>
-                    <div className="confirm-summary__deposit">💳 Online payment only (UPI / Cards / Net Banking)</div>
+                    <div className="confirm-summary__deposit"><Icon name="credit-card" gap />Online payment only (UPI / Cards / Net Banking)</div>
                 </>
             )}
 

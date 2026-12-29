@@ -4,11 +4,13 @@ import { useBooking } from '../../context/BookingContext';
 import { useAuth } from '../../context/AuthContext';
 import { calculatePrice } from '../../services/api';
 import { WizardShell, WizardProgress, buildSteps, useAuthModal } from './BookingShared';
-import { calcNights, segIcon } from './bookingConstants';
+import { calcNights } from './bookingConstants';
 import { AddonGrid, PromoSection, PriceSummary } from './AddonsComponents';
 import ModifyBookingModal from './ModifyBookingModal';
 import './AddonsPage.css';
 import '../BookingWizard.css';
+import Icon from '../../components/common/Icon';
+import VehicleImage from '../../components/common/VehicleImage';
 
 export default function AddonsPage() {
     const navigate = useNavigate();
@@ -174,7 +176,11 @@ export default function AddonsPage() {
                     {/* Vehicle recap */}
                     <div className="addons-recap">
                         <div className="addons-recap__icon">
-                            {segIcon(v.segment)}
+                            <VehicleImage
+                                segment={v.segment}
+                                photo={(v.photos?.find(p => p.is_cover) || v.photos?.[0])?.image || v.cover_photo}
+                                alt={`${v.make} ${v.model}`}
+                            />
                         </div>
 
                         <div className="addons-recap__details">
@@ -183,12 +189,12 @@ export default function AddonsPage() {
                             </h2>
 
                             <div className="addons-recap__meta">
-                                ⛽ {v.fuel_type} · ⚙️ {v.transmission} · 💺{' '}
+                                <Icon name="gas-pump" gap />{v.fuel_type} · <Icon name="gears" gap />{v.transmission} · <Icon name="chair" />{' '}
                                 {v.capacity} seats
                             </div>
 
                             <div className="addons-recap__vendor">
-                                🏪{' '}
+                                <Icon name="store" />{' '}
                                 {v.vendor_profile?.business_name ||
                                     'Selected Vendor'}{' '}
                                 ·{' '}
@@ -222,14 +228,14 @@ export default function AddonsPage() {
                             className="addons-recap__change"
                             onClick={() => setShowModify(true)}
                         >
-                            ✎ Modify booking details
+                            <Icon name="pen" gap />Modify booking details
                         </button>
                     </div>
 
                     {/* Trip recap strip */}
                     <div className="addons-trip-recap">
                         <div className="addons-trip-recap__item">
-                            <span>📍 Pickup</span>
+                            <span><Icon name="location-dot" gap />Pickup</span>
                             <strong>
                                 {[
                                     booking.pickupLocation?.name,
@@ -243,7 +249,7 @@ export default function AddonsPage() {
                         {booking.isDifferentReturn &&
                             booking.returnLocation && (
                                 <div className="addons-trip-recap__item">
-                                    <span>🏁 Return</span>
+                                    <span><Icon name="flag-checkered" gap />Return</span>
                                     <strong>
                                         {[
                                             booking.returnLocation.name,
@@ -256,7 +262,7 @@ export default function AddonsPage() {
                             )}
 
                         <div className="addons-trip-recap__item">
-                            <span>📅 From</span>
+                            <span><Icon name="calendar-days" gap />From</span>
                             <strong>
                                 {booking.pickupDate}
                                 {booking.pickupTime
@@ -266,7 +272,7 @@ export default function AddonsPage() {
                         </div>
 
                         <div className="addons-trip-recap__item">
-                            <span>📅 To</span>
+                            <span><Icon name="calendar-days" gap />To</span>
                             <strong>
                                 {booking.returnDate}
                                 {booking.returnTime
@@ -276,7 +282,7 @@ export default function AddonsPage() {
                         </div>
 
                         <div className="addons-trip-recap__item">
-                            <span>⏱ Duration</span>
+                            <span><Icon name="stopwatch" gap />Duration</span>
                             <strong>
                                 {nights} day{nights > 1 ? 's' : ''}
                             </strong>

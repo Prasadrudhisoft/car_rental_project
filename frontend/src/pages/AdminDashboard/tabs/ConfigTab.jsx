@@ -6,6 +6,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import React, { useState, useMemo } from "react";
 import { SectionCard } from "../AdminShared";
+import Icon from '../../../components/common/Icon';
 
 // Friendly type choices shown to admins. "json" is deliberately excluded —
 // it's for internal system settings only and isn't something an admin
@@ -233,7 +234,7 @@ export default function ConfigTab({
                 }
             >
                 <div className="admin-config-notice">
-                    ⚠ These are live settings. Changes take effect immediately.
+                    <Icon name="triangle-exclamation" gap />These are live settings. Changes take effect immediately.
                     {dirtyCount > 0 && (
                         <strong style={{ marginLeft: 8, color: "#D97706" }}>
                             {dirtyCount} unsaved change{dirtyCount !== 1 ? "s" : ""}
@@ -282,7 +283,7 @@ export default function ConfigTab({
                                         {c.display_name}
                                         {c.is_system && (
                                             <span title="Required by platform logic — value can be edited, but this setting can never be removed." style={{ marginLeft: 8, fontSize: 10, fontWeight: 800, color: "#1D4ED8", background: "#DBEAFE", padding: "2px 7px", borderRadius: 999 }}>
-                                                🔒 CORE SETTING
+                                                <Icon name="lock" gap />CORE SETTING
                                             </span>
                                         )}
                                         {isDirty && (
@@ -322,22 +323,22 @@ export default function ConfigTab({
                                                 </button>
                                             </div>
                                             <div style={{ display: "flex", gap: 6 }}>
-                                                <button className="admin-btn admin-btn--ghost admin-btn--sm" onClick={() => onViewHistory(c)}>📋 History</button>
+                                                <button className="admin-btn admin-btn--ghost admin-btn--sm" onClick={() => onViewHistory(c)}><Icon name="clipboard-list" gap />History</button>
                                                 {!c.is_system && (
                                                     <button
                                                         className="admin-btn admin-btn--danger admin-btn--sm"
                                                         onClick={() => onArchiveConfig(c.id)}
                                                         title="Archive — you can restore it later"
                                                     >
-                                                        🗄 Archive
+                                                        <Icon name="box-archive" gap />Archive
                                                     </button>
                                                 )}
                                             </div>
                                         </>
                                     ) : (
                                         <>
-                                            <span className="admin-config-locked">🔒 {c.value}</span>
-                                            <button className="admin-btn admin-btn--ghost admin-btn--sm" onClick={() => onViewHistory(c)}>📋 History</button>
+                                            <span className="admin-config-locked"><Icon name="lock" gap />{c.value}</span>
+                                            <button className="admin-btn admin-btn--ghost admin-btn--sm" onClick={() => onViewHistory(c)}><Icon name="clipboard-list" gap />History</button>
                                         </>
                                     )}
                                 </div>

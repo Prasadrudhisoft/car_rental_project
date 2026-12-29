@@ -7,6 +7,7 @@ import React, { useState } from "react";
 import { StatusBadge } from "../AdminShared";
 import { KYCDocumentCell } from "../MediaComponents";
 import { VENDOR_STATUS_CLR, fmtDate, getKYCStatus } from "../adminConstants";
+import Icon from '../../../components/common/Icon';
 
 export default function VendorDetailModal({ vendor: v, onClose, onAction }) {
     const [note, setNote] = useState(v.admin_note || "");
@@ -45,7 +46,7 @@ export default function VendorDetailModal({ vendor: v, onClose, onAction }) {
                 {/* KYC banner */}
                 <div className={`admin-kyc-banner ${kycStatus.complete ? "admin-kyc-banner--ok" : "admin-kyc-banner--warn"}`}>
                     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-                        <span style={{ fontSize: 18 }}>{kycStatus.complete ? "✅" : "⚠️"}</span>
+                        <span style={{ fontSize: 18 }}>{kycStatus.complete ? <Icon name="circle-check" /> : <Icon name="triangle-exclamation" />}</span>
                         <div>
                             <strong style={{ fontSize: 13 }}>
                                 KYC: {kycStatus.done}/{kycStatus.total} complete
@@ -77,7 +78,7 @@ export default function VendorDetailModal({ vendor: v, onClose, onAction }) {
                         {[
                             ["Business Name", v.business_name],
                             ["GSTIN",         v.gstin || "—"],
-                            ["Rating",        v.rating > 0 ? `⭐ ${v.rating} (${v.total_reviews})` : "No reviews"],
+                            ["Rating",        v.rating > 0 ? <><Icon name="star" gap />{v.rating}{" ("}{v.total_reviews})</> : "No reviews"],
                             ["Member Since",  fmtDate(v.created_at)],
                         ].map(([l, val]) => (
                             <div key={l} className="admin-modal__row">
@@ -101,7 +102,7 @@ export default function VendorDetailModal({ vendor: v, onClose, onAction }) {
                             <div className="admin-modal__row">
                                 <span>Map Pin</span>
                                 <a href={`https://maps.google.com/?q=${v.latitude},${v.longitude}`} target="_blank" rel="noopener noreferrer" style={{ fontSize: 12, color: "var(--teal-primary)", fontWeight: 600 }}>
-                                    📍 View ↗
+                                    <Icon name="location-dot" gap />View ↗
                                 </a>
                             </div>
                         )}
@@ -140,7 +141,7 @@ export default function VendorDetailModal({ vendor: v, onClose, onAction }) {
                             {v.status === "pending" && (
                                 <>
                                     <button className={`admin-btn admin-btn--success${!kycStatus.complete ? " admin-btn--dim" : ""}`} onClick={() => handleAction("approve")} disabled={busy}>{busy ? "…" : "✓ Approve"}</button>
-                                    <button className="admin-btn admin-btn--warning" onClick={() => handleAction("more_info")} disabled={busy}>📋 Request Info</button>
+                                    <button className="admin-btn admin-btn--warning" onClick={() => handleAction("more_info")} disabled={busy}><Icon name="clipboard-list" gap />Request Info</button>
                                     <button className="admin-btn admin-btn--danger"  onClick={() => handleAction("reject")}   disabled={busy}>{busy ? "…" : "✕ Reject"}</button>
                                 </>
                             )}
@@ -151,7 +152,7 @@ export default function VendorDetailModal({ vendor: v, onClose, onAction }) {
                                 </>
                             )}
                             {v.status === "approved" && (
-                                <button className="admin-btn admin-btn--warning" onClick={() => handleAction("suspend")} disabled={busy}>{busy ? "…" : "⚠ Suspend"}</button>
+                                <button className="admin-btn admin-btn--warning" onClick={() => handleAction("suspend")} disabled={busy}>{busy ? "…" : <><Icon name="triangle-exclamation" gap />Suspend</>}</button>
                             )}
                             {(v.status === "suspended" || v.status === "rejected") && (
                                 <button className="admin-btn admin-btn--success" onClick={() => handleAction("reinstate")} disabled={busy}>{busy ? "…" : "↩ Reinstate"}</button>

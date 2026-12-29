@@ -12,11 +12,13 @@ import { calculatePrice, getOneWayFee, searchVehicles } from '../../services/api
 import { WizardShell, WizardProgress, buildSteps, useAuthModal } from './BookingShared';
 import {
     fixLeafletIcons, makePinIcon, getCityCenter,
-    getVehicleCoords, calcNights, segIcon, SEGMENT_ICONS,
+    getVehicleCoords, calcNights,
 } from './bookingConstants';
 import MapFix from './MapFix';
 import './VendorSelectPage.css';
 import '../BookingWizard.css';
+import Icon from '../../components/common/Icon';
+import VehicleImage from '../../components/common/VehicleImage';
 
 fixLeafletIcons(L);
 
@@ -227,7 +229,6 @@ export default function VendorSelectPage() {
 
     const steps   = buildSteps('vendor', booking.isDifferentReturn);
     const segLabel = segment.charAt(0).toUpperCase() + segment.slice(1);
-    const segEmoji = SEGMENT_ICONS[segment] || '🚗';
 
     return (
         <WizardShell onLoginClick={openAuth} className="vsp-page">
@@ -235,7 +236,7 @@ export default function VendorSelectPage() {
 
             {/* Segment recap banner */}
             <div className="vsp__model-recap">
-                <div className="vsp__model-recap-icon">{segEmoji}</div>
+                <div className="vsp__model-recap-icon"><VehicleImage segment={segment} alt={segLabel} /></div>
                 <div>
                     <h2>{segLabel}s in {booking.pickupCity?.name}</h2>
                     <p>
@@ -311,7 +312,7 @@ export default function VendorSelectPage() {
                             onChange={e => setFilter('certified_only', e.target.checked)}
                         />
                         <span className="vsp__certified-track" />
-                        <span>Certified only 🏅</span>
+                        <span>Certified only <Icon name="award" /></span>
                     </label>
 
                     {/* Clear filters */}
@@ -338,7 +339,7 @@ export default function VendorSelectPage() {
                     {/* Map + list */}
                     {!loadingVehicles && filtered.length === 0 ? (
                         <div className="vsp__no-results">
-                            <div>🔍</div>
+                            <div><Icon name="magnifying-glass" /></div>
                             <h3>No vehicles match your filters</h3>
                             <p>Try removing some filters to see more options.</p>
                         </div>
@@ -365,7 +366,7 @@ export default function VendorSelectPage() {
                                             <Marker
                                                 key={v.id}
                                                 position={coords}
-                                                icon={makePinIcon(L, isSelected, '📍')}
+                                                icon={makePinIcon(L, isSelected, 'location-dot')}
                                                 eventHandlers={{ click: () => handleSelectVehicle(v) }}
                                             >
                                                 <Popup>
@@ -402,10 +403,7 @@ export default function VendorSelectPage() {
                                             >
                                                 {/* Thumbnail */}
                                                 <div className="vsp__vehicle-thumb">
-                                                    {coverPhoto
-                                                        ? <img src={coverPhoto.image} alt={`${v.make} ${v.model}`} />
-                                                        : <span>{segEmoji}</span>
-                                                    }
+                                                    <VehicleImage segment={v.segment || segment} photo={coverPhoto?.image || v.cover_photo} alt={`${v.make} ${v.model}`} />
                                                 </div>
 
                                                 {/* Info */}
@@ -414,22 +412,22 @@ export default function VendorSelectPage() {
                                                         {v.year} {v.make} {v.model}
                                                     </div>
                                                     <div className="vsp__vendor-card__vendor">
-                                                        🏪 {v.vendor_profile?.business_name || `Vendor ${idx + 1}`}
-                                                        {v.pickup_point?.address && <div className="vsp__vendor-card__hours">📍 {v.pickup_point.address}</div>}
+                                                        <Icon name="store" gap />{v.vendor_profile?.business_name || `Vendor ${idx + 1}`}
+                                                        {v.pickup_point?.address && <div className="vsp__vendor-card__hours"><Icon name="location-dot" gap />{v.pickup_point.address}</div>}
                                                     </div>
                                                     <div className="vsp__vendor-card__meta">
                                                         {v.vendor_profile?.rating
-                                                            ? <span>⭐ {v.vendor_profile.rating}</span>
+                                                            ? <span><Icon name="star" gap />{v.vendor_profile.rating}</span>
                                                             : null
                                                         }
-                                                        {v.is_certified && <span className="vsp__cert">🏅 Certified</span>}
-                                                        <span>⚙️ {v.transmission}</span>
-                                                        <span>⛽ {v.fuel_type}</span>
-                                                        <span>💺 {v.capacity}</span>
+                                                        {v.is_certified && <span className="vsp__cert"><Icon name="award" gap />Certified</span>}
+                                                        <span><Icon name="gears" gap />{v.transmission}</span>
+                                                        <span><Icon name="gas-pump" gap />{v.fuel_type}</span>
+                                                        <span><Icon name="chair" gap />{v.capacity}</span>
                                                     </div>
                                                     {v.vendor_profile?.shop_opening_time && (
                                                         <div className="vsp__vendor-card__hours">
-                                                            🕐 {v.vendor_profile.shop_opening_time} – {v.vendor_profile.shop_closing_time}
+                                                            <Icon name="clock" gap />{v.vendor_profile.shop_opening_time} – {v.vendor_profile.shop_closing_time}
                                                         </div>
                                                     )}
                                                 </div>

@@ -5,6 +5,7 @@ import SearchWidget from '../home/SearchWidget';
 import NotificationBell from '../notifications/NotificationBell';
 import './Navbar.css';
 import './Sidebar.css';
+import Icon from './Icon';
 
 /* ── Sidebar items per role (Font Awesome icons) ─────────────────────────── */
 const SIDEBAR_ITEMS = {
@@ -319,7 +320,7 @@ return (
                         }
                         title="Book a car"
                     >
-                        <span aria-hidden="true">🚗</span>
+                        <span aria-hidden="true"><Icon name="car" /></span>
                         <span className="navbar__booking-label">
                             Booking
                         </span>

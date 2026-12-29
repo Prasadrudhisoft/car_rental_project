@@ -4,22 +4,24 @@ import Navbar from '../components/common/Navbar';
 import SearchWidget from '../components/home/SearchWidget';
 import AuthModal from '../components/auth/AuthModal';
 import './HomePage.css';
+import Icon from '../components/common/Icon';
+import VehicleImage from '../components/common/VehicleImage';
 
 const FEATURES = [
-    { icon: '🛡️', title: 'Verified & Certified', desc: 'Every vehicle passes mechanic certification and VAHAN database checks before going live.' },
-    { icon: '💳', title: 'Secure Payments', desc: 'Razorpay-powered checkout with full payment capture, refunds, and GST invoices.' },
-    { icon: '📍', title: 'Map-Based Pickup', desc: 'Select your vendor on an interactive map. See locations, ratings, and shop hours.' },
-    { icon: '🔄', title: 'One-Way Returns', desc: 'Pick up in Nashik, drop off in Pune. Our vendor network handles the logistics.' },
-    { icon: '⭐', title: 'Loyalty Rewards', desc: 'Earn points with every rental. Redeem them for discounts on future bookings.' },
-    { icon: '📱', title: 'Real-Time OTPs', desc: 'Paperless agreements and inspection sign-offs via secure 6-digit OTPs.' },
+    { icon: <Icon name="shield-halved" />, title: 'Verified & Certified', desc: 'Every vehicle passes mechanic certification and VAHAN database checks before going live.' },
+    { icon: <Icon name="credit-card" />, title: 'Secure Payments', desc: 'Razorpay-powered checkout with full payment capture, refunds, and GST invoices.' },
+    { icon: <Icon name="location-dot" />, title: 'Map-Based Pickup', desc: 'Select your vendor on an interactive map. See locations, ratings, and shop hours.' },
+    { icon: <Icon name="rotate" />, title: 'One-Way Returns', desc: 'Pick up in Nashik, drop off in Pune. Our vendor network handles the logistics.' },
+    { icon: <Icon name="star" />, title: 'Loyalty Rewards', desc: 'Earn points with every rental. Redeem them for discounts on future bookings.' },
+    { icon: <Icon name="mobile-screen" />, title: 'Real-Time OTPs', desc: 'Paperless agreements and inspection sign-offs via secure 6-digit OTPs.' },
 ];
 
 const SEGMENTS = [
-    { label: 'Hatchback', icon: '🚗', from: '₹599', desc: 'Compact & fuel-efficient' },
-    { label: 'Sedan', icon: '🚘', from: '₹899', desc: 'Comfort for long drives' },
-    { label: 'SUV', icon: '🚙', from: '₹1,299', desc: 'Space for the whole family' },
-    { label: 'Luxury', icon: '🏎️', from: '₹2,999', desc: 'Premium driving experience' },
-    { label: 'Van / MPV', icon: '🚐', from: '₹1,499', desc: 'Groups & cargo trips' },
+    { label: 'Hatchback', segment: 'hatchback', from: '₹599', desc: 'Compact & fuel-efficient' },
+    { label: 'Sedan', segment: 'sedan', from: '₹899', desc: 'Comfort for long drives' },
+    { label: 'SUV', segment: 'suv', from: '₹1,299', desc: 'Space for the whole family' },
+    { label: 'Luxury', segment: 'luxury', from: '₹2,999', desc: 'Premium driving experience' },
+    { label: 'Van / MPV', segment: 'van', from: '₹1,499', desc: 'Groups & cargo trips' },
 ];
 
 const STATS = [
@@ -134,7 +136,7 @@ export default function HomePage() {
                         {SEGMENTS.map((s, i) => (
                             <div key={s.label} className="home__seg-card"
                                 style={{ animationDelay: `${i * 0.08}s` }}>
-                                <div className="home__seg-icon">{s.icon}</div>
+                                <div className="home__seg-icon"><VehicleImage segment={s.segment} alt={s.label} /></div>
                                 <div className="home__seg-body">
                                     <h3>{s.label}</h3>
                                     <p>{s.desc}</p>

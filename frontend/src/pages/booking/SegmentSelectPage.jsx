@@ -15,6 +15,8 @@ import { WizardShell, WizardProgress, buildSteps, useAuthModal } from './Booking
 import { calcNights }               from './bookingConstants';
 import './SegmentSelectPage.css';
 import '../BookingWizard.css';
+import Icon from '../../components/common/Icon';
+import VehicleImage from '../../components/common/VehicleImage';
 
 export default function SegmentSelectPage() {
     const navigate             = useNavigate();
@@ -72,24 +74,24 @@ export default function SegmentSelectPage() {
             {/* Trip summary strip */}
             <div className="ssp__trip-strip">
                 <div className="ssp__trip-item">
-                    <span>📍 City</span>
+                    <span><Icon name="location-dot" gap />City</span>
                     <strong>{booking.pickupCity?.name}</strong>
                 </div>
                 <div className="ssp__trip-item">
-                    <span>📅 From</span>
+                    <span><Icon name="calendar-days" gap />From</span>
                     <strong>{booking.pickupDate}</strong>
                 </div>
                 <div className="ssp__trip-item">
-                    <span>📅 To</span>
+                    <span><Icon name="calendar-days" gap />To</span>
                     <strong>{booking.returnDate}</strong>
                 </div>
                 <div className="ssp__trip-item">
-                    <span>⏱ Duration</span>
+                    <span><Icon name="stopwatch" gap />Duration</span>
                     <strong>{nights} day{nights > 1 ? 's' : ''}</strong>
                 </div>
                 {booking.isDifferentReturn && (
                     <div className="ssp__trip-item">
-                        <span>🏁 Return to</span>
+                        <span><Icon name="flag-checkered" gap />Return to</span>
                         <strong>{booking.returnCity?.name}</strong>
                     </div>
                 )}
@@ -120,7 +122,7 @@ export default function SegmentSelectPage() {
                 </div>
             ) : segments.length === 0 ? (
                 <div className="ssp__empty">
-                    <div>🔍</div>
+                    <div><Icon name="magnifying-glass" /></div>
                     <h3>No vehicles available</h3>
                     <p>No cars found for these dates. Try different dates or another city.</p>
                 </div>
@@ -152,9 +154,9 @@ function SegmentCard({ seg, nights, onSelect }) {
         <button className="seg-card" onClick={() => onSelect(seg)}>
             {/* Head row: icon + certified badge */}
             <div className="seg-card__head">
-                <span className="seg-card__icon">{seg.icon}</span>
+                <span className="seg-card__icon"><VehicleImage segment={seg.segment} alt={seg.label} /></span>
                 {seg.certified_count > 0 && (
-                    <span className="seg-card__cert">🏅 {seg.certified_count} Certified</span>
+                    <span className="seg-card__cert"><Icon name="award" gap />{seg.certified_count} Certified</span>
                 )}
             </div>
 

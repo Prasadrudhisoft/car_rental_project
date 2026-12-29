@@ -38,6 +38,7 @@ import './VendorDashboard.css';
 
 // ── Helpers ───────────────────────────────────────────────────────────────────
 import { isKYCComplete } from './vendorConstants';
+import Icon from '../../components/common/Icon';
 
 const KYC_REQUIRED_TABS = ['bookings', 'fleet', 'network', 'handovers'];
 
@@ -486,7 +487,7 @@ export default function VendorDashboard() {
                                                 style={{ background: '#FEE2E2', color: '#EF4444', border: '1px solid #FCA5A5', cursor: 'pointer' }}
                                                 onClick={goToKYC}
                                             >
-                                                ⚠ Complete KYC
+                                                <Icon name="triangle-exclamation" gap />Complete KYC
                                             </button>
                                         )}
                                         {profile && kycComplete && (

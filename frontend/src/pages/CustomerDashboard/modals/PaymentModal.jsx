@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { payBooking, loadPaymentConfig, paymentErrorMessage } from '../../../services/payments';
+import Icon from '../../../components/common/Icon';
 
 const inr = n => `₹${Number(n || 0).toLocaleString('en-IN', { maximumFractionDigits: 2 })}`;
 
@@ -66,7 +67,7 @@ export default function PaymentModal({ booking, detail, onClose, onSuccess, show
                             <div className="cd-payment-breakdown__row"><span>Remaining balance</span><strong>{inr(ps.remaining_amount)}</strong></div>
                         )}
                     </div>
-                    <p className="cd-payment-note">💳 Online payment only (UPI / Cards / Net Banking).</p>
+                    <p className="cd-payment-note"><Icon name="credit-card" gap />Online payment only (UPI / Cards / Net Banking).</p>
                 </div>
                 <div className="cd-modal__foot">
                     <button className="cd-btn cd-btn--ghost" onClick={onClose}>Cancel</button>

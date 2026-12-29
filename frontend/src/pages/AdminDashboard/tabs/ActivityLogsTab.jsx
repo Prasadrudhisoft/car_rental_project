@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import { getActivityLogs, getActivityLogMeta } from "../../../services/api";
 import { SectionCard } from "../AdminShared";
+import Icon from '../../../components/common/Icon';
 
 const EMPTY = { user: "", role: "", module: "", action: "", from: "", to: "", q: "" };
 const PAGE_SIZE = 50;
@@ -94,7 +95,7 @@ export default function ActivityLogsTab() {
 
                 {error && (
                     <div className="admin-error">
-                        <span>⚠ {error}</span>
+                        <span><Icon name="triangle-exclamation" gap />{error}</span>
                         <button onClick={load}>↺ Retry</button>
                     </div>
                 )}
@@ -104,7 +105,7 @@ export default function ActivityLogsTab() {
                 )}
 
                 {!loading && !error && rows.length === 0 && (
-                    <div className="admin-empty"><span>📜</span><p>No activity found{hasFilter ? " for these filters" : ""}.</p></div>
+                    <div className="admin-empty"><span><Icon name="scroll" /></span><p>No activity found{hasFilter ? " for these filters" : ""}.</p></div>
                 )}
 
                 {rows.length > 0 && (

@@ -6,6 +6,7 @@
 import React, { useState } from "react";
 import { StatusBadge } from "./AdminShared";
 import { VENDOR_STATUS_CLR, getVendorPK, getAdminPK } from "./adminConstants";
+import Icon from '../../components/common/Icon';
 
 export default function AdminAssignmentCard({
     admin,
@@ -73,7 +74,7 @@ export default function AdminAssignmentCard({
                             ? { background: "#FEF3C7", color: "#92400E", border: "1px solid #FCD34D" }
                             : { background: "#EDE9FE", color: "#6D28D9", border: "1px solid #C4B5FD" }),
                     }}>
-                        {admin.scope === "superadmin" ? "👑 Super Admin" : "🎯 Assigned Admin"}
+                        {admin.scope === "superadmin" ? <><Icon name="crown" gap />Super Admin</> : <><Icon name="bullseye" gap />Assigned Admin</>}
                     </span>
                     <span style={{ fontSize: 10, fontWeight: 700, color: "var(--vm)", background: "var(--vs)", padding: "2px 7px", borderRadius: 999, border: "1px solid var(--vbdr)" }}>
                         {myVendors.length} vendor{myVendors.length !== 1 ? "s" : ""}
@@ -85,7 +86,7 @@ export default function AdminAssignmentCard({
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6, minHeight: 30 }}>
                 {myVendors.length === 0 ? (
                     <span style={{ fontSize: 11, color: "var(--vm)", fontStyle: "italic", padding: "8px 6px", width: "100%", textAlign: "center" }}>
-                        {dragOver ? "📥 Drop vendor here" : "No vendors — drag one here"}
+                        {dragOver ? <><Icon name="inbox" gap />Drop vendor here</> : "No vendors — drag one here"}
                     </span>
                 ) : (
                     myVendors.map((vendor) => {

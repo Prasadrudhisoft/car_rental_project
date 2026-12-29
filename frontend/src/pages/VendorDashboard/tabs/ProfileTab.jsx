@@ -5,6 +5,7 @@
 import React from 'react';
 import { SectionCard, FormInput, FormSelect, Field } from '../VendorShared';
 import { KYCDocumentViewer, MapPicker } from '../VendorMediaComponents';
+import Icon from '../../../components/common/Icon';
 
 export default function ProfileTab({
     profile,
@@ -41,7 +42,7 @@ export default function ProfileTab({
                 {/* KYC checklist / complete banner */}
                 {!kycComplete && (
                     <div className="vd-kyc-progress-banner">
-                        <div className="vd-kyc-progress-banner__icon">📋</div>
+                        <div className="vd-kyc-progress-banner__icon"><Icon name="clipboard-list" /></div>
                         <div>
                             <strong>KYC Checklist</strong>
                             <div className="vd-kyc-checklist">

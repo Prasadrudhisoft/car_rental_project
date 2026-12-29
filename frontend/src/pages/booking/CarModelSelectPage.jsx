@@ -11,6 +11,7 @@ import { groupByModel, calcNights } from './bookingConstants';
 import ModelCard from './ModelCard';
 import './CarModelSelectPage.css';
 import '../BookingWizard.css';
+import Icon from '../../components/common/Icon';
 
 export default function CarModelSelectPage() {
     const navigate             = useNavigate();
@@ -80,20 +81,20 @@ export default function CarModelSelectPage() {
             {/* Trip strip */}
             <div className="cmp__trip-strip">
                 <div className="cmp__trip-item">
-                    <span>📍 City</span>
+                    <span><Icon name="location-dot" gap />City</span>
                     <strong>{booking.pickupCity?.name}</strong>
                 </div>
                 <div className="cmp__trip-item">
-                    <span>📅 Dates</span>
+                    <span><Icon name="calendar-days" gap />Dates</span>
                     <strong>{booking.pickupDate} → {booking.returnDate}</strong>
                 </div>
                 <div className="cmp__trip-item">
-                    <span>⏱ Duration</span>
+                    <span><Icon name="stopwatch" gap />Duration</span>
                     <strong>{nights} day{nights > 1 ? 's' : ''}</strong>
                 </div>
                 {booking.isDifferentReturn && (
                     <div className="cmp__trip-item">
-                        <span>🏁 Return to</span>
+                        <span><Icon name="flag-checkered" gap />Return to</span>
                         <strong>{booking.returnCity?.name}</strong>
                     </div>
                 )}
@@ -129,7 +130,7 @@ export default function CarModelSelectPage() {
                     <label className="cmp__certified-toggle">
                         <input type="checkbox" checked={filters.certified_only} onChange={setFilter('certified_only')} />
                         <span className="cmp__certified-toggle-track" />
-                        <span>Certified only 🏅</span>
+                        <span>Certified only <Icon name="award" /></span>
                     </label>
                 </aside>
 
@@ -159,7 +160,7 @@ export default function CarModelSelectPage() {
                         </div>
                     ) : filtered.length === 0 && !error ? (
                         <div className="cmp__empty">
-                            <div>🔍</div>
+                            <div><Icon name="magnifying-glass" /></div>
                             <h3>No cars match your filters</h3>
                             <p>Try removing some filters or selecting different dates.</p>
                             <button onClick={() => setFilters({ segment: '', fuel_type: '', transmission: '', certified_only: false, sort: 'price_asc' })}>

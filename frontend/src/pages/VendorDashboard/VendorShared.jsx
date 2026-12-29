@@ -6,6 +6,7 @@
 // ─────────────────────────────────────────────────────────────────────────────
 import React, { useEffect } from 'react';
 import { STATUS_CLR } from './vendorConstants';
+import Icon from '../../components/common/Icon';
 
 // ── Status badge ──────────────────────────────────────────────────────────────
 export function StatusBadge({ status, statusMap }) {
@@ -110,7 +111,7 @@ export function SectionCard({ title, subtitle, children, action }) {
 export function KYCGateBanner({ onGoToKYC }) {
     return (
         <div className="vd-kyc-gate">
-            <div className="vd-kyc-gate__icon">🔒</div>
+            <div className="vd-kyc-gate__icon"><Icon name="lock" /></div>
             <div className="vd-kyc-gate__body">
                 <h3>KYC Required to Proceed</h3>
                 <p>Complete your KYC verification to access this section. This includes Aadhaar, PAN, bank details, business address, and pickup location.</p>
