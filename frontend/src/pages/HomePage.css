@@ -257,38 +257,6 @@
     transform: translateX(3px);
 }
 
-.home__btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    font-family: var(--h-font-bd);
-    font-size: 15px;
-    font-weight: 600;
-    padding: 14px 28px;
-    border-radius: 999px;
-    border: 1px solid var(--h-bdr2);
-    background: transparent;
-    color: var(--h-txt2);
-    cursor: pointer;
-    transition: border-color 0.2s, color 0.2s, background 0.2s;
-    white-space: nowrap;
-}
-
-.home__btn-ghost:hover {
-    border-color: var(--h-amber);
-    color: var(--h-amber);
-}
-
-.home__btn-ghost--light {
-    border-color: rgba(255, 255, 255, 0.18);
-    color: rgba(255, 255, 255, 0.75);
-}
-
-.home__btn-ghost--light:hover {
-    border-color: var(--h-amber);
-    color: var(--h-amber);
-    background: rgba(232, 160, 32, 0.06);
-}
-
 /* ── Widget side ── */
 .home__hero-widget {
     position: relative;
@@ -516,7 +484,6 @@
     font-weight: 800;
     letter-spacing: 2px;
     color: var(--h-amber);
-    background: rgba(232, 160, 32, 0.1);
     border: 1px solid rgba(232, 160, 32, 0.2);
     width: 56px;
     height: 56px;
@@ -762,18 +729,6 @@
 }
 
 @media (max-width: 900px) {
-    .home__hero {
-        padding: 100px 24px 60px;
-    }
-
-    .home__hero-inner {
-        grid-template-columns: 1fr;
-        gap: 48px;
-    }
-
-    .home__hero-widget {
-        order: -1;
-    }
 
     .home__section {
         padding: 72px 24px;
@@ -796,28 +751,6 @@
     .home__steps {
         grid-template-columns: 1fr;
         gap: 32px;
-    }
-
-    .home__stats {
-        gap: 0;
-    }
-
-    .home__stat {
-        padding: 0 12px;
-    }
-
-    .home__stat-val {
-        font-size: 20px;
-    }
-
-    .home__hero-ctas {
-        flex-direction: column;
-    }
-
-    .home__btn-primary,
-    .home__btn-ghost {
-        width: 100%;
-        justify-content: center;
     }
 
     .home__footer {
@@ -949,8 +882,7 @@
         align-items: stretch;
     }
 
-    .home__btn-primary,
-    .home__btn-ghost {
+    .home__btn-primary {
         width: 100%;
         justify-content: center;
     }

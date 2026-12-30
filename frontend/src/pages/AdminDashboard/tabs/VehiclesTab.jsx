@@ -100,7 +100,7 @@ const columns = [
     { key:"make", label:"Vehicle", sortable:true, width:200,
       render:(_,row)=>(<div className="dt-cell-stack"><span className="dt-cell-stack__primary">{row.year} {row.make} {row.model}</span><span className="dt-cell-stack__secondary dt-mono">{row.plate_number}</span></div>) },
     { key:"vendor", label:"Vendor", sortable:false, width:160,
-      render:(_,row)=>(<div className="dt-cell-stack"><span className="dt-cell-stack__primary">{row.vendor?.vendor_profile?.business_name||row.vendor?.email||"—"}</span><span className="dt-cell-stack__secondary">{row.city?.name||"—"}</span></div>) },
+      render:(_,row)=>(<div className="dt-cell-stack"><span className="dt-cell-stack__primary">{row.vendor_name?.toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}</span><span className="dt-cell-stack__secondary">{row.city_name.toUpperCase()}</span></div>) },
     { key:"segment", label:"Segment", sortable:true, width:100, render:(v)=><span style={{textTransform:"capitalize"}}>{v||"—"}</span> },
     { key:"status",  label:"Status",  sortable:true, width:130, render:(v)=><StatusBadge status={v} colorMap={VEHICLE_STATUS_CLR}/> },
     { key:"daily_rate", label:"Rate/Day", sortable:true, width:100, align:"right", render:(v)=><span className="dt-currency">₹{parseInt(v||0).toLocaleString("en-IN")}</span> },

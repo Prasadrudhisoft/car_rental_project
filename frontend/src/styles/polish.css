@@ -173,7 +173,7 @@
     .ntf-send-form textarea, .adm-mob-search, .cd-mob-bookings__search, .vcard-status-select,
     .vd-map-picker__search, .am-field__input, .agr-otp-input,
     .search-field input, .search-field select) {
-    border: 1.5px solid var(--ui-field);
+    /* border: 1.5px solid var(--ui-field); */
     border-radius: var(--ui-radius);
     transition: border-color .3s ease, box-shadow .3s ease;
 }

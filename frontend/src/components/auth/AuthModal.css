@@ -203,15 +203,10 @@
     cursor: pointer;
     font-size: 12px;
     font-weight: 900;
-    color: rgb(0, 0, 0);
     text-align: left;
     padding: 0;
     font-family: var(--ds-font);
     transition: color .18s;
-}
-
-.am-panel__switch:hover {
-    color: #E8A020;
 }
 
 /* ═══════════════════════════════════════════════
@@ -510,59 +505,6 @@
     color: #0A9E87;
     text-decoration: underline;
 }
-
-/* ── Responsive ── */
-@media (max-width: 700px) {
-    .am-modal {
-        grid-template-columns: 1fr;
-        max-height: 95vh;
-        border-radius: 16px;
-    }
-
-    .am-panel {
-        padding: 24px 22px 20px;
-    }
-
-    .am-panel__copy {
-        flex: unset;
-    }
-
-    .am-panel__title {
-        font-size: 22px;
-    }
-
-    .am-panel__pills {
-        flex-direction: row;
-        flex-wrap: wrap;
-        margin: 16px 0;
-    }
-
-    .am-panel__pill {
-        padding: 6px 10px;
-        font-size: 12px;
-    }
-
-    .am-panel__sub {
-        display: none;
-    }
-
-    .am-form-panel {
-        padding: 22px 20px;
-    }
-}
-
-@media (max-width: 420px) {
-    .am-backdrop {
-        padding: 0;
-        align-items: flex-end;
-    }
-
-    .am-modal {
-        border-radius: 16px 16px 0 0;
-        max-height: 96vh;
-    }
-}
-
 
 /* ════════════════════════════════════════════════
    AuthModal — Responsive overrides

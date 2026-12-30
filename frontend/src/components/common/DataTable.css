@@ -359,7 +359,6 @@
 /* Loading */
 .dt-td--loading {
     padding: 60px;
-    text-align: center;
     color: var(--dt-muted);
 }
 
@@ -473,26 +472,6 @@
 
 .dt-action-btn--danger:hover {
     background: #FECACA;
-}
-
-.dt-action-btn--success {
-    background: var(--dt-grn-l);
-    color: #059669;
-    border-color: #6EE7B7;
-}
-
-.dt-action-btn--success:hover {
-    background: #A7F3D0;
-}
-
-.dt-action-btn--warn {
-    background: var(--dt-amb-l);
-    color: #D97706;
-    border-color: #FCD34D;
-}
-
-.dt-action-btn--warn:hover {
-    background: #FDE68A;
 }
 
 /* ── Pagination ───────────────────────────────────────────────────── */

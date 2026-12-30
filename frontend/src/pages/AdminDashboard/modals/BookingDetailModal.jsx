@@ -59,8 +59,8 @@ export default function BookingDetailModal({ booking: b, onClose }) {
                                 {[
                                     ["Vehicle", b.vehicle_display || "—"],
                                     ["Vendor",  b.vendor_name    || "—"],
-                                    ["Segment", b.vehicle?.segment      || "—"],
-                                    ["Plate",   b.vehicle?.plate_number || "—"],
+                                    ["Segment", b.vehicle_segment || "—"],
+                                    ["Plate Number",   b.vehicle_plate || "—"],
                                 ].map(([l, val]) => (
                                     <div key={l} className="bk-modal__row"><span>{l}</span><strong style={{ textTransform: "capitalize" }}>{val}</strong></div>
                                 ))}

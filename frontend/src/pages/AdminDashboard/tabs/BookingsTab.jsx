@@ -98,7 +98,7 @@ const columns = [
     { key: "customer_name", label: "Customer", sortable: true, width: 180,
       render: (v, row) => (<div className="dt-cell-stack"><span className="dt-cell-stack__primary">{v||"—"}</span><span className="dt-cell-stack__secondary">{row.customer_email}</span></div>) },
     { key: "vehicle_display", label: "Vehicle", sortable: true, width: 180,
-      render: (v, row) => (<div className="dt-cell-stack"><span className="dt-cell-stack__primary">{v||"—"}</span><span className="dt-cell-stack__secondary dt-mono">{row.vehicle?.plate_number||"—"}</span></div>) },
+      render: (v, row) => (<div className="dt-cell-stack"><span className="dt-cell-stack__primary">{v||"—"}</span><span className="dt-cell-stack__secondary dt-mono">{row.vehicle_plate||"—"}</span></div>) },
     { key: "status",       label: "Status",  sortable: true, width: 110, render: (v) => <StatusBadge status={v} colorMap={BOOKING_STATUS_CLR}/> },
     { key: "pickup_date",  label: "Pickup",  sortable: true, width: 100, render: (v) => v||"—" },
     { key: "rental_days",  label: "Days",    sortable: true, width: 60,  align: "center", render: (v) => v??"—" },

@@ -60,12 +60,6 @@
     color: var(--wz-teal);
 }
 
-.vsp__instruction {
-    font-size: 14px;
-    color: var(--wz-txt2);
-    line-height: 1.6;
-}
-
 /* ── Body layout: filters + [map | list] ── */
 .vsp__body {
     display: grid;
